@@ -5,9 +5,9 @@
   // ───────── 언어 ─────────
   var KO = {
     brand: '서버 일지', navPosts: '글', navAll: '전체', navLevels: '단계', navAbout: '소개',
-    kind: { incident: '장애', build: '구축', migration: '이전' }, catAll: '전체', catAria: '카테고리', catIntro: '{name} 글 {n}편', todoH: '아직 쓰지 못한 글', stageEmpty: '아직 이 분류의 글은 없어요.', flag: { watching: '지켜보는 중', open: '원인 미확정' },
+    kind: { incident: '장애', build: '구축', migration: '이전' }, catAll: '전체', catAria: '카테고리', catIntro: '{name} 글 {n}편', todoH: '아직 쓰지 못한 글', stageEmpty: '아직 이 분류의 글은 없어요.', where: { work: '회사', home: '개인' }, flag: { watching: '지켜보는 중', open: '원인 미확정' },
     heroH1: '겪은 일을 적어 둡니다', heroRole: '소프트웨어를 만들다가 서버 운영에 손대기 시작한 사람의 기록입니다.',
-    heroLine: '집 서버와 개인 서비스를 운영하면서 겪은 일을 적습니다. 무엇이 있었고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
+    heroLine: '회사 서버, 집 서버, 개인 서비스를 운영하면서 겪은 일을 적습니다. 무엇이 있었고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
     heroMeta: '글 {n}편 · {since}부터', down: '↓ 글 읽기', nowLabel: '지금 하는 일 ({date} 기준)', nowLog: '바뀐 과정', nowMore: '글에서 자세히 보기', related: '관련 글',
     todo: '아직 쓰지 못한 글 — ', tocLevels: '단계', tocPost: '이 글', tocAbout: '소개', top: '↑ 맨 위로', tocAria: '목차',
     notFound: '글을 찾을 수 없습니다', backToList: '목록으로', minRead: '{n}분', next: '다음엔', photoPending: '사진 자리 — ',
@@ -70,8 +70,9 @@
     return y + '년 ' + m + '월 ' + dd + '일';
   }
   function readMin(r) {
-    var t = [r.summary].concat(r.what || [], r.impact || [], (r.cause || []).map(function (c) { return c.t; }), r.fix || [], r.prevent || []).join('');
-    return Math.max(2, Math.round(t.length / 450));
+    var st = (STORIES[r.id] || []).map(function (x) { return [x.h, x.p, x.quote, x.next].concat(x.ul || [], x.ol || [], x.nextUl || [], x.nextOl || []).join(''); }).join('');
+    var t = st || [r.summary].concat(r.what || [], r.impact || [], (r.cause || []).map(function (c) { return c.t; }), r.fix || [], r.prevent || []).join('');
+    return Math.max(2, Math.round(t.length / (LANG === 'en' ? 1100 : LANG === 'ja' ? 500 : 450)));
   }
 
   // ───────── 홈 ─────────
@@ -103,12 +104,23 @@
       var n = RECORDS.filter(function (r) { return r.level === L.lv; }).length; if (!n) return;
       h += '<a href="#/s/' + L.lv + '"' + (cur === L.lv ? ' class="on"' : '') + ' title="' + esc(L.bar || '') + '">' + esc(L.short || L.name) + ' <span>' + n + '</span></a>';
     });
+    ['work', 'home'].forEach(function (w) {
+      var n = RECORDS.filter(function (r) { return (r.where || 'home') === w; }).length; if (!n || n === RECORDS.length) return;
+      h += '<a class="wh' + (w === 'work' ? ' sep' : '') + (cur === 'w:' + w ? ' on' : '') + '" href="#/w/' + w + '">' + esc(UI.where[w]) + ' <span>' + n + '</span></a>';
+    });
     return h + '</nav>';
+  }
+  function whereList(w) {
+    var list = sorted().filter(function (r) { return (r.where || 'home') === w; });
+    hero.className = 'hero short';
+    hero.innerHTML = '<h1>' + esc(UI.where[w] || w) + '</h1><p>' + esc(t('catIntro', { name: UI.where[w] || w, n: list.length })) + '</p>';
+    app.innerHTML = catNav('w:' + w) + listHtml(list);
+    buildToc();
   }
   function listHtml(list) {
     var h = '<ul class="posts">';
     list.forEach(function (r) {
-      h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/s/' + r.level + '">' + esc(lvOf(r.level).short || lvOf(r.level).name) + '</a>' + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
+      h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/s/' + r.level + '">' + esc(lvOf(r.level).short || lvOf(r.level).name) + '</a>' + (r.where === 'work' ? '<span class="flag work">' + esc(UI.where.work) + '</span>' : '') + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
         '<a class="t" href="#/r/' + esc(r.id) + '">' + esc(r.title) + '</a><span class="s">' + esc(r.summary) + '</span></li>';
     });
     return h + '</ul>';
@@ -139,7 +151,7 @@
     if (!r) { hero.className = 'hero short'; hero.innerHTML = '<h1>' + esc(t('notFound')) + '</h1>'; app.innerHTML = '<p><a href="#/">' + esc(t('backToList')) + '</a></p>'; buildToc(); return; }
     var L = lvOf(r.level);
     hero.className = 'hero short';
-    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
+    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + (r.where === 'work' ? esc(UI.where.work) + ' · ' : '') + esc(t('minRead', { n: readMin(r) })) + '</p>' +
       '<h1>' + esc(r.title) + '</h1>';
     var story = STORIES[r.id] || [], n = 0, h = '', logDone = false;
     function logHtml() {
@@ -271,7 +283,7 @@
   function route() {
     clearInterval(timer);
     var parts = (location.hash || '#/').replace(/^#\/?/, '').split('/');
-    if (parts[0] && parts[0] !== 'r' && parts[0] !== 'c' && parts[0] !== 's' && parts[0] !== 'levels' && parts[0] !== 'about') return; // 목차 앵커는 무시
+    if (parts[0] && parts[0] !== 'r' && parts[0] !== 'c' && parts[0] !== 's' && parts[0] !== 'w' && parts[0] !== 'levels' && parts[0] !== 'about') return; // 목차 앵커는 무시
     var navKey = '#/';
     if (parts[0] === 's') navKey = '#/s/' + parts[1];
     else if (parts[0] === 'about') navKey = '#/about';
@@ -279,6 +291,7 @@
     document.querySelectorAll('.top nav.main a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === navKey); });
     if (parts[0] === 'r' && parts[1]) post(decodeURIComponent(parts[1]));
     else if (parts[0] === 's' && parts[1]) stage(Number(parts[1]));
+    else if (parts[0] === 'w' && parts[1]) whereList(parts[1]);
     else if (parts[0] === 'about') about();
     else home();
     window.scrollTo(0, 0);
