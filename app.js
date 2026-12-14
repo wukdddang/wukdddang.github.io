@@ -6,7 +6,7 @@
   var KO = {
     brand: '서버 일지', navPosts: '글', navAll: '전체', navLevels: '단계', navAbout: '소개',
     kind: { incident: '장애', build: '구축', migration: '이전' }, catAll: '전체', catAria: '카테고리', catIntro: '{name} 글 {n}편', todoH: '아직 쓰지 못한 글', stageEmpty: '아직 이 분류의 글은 없어요.', flag: { watching: '지켜보는 중', open: '원인 미확정' },
-    heroH1: '겪은 일을 적어 둡니다', heroRole: '웹 개발을 하다가 서버 운영에 손대기 시작한 사람의 기록입니다.',
+    heroH1: '겪은 일을 적어 둡니다', heroRole: '소프트웨어를 만들다가 서버 운영에 손대기 시작한 사람의 기록입니다.',
     heroLine: '집 서버와 개인 서비스를 운영하면서 겪은 일을 적습니다. 무엇이 있었고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
     heroMeta: '글 {n}편 · {since}부터', down: '↓ 글 읽기', nowLabel: '지금 하는 일 ({date} 기준)', nowLog: '바뀐 과정', nowMore: '글에서 자세히 보기', related: '관련 글',
     todo: '아직 쓰지 못한 글 — ', tocLevels: '단계', tocPost: '이 글', tocAbout: '소개', top: '↑ 맨 위로', tocAria: '목차',

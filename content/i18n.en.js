@@ -13,7 +13,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     kind: { incident: 'Incident', build: 'Build', migration: 'Migration' }, catAll: 'All', catAria: 'Categories', catIntro: '{n} posts in {name}', todoH: 'Not written yet',
     flag: { watching: 'Watching', open: 'Cause unconfirmed' },
     heroH1: 'Notes on what happened',
-    heroRole: 'Notes from a web developer who started running his own servers.',
+    heroRole: 'Notes from a software engineer who started running his own servers.',
     heroLine: 'Things that happened while running a home server and personal services. What happened, what I tried, where I was wrong, and how it got fixed.',
     heroMeta: '{n} posts · since {since}',
     down: '↓ Read posts',
@@ -45,14 +45,14 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
   rankNote: '',
   profile: {
     name: 'Changuk Woo',
-    role: 'Web developer · learning to run servers by doing it',
+    role: 'Software engineer · learning to run servers by doing it',
     lines: [
       'I run 6 personal services (Vercel · Neon Postgres) myself and am bringing a mini PC at home back to life as a server.',
       'This is where I keep the problems I ran into along the way: what I thought, what I tried, where I was wrong, and how it got fixed, in that order.',
       'For now, most problems stay inside one machine or one service.',
     ],
     history: [
-      { when: '2023.11 –', title: 'Lumir — Web developer', items: [
+      { when: '2023.11 –', title: 'Lumir — Software engineer', items: [
         'Satellite imagery search Web-GIS front end (2023.12 – 2024.10)',
         'Internal recruiting and scheduling systems, front end (2024.12 – 2025.10)',
         'Internal performance review system back end — NestJS · PostgreSQL (2025.10 – 2025.12)',
