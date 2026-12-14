@@ -178,3 +178,5 @@ html:lang(en) body{word-break:normal}
 .posts a.cat{font-size:.78rem;color:var(--mute)!important;text-decoration:none}
 .posts a.cat:hover{color:var(--accent)!important;text-decoration:underline}
 .lvlist .todo-h{margin:.8rem 0 .2rem!important}
+.todo-h2{font-size:1.05rem;color:var(--mute);margin-top:2.4rem}
+.hero .meta a,.paper .meta a{color:inherit}

@@ -9,7 +9,7 @@ window.I18N.en = {
   },
   ui: {
     brand: 'Server Notes',
-    navPosts: 'Posts', navLevels: 'Stages', navAbout: 'About',
+navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts', navLevels: 'Stages', navAbout: 'About',
     kind: { incident: 'Incident', build: 'Build', migration: 'Migration' }, catAll: 'All', catAria: 'Categories', catIntro: '{n} posts in {name}', todoH: 'Not written yet',
     flag: { watching: 'Watching', open: 'Cause unconfirmed' },
     heroH1: 'Notes on what happened',
@@ -36,11 +36,11 @@ window.I18N.en = {
     translated: 'This page was translated by AI from the Korean original. The Korean version is the original.',
   },
   levels: {
-    1: { name: 'Keeping one machine alive', bar: 'Problems that stay inside one machine or one service', desc: 'Installing, BIOS, booting, reading logs, tokens, limits.' },
-    2: { name: 'No silent failures', bar: 'Making sure things that run on their own do not go wrong quietly', desc: 'Backups, monitoring, migrations, least privilege. Catch failures that look like "success".' },
-    3: { name: 'Rebuilding from scratch', bar: 'Being able to stand it back up after it is wiped', desc: 'Infrastructure as code, measured recovery time, multiple machines.' },
-    4: { name: 'Services many people use', bar: 'Protecting a service many people rely on', desc: 'Service-scale incidents, capacity and cost, on-call.' },
-    5: { name: 'Designing and handing over', bar: 'Leaving decisions others can follow', desc: 'Design trade-offs, documentation.' },
+    1: { name: 'Keeping one machine alive', short: 'Fix', bar: 'Problems that stay inside one machine or one service', desc: 'Installing, BIOS, booting, reading logs, tokens, limits.' },
+    2: { name: 'No silent failures', short: 'Guard', bar: 'Making sure things that run on their own do not go wrong quietly', desc: 'Backups, monitoring, migrations, least privilege. Catch failures that look like "success".' },
+    3: { name: 'Rebuilding from scratch', short: 'Rebuild', bar: 'Being able to stand it back up after it is wiped', desc: 'Infrastructure as code, measured recovery time, multiple machines.' },
+    4: { name: 'Services many people use', short: 'Scale', bar: 'Protecting a service many people rely on', desc: 'Service-scale incidents, capacity and cost, on-call.' },
+    5: { name: 'Designing and handing over', short: 'Hand over', bar: 'Leaving decisions others can follow', desc: 'Design trade-offs, documentation.' },
   },
   rankNote: '',
   profile: {

@@ -4,8 +4,8 @@
   'use strict';
   // ───────── 언어 ─────────
   var KO = {
-    brand: '서버 일지', navPosts: '글', navLevels: '단계', navAbout: '소개',
-    kind: { incident: '장애', build: '구축', migration: '이전' }, catAll: '전체', catAria: '카테고리', catIntro: '{name} 글 {n}편', todoH: '아직 쓰지 못한 글', flag: { watching: '지켜보는 중', open: '원인 미확정' },
+    brand: '서버 일지', navPosts: '글', navAll: '전체', navLevels: '단계', navAbout: '소개',
+    kind: { incident: '장애', build: '구축', migration: '이전' }, catAll: '전체', catAria: '카테고리', catIntro: '{name} 글 {n}편', todoH: '아직 쓰지 못한 글', stageEmpty: '아직 이 분류의 글은 없어요.', flag: { watching: '지켜보는 중', open: '원인 미확정' },
     heroH1: '겪은 일을 적어 둡니다', heroRole: '웹 개발을 하다가 서버 운영에 손대기 시작한 사람의 기록입니다.',
     heroLine: '집 서버와 개인 서비스를 운영하면서 겪은 일을 적습니다. 무엇이 있었고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
     heroMeta: '글 {n}편 · {since}부터', down: '↓ 글 읽기', nowLabel: '지금 하는 일 ({date} 기준)', nowLog: '바뀐 과정', nowMore: '글에서 자세히 보기', related: '관련 글',
@@ -120,6 +120,17 @@
     buildToc();
   }
 
+  function stage(n) {
+    var L = lvOf(n), list = sorted().filter(function (r) { return r.level === n; });
+    var qs = QUESTS.filter(function (q) { return q.lv === n; });
+    hero.className = 'hero short';
+    hero.innerHTML = '<h1>' + esc(L.short || L.name) + '</h1><p><b>' + esc(L.bar || '') + '</b></p><p>' + esc(L.desc || '') + '</p><p class="meta">' + esc(t('postsN', { n: list.length })) + '</p>';
+    var h = list.length ? listHtml(list) : '<p class="mute">' + esc(t('stageEmpty')) + '</p>';
+    if (qs.length) h += '<h2 id="todo" class="todo-h2">' + esc(t('todoH')) + '</h2><ul class="posts">' + qs.map(function (q) { return '<li class="todo"><span class="t">' + esc(q.title) + '</span><span class="s">' + esc(q.note) + '</span></li>'; }).join('') + '</ul>';
+    app.innerHTML = h;
+    buildToc();
+  }
+
   // ───────── 글 ─────────
 
   function post(id) {
@@ -127,7 +138,7 @@
     if (!r) { hero.className = 'hero short'; hero.innerHTML = '<h1>' + esc(t('notFound')) + '</h1>'; app.innerHTML = '<p><a href="#/">' + esc(t('backToList')) + '</a></p>'; buildToc(); return; }
     var L = lvOf(r.level);
     hero.className = 'hero short';
-    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/c/' + esc(r.kind) + '">' + esc(KIND[r.kind] || '') + '</a> · ' + esc(L.name) + ' · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
+    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/c/' + esc(r.kind) + '">' + esc(KIND[r.kind] || '') + '</a> · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
       '<h1>' + esc(r.title) + '</h1>';
     var story = STORIES[r.id] || [], n = 0, h = '', logDone = false;
     function logHtml() {
@@ -254,11 +265,15 @@
   function route() {
     clearInterval(timer);
     var parts = (location.hash || '#/').replace(/^#\/?/, '').split('/');
-    if (parts[0] && parts[0] !== 'r' && parts[0] !== 'c' && parts[0] !== 'levels' && parts[0] !== 'about') return; // 목차 앵커는 무시
-    document.querySelectorAll('.top nav.main a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#/' + (parts[0] === 'r' || parts[0] === 'c' ? '' : parts[0])); });
+    if (parts[0] && parts[0] !== 'r' && parts[0] !== 'c' && parts[0] !== 's' && parts[0] !== 'levels' && parts[0] !== 'about') return; // 목차 앵커는 무시
+    var navKey = '#/';
+    if (parts[0] === 's') navKey = '#/s/' + parts[1];
+    else if (parts[0] === 'about') navKey = '#/about';
+    else if (parts[0] === 'r') { var pr = RECORDS.filter(function (x) { return x.id === decodeURIComponent(parts[1] || ''); })[0]; if (pr) navKey = '#/s/' + pr.level; }
+    document.querySelectorAll('.top nav.main a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === navKey); });
     if (parts[0] === 'r' && parts[1]) post(decodeURIComponent(parts[1]));
     else if (parts[0] === 'c' && parts[1]) category(parts[1]);
-    else if (parts[0] === 'levels') levels();
+    else if (parts[0] === 's' && parts[1]) stage(Number(parts[1]));
     else if (parts[0] === 'about') about();
     else home();
     window.scrollTo(0, 0);
@@ -270,8 +285,10 @@
     document.documentElement.lang = TR ? TR.htmlLang : 'ko';
     if (TR && TR.meta) { document.title = TR.meta.title; var md0 = document.querySelector('meta[name=description]'); if (md0) md0.content = TR.meta.description; }
     var b = document.querySelector('.top .brand'); if (b) b.textContent = t('brand');
-    var nv = document.querySelectorAll('.top nav.main a');
-    if (nv[0]) { nv[0].textContent = t('navPosts'); nv[1].textContent = t('navLevels'); nv[2].textContent = t('navAbout'); }
+    var nav = document.querySelector('.top nav.main');
+    if (nav) nav.innerHTML = '<a href="#/">' + esc(t('navAll')) + '</a>' +
+      shownLevels().map(function (L) { return '<a href="#/s/' + L.lv + '" title="' + esc(L.bar) + '">' + esc(L.short || L.name) + '</a>'; }).join('') +
+      '<a href="#/about">' + esc(t('navAbout')) + '</a>';
     toc.setAttribute('aria-label', t('tocAria'));
     var fn = document.getElementById('foot-note'); if (fn && UI.footer) fn.textContent = UI.footer;
     var tn = document.getElementById('tr-note'); if (tn) { tn.textContent = UI.translated || ''; tn.hidden = !UI.translated; }

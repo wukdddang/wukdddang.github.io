@@ -5,16 +5,16 @@
 //
 // 기록 하나 = 일지 틀 5칸(무슨 일 · 영향 · 원인 · 조치 · 재발 방지) + 선택: 풀어보기 · 터미널 · 사진
 // level: 다루는 문제의 성격(단계) — 1 한 대를 살리기 · 2 조용히 실패하지 않게 · 3 처음부터 되살리기 · 4 여럿이 쓰는 서비스 · 5 설계하고 남기기
-// 화면에는 글이 있는 단계 + 그다음 단계만 보인다(app.js shownLevels).
+// 화면에는 글이 있는 단계 + 그다음 단계만 보인다(app.js shownLevels). 헤더 메뉴에는 short(짧은 이름)가 나오고, 누르면 bar · desc 설명과 그 분류의 글이 보인다.
 // status: solved(해결) · watching(관찰 중) · open(원인 미확정)
 // kind: incident(장애) · build(구축) · migration(이전)
 
 window.LEVELS = [
-  { lv: 1, name: '한 대를 살리기', en: 'One machine', bar: '기계 한 대 · 서비스 하나 안에서 끝나는 문제', desc: '설치 · BIOS · 부팅 · 로그 읽기 · 토큰 · 한도.' },
-  { lv: 2, name: '조용히 실패하지 않게', en: 'No silent failures', bar: '자동으로 도는 것들이 말없이 틀리지 않게', desc: '백업 · 감시 · 이전 · 권한 최소화. 「성공」으로 보이는 실패를 잡는다.' },
-  { lv: 3, name: '처음부터 되살리기', en: 'Rebuild from scratch', bar: '지워져도 다시 세울 수 있게', desc: '코드로 된 인프라 · 복구 시간 측정 · 여러 대.' },
-  { lv: 4, name: '여럿이 쓰는 서비스', en: 'Shared services', bar: '많은 사람이 쓰는 서비스를 지키는 일', desc: '서비스 규모 장애 · 용량과 비용 · 당직(온콜).' },
-  { lv: 5, name: '설계하고 남기기', en: 'Design and hand over', bar: '판단을 남이 따라 할 수 있게', desc: '설계 트레이드오프 · 문서.' },
+  { lv: 1, name: '한 대를 살리기', short: '고치기', en: 'One machine', bar: '기계 한 대 · 서비스 하나 안에서 끝나는 문제', desc: '설치 · BIOS · 부팅 · 로그 읽기 · 토큰 · 한도.' },
+  { lv: 2, name: '조용히 실패하지 않게', short: '지키기', en: 'No silent failures', bar: '자동으로 도는 것들이 말없이 틀리지 않게', desc: '백업 · 감시 · 이전 · 권한 최소화. 「성공」으로 보이는 실패를 잡는다.' },
+  { lv: 3, name: '처음부터 되살리기', short: '되살리기', en: 'Rebuild from scratch', bar: '지워져도 다시 세울 수 있게', desc: '코드로 된 인프라 · 복구 시간 측정 · 여러 대.' },
+  { lv: 4, name: '여럿이 쓰는 서비스', short: '넓히기', en: 'Shared services', bar: '많은 사람이 쓰는 서비스를 지키는 일', desc: '서비스 규모 장애 · 용량과 비용 · 당직(온콜).' },
+  { lv: 5, name: '설계하고 남기기', short: '남기기', en: 'Design and hand over', bar: '판단을 남이 따라 할 수 있게', desc: '설계 트레이드오프 · 문서.' },
 ];
 window.RANK = { lv: 1, note: '' };
 
