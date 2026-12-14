@@ -165,7 +165,9 @@
       else if (it.quote) h += '<blockquote class="st-quote">' + md(it.quote) + '</blockquote>';
       else if (it.photo != null) { var p = (r.photos || [])[it.photo]; if (p) h += photoHtml(p); }
       else if (it.term && r.terminal && r.terminal.length) h += termHtml(r);
-      else if (it.next) h += '<div class="next"><h2 id="s' + (n++) + '">' + esc(t('next')) + '</h2><p>' + md(it.next) + '</p></div>';
+      else if (it.next) h += '<div class="next"><h2 id="s' + (n++) + '">' + esc(t('next')) + '</h2><p>' + md(it.next) + '</p>' +
+        (it.nextOl ? '<ol class="st-list">' + it.nextOl.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ol>' : '') +
+        (it.nextUl ? '<ul class="st-list">' + it.nextUl.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
     });
     h += logHtml();
     h += '<p class="tags">' + (r.tags || []).map(esc).join(' · ') + '</p>';
