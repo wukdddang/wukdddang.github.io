@@ -162,8 +162,8 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       tags: ["PostgreSQL","WAL","pg_dump","CIFS","rsync"],
     },
     'nas-slow-source-2026-06': {
-      title: "It was not the NAS that was slow — the side doing the measuring was the culprit",
-      summary: "At work I diagnosed a NAS that people said was \"unstable now and then\". I suspected a failed disk and a failed network card, but measurements ruled out both. The slowness came from the side I measured from (a Wi-Fi laptop and a server on a slow network). The cause of the \"now and then\" instability is still unknown.",
+      title: "It was not the NAS that was slow — but I never tested the shutdowns",
+      summary: "At work I diagnosed a NAS that people said was \"unstable now and then\". I suspected a failed disk and a failed network card, but measurements ruled out both. The slowness came from the side I measured from (a Wi-Fi laptop and a server on a slow network). But this NAS was a device that suddenly shut down when it handled several jobs at once. My test kept sending one file at a time, so it never tested that symptom.",
       tags: ["NAS","Uptime Kuma","robocopy","dd","RTL8125"],
     },
     'raid5-storage-build-2026-06': {
@@ -556,7 +556,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     'nas-slow-source-2026-06': [
       {h: "A NAS that was unstable now and then"},
       {p: "At work there was a NAS (QNAP) that had long been thought of as \"unstable now and then\". A deployment document even said it had been left out for that reason. When I started cleaning up the infrastructure, I chose to tackle this first."},
-      {p: "First I put ping and port monitoring (Uptime Kuma) on 8 servers. Then I ran a load test that kept writing large files to the NAS."},
+      {p: "First I put ping and port monitoring (Uptime Kuma) on 8 servers. Then I ran a load test that kept writing large files to the NAS, one stream at a time."},
       {h: "I thought the disks or the network card had failed"},
       {p: "Under load the NAS looked very slow. I suspected two things:"},
       {ol: ["A failed disk or a failed RAID","A failed network card (Realtek RTL8125 2.5G). Many people say this chip gets unstable under load."]},
@@ -566,13 +566,15 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {h: "The slow side was the sender"},
       {p: "Changing the sender changed the numbers completely:"},
       {ul: ["From a Wi-Fi laptop: about 0.1 MB/s","From a server on a slow network: about 0.185 MB/s","From a wired server with NVMe: 8.9–47 MB/s"]},
-      {p: "That is a 50–250x difference. The bottleneck was the measuring side, not the NAS. It later turned out that the slow server sat on a separate network, and moving it onto the same network made it about 50x faster. The modest write speed looks like the cost of RAID5 parity and a low-power CPU (not a failure)."},
+      {p: "That is a 50–250x difference. The bottleneck was the measuring side, not the NAS. It later turned out that the slow server sat on a separate network, and moving it onto the same network made it about 50x faster. The modest write speed looks like the cost of RAID5 parity and a low-power CPU (a guess)."},
       {p: "Still, inside one switch, ping is usually under 1 ms. 12 ms suggests there may be routing or a VPN hop in between. So \"the fast wired server\" should only be read as \"much better than the slow server\". I have not checked the path yet."},
       {h: "Three measurement traps"},
       {ol: ["dd across the network reports cache speed. Without oflag=direct it showed \"9.0 GB/s\". The real speed came from the receiver's resource monitor (about 10 MB/s received).","Measure from a slow place and a healthy target looks guilty. Cross-check once more from a fast place.","It is easy to mistake a number taken under load for the normal one. Measure again at idle."]},
-      {h: "\"Now and then\" could not be made with load"},
-      {p: "The slowness was explained, but the original \"unstable now and then\" happened now and then regardless of load. It cannot be reproduced on purpose. So I left monitoring running all the time to catch the next moment it happens. Nothing has been caught since."},
-      {next: "Next time:", nextUl: ["Check the measuring side before the suspect.","Rule out hypotheses one at a time, each with a measurement. Strong circumstances are not proof.","For intermittent problems, do not force a repro; set up monitoring and wait."]},
+      {h: "I never tested the shutdowns"},
+      {p: "The slowness was explained, but the original \"unstable now and then\" was something else. Sending a single file to this NAS was fine. But once it started handling several jobs at once, it suddenly shut down."},
+      {p: "My load test kept writing one large file. So it never created that condition. \"The NAS is fine\" is only true as far as \"single-stream speed is fine\"."},
+      {p: "At the time I left monitoring running to catch the next occurrence. Nothing was caught, and I never found out why it shut down."},
+      {next: "Next time:", nextUl: ["Check the measuring side before the suspect.","Rule out hypotheses one at a time, each with a measurement. Strong circumstances are not proof.","For \"unstable now and then\", first ask when it happens. Test by recreating the condition that triggers it (several jobs at once)."]},
     ],
 
     'raid5-storage-build-2026-06': [
