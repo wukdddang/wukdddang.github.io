@@ -287,7 +287,7 @@
   function staticText() {
     document.documentElement.lang = TR ? TR.htmlLang : 'ko';
     if (TR && TR.meta) { document.title = TR.meta.title; var md0 = document.querySelector('meta[name=description]'); if (md0) md0.content = TR.meta.description; }
-    var b = document.querySelector('.top .brand'); if (b) b.textContent = t('brand');
+    var b = document.querySelector('.top .brand-t'); if (b) b.textContent = t('brand');
     var nav = document.querySelector('.top nav.main');
     if (nav) nav.innerHTML = '<a href="#/">' + esc(t('navAll')) + '</a>' +
       shownLevels().map(function (L) { return '<a href="#/s/' + L.lv + '" title="' + esc(L.bar) + '">' + esc(L.short || L.name) + '</a>'; }).join('') +

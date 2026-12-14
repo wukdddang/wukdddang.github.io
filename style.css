@@ -21,6 +21,9 @@ code{font-family:var(--mono);font-size:.85em;background:var(--code-bg);padding:.
 .sky{max-width:46rem;margin:0 auto;padding:1.4rem 1.4rem 0;color:#fff;text-shadow:0 1px 3px rgba(60,20,10,.55),0 2px 18px rgba(60,20,10,.45)}
 .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.6rem}
 .brand{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:#fff!important;text-decoration:none}
+.top{align-items:center}
+.brand{display:inline-flex;align-items:center;gap:.45rem}
+.brand .logo{width:1.35em;height:1.35em;flex:none;color:#fff;filter:drop-shadow(0 1px 3px rgba(60,20,10,.55))}
 .top nav{display:flex;gap:1.2rem;font-size:.92rem}
 .top .lang{margin-left:auto;gap:.15rem;font-size:.8rem}
 .top .lang a{padding:.1rem .45rem;border-radius:999px;border:1px solid transparent}
