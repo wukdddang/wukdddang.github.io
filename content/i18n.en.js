@@ -163,7 +163,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     },
     'nas-slow-source-2026-06': {
       title: "It was not the NAS that was slow — but I never tested the shutdowns",
-      summary: "At work I diagnosed a NAS that people said was \"unstable now and then\". I suspected a failed disk and a failed network card, but measurements ruled out both. The slowness came from the side I measured from (a Wi-Fi laptop and a server on a slow network). But this NAS was a device that suddenly shut down when it handled several jobs at once. My test kept sending one file at a time, so it never tested that symptom.",
+      summary: "At work I diagnosed a NAS that people said was \"unstable now and then\". I suspected a failed disk and a failed network card, but measurements ruled out both. The slowness came from the side I measured from (a Wi-Fi laptop and a server on a slow network). But this NAS was a device that suddenly shut down when it handled several jobs at once. My test kept sending one file at a time, so it never tested that symptom. The NAS was later removed, and the cause was never found.",
       tags: ["NAS","Uptime Kuma","robocopy","dd","RTL8125"],
     },
     'raid5-storage-build-2026-06': {
@@ -573,7 +573,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {h: "I never tested the shutdowns"},
       {p: "The slowness was explained, but the original \"unstable now and then\" was something else. Sending a single file to this NAS was fine. But once it started handling several jobs at once, it suddenly shut down."},
       {p: "My load test kept writing one large file. So it never created that condition. \"The NAS is fine\" is only true as far as \"single-stream speed is fine\"."},
-      {p: "At the time I left monitoring running to catch the next occurrence. Nothing was caught, and I never found out why it shut down."},
+      {p: "At the time I left monitoring running to catch the next occurrence. Nothing was caught. The NAS has since been removed, so it cannot be tested again. I never found out why it shut down."},
       {next: "Next time:", nextUl: ["Check the measuring side before the suspect.","Rule out hypotheses one at a time, each with a measurement. Strong circumstances are not proof.","For \"unstable now and then\", first ask when it happens. Test by recreating the condition that triggers it (several jobs at once)."]},
     ],
 
