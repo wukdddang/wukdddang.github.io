@@ -90,7 +90,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: 'I made a new token, and the monitor died with a 403',
       summary: 'The deploy-limit monitoring workflow failed with a 403 before dawn. The secret did not hold the new token; it held the old one I had already deleted.',
       tags: ['GitHub Actions', 'Secrets', 'Vercel API'],
-      photos: ['The monitoring workflow run that failed with 403'],
+      photos: ['The monitoring workflow that failed with 403 — the "count deploys" step (scheduled run before dawn, November 3)'],
     },
     'minipc-reboot-loop-2026-05': {
       title: 'The mini PC I thought I fixed rebooted 1–5 times a day — what the watchdog was hiding',
@@ -105,7 +105,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: '116 deploys in 24 hours — over the free limit, app updates stopped',
       summary: 'Committing and pushing every small edit pushed the whole team past the "100 per rolling 24 hours" deploy limit. One app\'s new question set did not go live for most of a day.',
       tags: ['Vercel', 'Hobby limit', 'GitHub Actions', 'Rules'],
-      photos: ['The deploy list — deploys of the same app piling up'],
+      photos: ['linux-daily commits on November 2 — ✕ 0/1 is Vercel\'s "Deployment rate limited — retry in 24 hours" (some rows left out)'],
     },
     'minipc-revival-2026-12': {
       title: 'Reviving the mini PC I had given up on — KVM · BIOS 0032 · Rocky Linux 10.3',
@@ -143,9 +143,9 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     },
     'backup-old-db-2026-12': {
       title: 'The backup "succeeded" for two weeks — it was just looking at a deleted DB',
-      summary: 'One app failed password authentication in the nightly backup. Following it up: that app had moved to a new DB two weeks earlier, and the backup had been "successfully" copying the old DB the whole time. It only showed up as a failure once the old DB was deleted the day before.',
+      summary: 'One app failed password authentication in the scheduled backup. Following it up: that app had moved to a new DB two weeks earlier, and the backup had been "successfully" copying the old DB the whole time. It only showed up as a failure once the old DB was deleted the day before.',
       tags: ['GitHub Actions', 'pg_dump', 'Vercel API', 'Neon', 'Silent failure'],
-      photos: ['The backup-failure alert that came before dawn', 'Backup results for 6 apps after the fix'],
+      photos: ['The backup-failure alert — an issue opened by the bot (DB address, IP and bucket name hidden)', 'Backup results for 6 apps after the fix (bucket name hidden)'],
       terminal: {
         0: { cmd: '# backup result (connection check test — deliberately wrong values)', out: '| linux-daily | ❌ | DB changed — app uses `<new DB ID>`, backup URL has `<old DB ID>` → update the secret |\n| hub         | ❌ | A Neon DB is attached in Vercel but there is no line in the list — not backed up |\nConnection check: 6 apps checked against Vercel Storage' },
         1: { cmd: '# after the fix', out: '| cert-daily   | ✅ | 1.5M · 9 tables · 6685 rows |\n| linux-daily  | ✅ | 2.9M · 19 tables · 4941 rows |\n| jp-vocab-app | ✅ | 1.5M · 26 tables · 15741 rows |\n| iching-app   | ✅ | 8.0K · 2 tables · 7 rows |\n| elec-prep    | ✅ | 32K · 15 tables · 53 rows |\n| hub          | ✅ | 296K · 2 tables · 11 rows |' },
@@ -318,8 +318,9 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     ],
 
     'backup-old-db-2026-12': [
-      { h: 'Only one failed in the nightly backup' },
-      { p: 'In the 03:40 backup on December 10, only linux-daily failed. The other 4 succeeded.' },
+      { h: 'Only one failed in the scheduled backup' },
+      { p: 'In the scheduled backup on December 10, only linux-daily failed. The other 4 succeeded.' },
+      { p: 'The backup was set to run at 03:40, but that day it actually ran at 16:53. GitHub scheduled runs sometimes start late.' },
       { quote: '`password authentication failed for user \'neondb_owner\'`' },
       { photo: 0 },
       { h: 'I thought the password had changed' },

@@ -157,8 +157,9 @@ window.STORIES = {
   ],
 
   'backup-old-db-2026-12': [
-    { h: '새벽 백업에서 하나만 실패했다' },
-    { p: '12월 10일 03:40 백업에서 linux-daily만 실패했다. 나머지 4개는 성공했다.' },
+    { h: '예약 백업에서 하나만 실패했다' },
+    { p: '12월 10일 예약 백업에서 linux-daily만 실패했다. 나머지 4개는 성공했다.' },
+    { p: '03:40에 돌도록 걸어 둔 백업이었지만, 이날 실제로 돈 시각은 16:53이었다. GitHub 예약 실행은 늦게 돌 때가 있다.' },
     { quote: '`password authentication failed for user \'neondb_owner\'`' },
     { photo: 0 },
     { h: '비밀번호가 바뀌었다고 봤다' },

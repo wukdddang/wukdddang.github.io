@@ -178,7 +178,7 @@ window.RECORDS = [
       ],
     },
     terminal: [],
-    photos: [{ at: 'state', src: '', caption: '403 으로 실패한 감시 워크플로 실행 화면', pending: true }],
+    photos: [{ at: 'state', src: 'photos/vercel-token-403-1.jpg', caption: '403 으로 실패한 감시 워크플로 — 「배포 수 세기」 단계 (11월 3일 새벽 예약 실행)' }],
     lessons: ['시각 두 개를 나란히 놓으면 풀리는 문제가 많다'],
   },
 
@@ -266,7 +266,7 @@ window.RECORDS = [
       ],
     },
     terminal: [],
-    photos: [{ at: 'state', src: '', caption: '배포 목록 — 같은 앱 배포가 줄줄이 쌓인 화면', pending: true }],
+    photos: [{ at: 'state', src: 'photos/vercel-deploy-quota-1.jpg', caption: '11월 2일 linux-daily 커밋 목록 — ✕ 0/1 은 Vercel 의 「Deployment rate limited — retry in 24 hours」 (일부 줄은 뺌)' }],
     lessons: ['한도의 「범위」와 「창」을 먼저 확인', '사람 습관이 원인이면 규칙 + 감시'],
   },
   {
@@ -365,7 +365,7 @@ window.RECORDS = [
       { cmd: 'aws s3 cp app.dump "s3://<bucket>/daily/2026-11-06/app.dump" --only-show-errors', out: '' },
       { cmd: 'pg_restore --no-owner --no-acl -d rehearsal_app app.dump && diff want.tsv got.tsv', out: '(차이 없음 → ✅ 행 수 일치)' },
     ],
-    photos: [{ at: 'end', src: '', caption: '첫 복구 리허설 결과 — 5개 앱 행 수 일치 (버킷 이름 가림)', pending: true }],
+    photos: [{ at: 'end', src: 'photos/app-db-s3-backup-1.jpg', caption: '첫 복구 리허설 결과 — 5개 앱 행 수 일치 (버킷 이름 가림)' }],
     lessons: ['백업은 복원해 봐야 백업', '권한은 「삭제 없음」까지 좁힌다'],
   },
   {
@@ -398,9 +398,9 @@ window.RECORDS = [
     title: '백업은 2주 동안 「성공」했다 — 지운 DB 를 보고 있었을 뿐',
     level: 2, kind: 'incident', status: 'solved',
     tags: ['GitHub Actions', 'pg_dump', 'Vercel API', 'Neon', '조용한 실패'],
-    summary: '새벽 백업에서 한 앱만 비밀번호 인증 실패가 났다. 따라가 보니 그 앱은 2주 전에 새 DB 로 옮겼고, 백업은 그동안 옛 DB 를 「성공」으로 복사하고 있었다. 전날 옛 DB 를 지우자 그제야 실패로 드러났다.',
+    summary: '예약 백업에서 한 앱만 비밀번호 인증 실패가 났다. 따라가 보니 그 앱은 2주 전에 새 DB 로 옮겼고, 백업은 그동안 옛 DB 를 「성공」으로 복사하고 있었다. 전날 옛 DB 를 지우자 그제야 실패로 드러났다.',
     what: [
-      '12/10 03:40 백업에서 linux-daily 만 실패, 나머지 4개 앱은 성공.',
+      '12/10 예약 백업(03:40 예정 · 실제 실행 16:53)에서 linux-daily 만 실패, 나머지 4개 앱은 성공.',
       '`password authentication failed for user \'neondb_owner\'`',
     ],
     impact: [
@@ -424,11 +424,11 @@ window.RECORDS = [
       '한계(적어 둠): 줄의 ID 만 고치고 주소를 안 고치면 못 잡는다 → ID 와 주소는 같은 API 응답에서 함께 받는다.',
     ],
     play: {
-      intro: '새벽 백업 실패 메일이 왔다. 앱 5개 중 하나만 실패. 어제까지는 다 성공했다.',
+      intro: '예약 백업 실패 메일이 왔다. 앱 5개 중 하나만 실패. 어제까지는 다 성공했다.',
       clues: [
         { label: '실패 메시지', code: 'pg_dump: error: connection to server at "<옛 DB 호스트>" failed:\nERROR: password authentication failed for user \'neondb_owner\'' },
         { label: '그 앱의 지금 DB 주소', code: '앱이 연결된 DB:   <새 DB 호스트> (11/24 이전한 새 DB)\n백업이 부른 DB:   <옛 DB 호스트>' },
-        { label: '바뀐 것 연대표', code: '11/09  백업 주소 비밀값 마지막 수정\n11/24  앱 DB 를 새 DB 로 이전\n12/09  옛 DB 삭제 (14시)\n12/10  백업 실패 (03:40)' },
+        { label: '바뀐 것 연대표', code: '11/09  백업 주소 비밀값 마지막 수정\n11/24  앱 DB 를 새 DB 로 이전\n12/09  옛 DB 삭제 (14시)\n12/10  백업 실패 (16:53 실행)' },
       ],
       question: '진짜 문제는 무엇이고, 어떻게 막을까요?',
       options: [
@@ -441,7 +441,7 @@ window.RECORDS = [
       { cmd: '# 백업 결과 (연결 대조 시험 — 일부러 틀린 값)', out: '| linux-daily | ❌ | DB 가 바뀌었다 — 앱은 `<새 DB ID>`, 백업 주소는 `<옛 DB ID>` → 비밀값 갱신 필요 |\n| hub         | ❌ | Vercel 에 Neon DB 가 연결돼 있는데 목록에 줄이 없다 — 백업 안 됨 |\n연결 대조: Vercel Storage 기준 앱 6개 확인' },
       { cmd: '# 고친 뒤', out: '| cert-daily   | ✅ | 1.5M · 테이블 9 · 행 6685 |\n| linux-daily  | ✅ | 2.9M · 테이블 19 · 행 4941 |\n| jp-vocab-app | ✅ | 1.5M · 테이블 26 · 행 15741 |\n| iching-app   | ✅ | 8.0K · 테이블 2 · 행 7 |\n| elec-prep    | ✅ | 32K · 테이블 15 · 행 53 |\n| hub          | ✅ | 296K · 테이블 2 · 행 11 |' },
     ],
-    photos: [{ at: 'state', src: '', caption: '새벽에 온 백업 실패 알림', pending: true }, { at: 'end', src: '', caption: '고친 뒤 6개 앱 백업 결과 표', pending: true }],
+    photos: [{ at: 'state', src: 'photos/backup-old-db-1.jpg', caption: '백업 실패 알림 — 봇이 연 이슈 (DB 주소 · IP · 버킷 이름 가림)' }, { at: 'end', src: 'photos/backup-old-db-2.jpg', caption: '고친 뒤 6개 앱 백업 결과 표 (버킷 이름 가림)' }],
     lessons: ['「성공」이 무엇을 보고 성공인지 확인', '교훈을 기억이 아니라 장치로', '시험은 일부러 틀려서'],
   },
 ];
