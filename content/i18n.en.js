@@ -74,7 +74,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: 'The mini PC froze without a word — a temperature warning below absolute zero',
       summary: 'The mini PC running my services at home was frozen, answering neither SSH nor ping. I found a firmware-bug warning in dmesg, updated the BIOS, and set up a hardware watchdog so it reboots itself when it hangs.',
       tags: ['NUC14', 'Ubuntu 24.04', 'BIOS', 'watchdog', 'dmesg'],
-      photos: ['The mini PC that froze — NUC14MNK-B2 (taken in December when I turned it back on)', 'BIOS 0028 from the April update — the screen when I turned it back on in December (MAC address hidden)'],
+      photos: ['The mini PC that day — NUC14MNK-B2', 'F7 BIOS update screen (0020 → 0028)'],
     },
     'lab-vm-web-terminal-2026-10': {
   "title": "Opening a home practice VM to my devices only — there was one more path I thought I had closed",
@@ -100,9 +100,9 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
   }
 },
     'vercel-token-403-2026-11': {
-      title: 'I made a new token, and the monitor died with a 403',
-      summary: 'The deploy-limit monitoring workflow failed with a 403 before dawn. The secret did not hold the new token; it held the old one I had already deleted.',
-      tags: ['GitHub Actions', 'Secrets', 'Vercel API'],
+      title: "I updated the secret 7 minutes before making the new token — a monitoring workflow ran on a deleted token and got 403",
+      summary: "A GitHub Actions workflow that watches the deploy limit failed with 403 on a scheduled early-morning run. Manual runs had succeeded, so it was not a permission-scope problem. Lining up the timestamps showed I had edited the secret 7 minutes before creating the new token. The secret held the old token, which I had already deleted.",
+      tags: ["GitHub Actions","Secrets","token rotation","Vercel API"],
       photos: ['The monitoring workflow that failed with 403 — the "count deploys" step (scheduled run before dawn, November 3)'],
     },
     'minipc-reboot-loop-2026-05': {
@@ -115,9 +115,9 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'vercel-deploy-quota-2026-11': {
-      title: '116 deploys in 24 hours — over the free limit, app updates stopped',
-      summary: 'Committing and pushing every small edit pushed the whole team past the "100 per rolling 24 hours" deploy limit. One app\'s new question set did not go live for most of a day.',
-      tags: ['Vercel', 'Hobby limit', 'GitHub Actions', 'Rules'],
+      title: "116 deploys in 24 hours — a team-wide limit stopped releases, and I had misread how it counts in two ways",
+      summary: "Committing and pushing every small change pushed me past the team-wide limit of 100 deploys in the last 24 hours, and one app's new problem set went unpublished for almost a day. The limit counted the whole team, not each app, and it rolled over the last 24 hours, not at midnight. I set a rule to batch changes into one push, plus a monitor that counts deploys every 2 hours and alerts above 80.",
+      tags: ["Vercel","deploy limits","GitHub Actions","monitoring","rules"],
       photos: ['linux-daily commits on November 2 — ✕ 0/1 is Vercel\'s "Deployment rate limited — retry in 24 hours" (some rows left out)'],
     },
     'minipc-revival-2026-12': {
@@ -129,25 +129,25 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       ],
       summary: 'I connected the mini PC, unused since May, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. It passed the 24-hour idle test and a 30-minute load test, and I am watching it until the first check on December 19.',
       tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', 'Rescue mode'],
-      photos: ['NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C, with the mini PC BIOS in a MacBook window (MAC address hidden)', 'BIOS 0032 update — the F7 Flash Update screen (just before updating from 0028)', 'Rocky Linux 10.3 — the login screen in the KVM window'],
+      photos: ['NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C', 'BIOS 0032 update screen (F7)', 'First login on Rocky Linux 10.3'],
       terminal: {
         2: { note: 'sizes as recorded · layout rewritten' },
         3: { note: 'December 11, 22:25 · as recorded · layout rewritten' },
       },
     },
     'app-db-s3-backup-2026-11': {
-      title: 'A DB that can only roll back 6 hours — nightly S3 backups and a monthly restore rehearsal',
-      summary: 'The free Postgres plan (Neon Free) could only roll back the last 6 hours. A mistake noticed a day later had no copy to return to. I set up nightly dumps to S3 and a monthly real restore that checks row counts.',
-      tags: ['AWS S3', 'IAM OIDC', 'GitHub Actions', 'pg_dump', 'AWS Budgets'],
+      title: "Zero copies outside the platform — nightly S3 dumps of 5 DBs, and a monthly restore that checks row counts",
+      summary: "The DBs of my five study apps (Neon free) could roll back only the last 6 hours, and there was no copy outside the platform. A GitHub Actions job now dumps them to S3 every night. No AWS key lives in the repo: it uses an OIDC role scoped to one bucket with no delete permission, and only lifecycle rules remove objects. Uploading is not the same as being able to restore, so every month a real restore checks the row counts.",
+      tags: ["AWS S3","IAM OIDC","GitHub Actions","pg_dump","restore drill","AWS Budgets"],
       photos: ['First restore rehearsal — row counts match for all 5 apps (bucket name hidden)'],
       terminal: {
         2: { out: '(no differences → ✅ row counts match)' },
       },
     },
     'neon-region-migration-2026-11': {
-      title: 'Moving the DB from the US to Singapore — not zero-downtime, but without mistakes',
-      summary: 'The apps are used in Korea but the DB was in the US, so the first screen took 2–3 seconds. I moved three apps\' DBs to Singapore and checked with row counts, sequences and per-table hashes that nothing was off.',
-      tags: ['PostgreSQL 18', 'pg_dump · pg_restore', 'WSL', 'Vercel regions', 'md5 check'],
+      title: "Moving 3 DBs from the US to Singapore — a move verified by row counts, sequences and hashes, and the delay it did not fix",
+      summary: "The apps are used in Korea but the DBs were in the US, so first screens took 2–3 seconds. I moved three apps' DBs to Singapore, compared row counts, sequences and per-table hashes against the old DBs, and moved the backup address that pointed at them too. One app was still slow afterwards. The cause I guessed from reading the code was wrong; measuring in the browser showed a background re-download mixed into the first load.",
+      tags: ["PostgreSQL 18","pg_dump · pg_restore","region move","data verification","Vercel regions"],
       photos: [],
       terminal: {
         0: { cmd: '# same query per table on the old DB and the new DB → compare results', out: '(values omitted — row counts, sequences and hashes match for every table of all 3 apps)', note: 'query shape is illustrative' },
@@ -281,9 +281,9 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'neon-egress-loop-2026-11': {
-      title: "A free DB at 88% of its monthly transfer — a read that emptied the cache and called itself again",
-      summary: "The free DB for my study app (linux-daily) had used 4.37GB of its 5GB monthly transfer. At 100% the DB stops until next month. Per-query call counts showed a loop: a fresh fetch emptied the cache and called itself again every 0.75 seconds. I broke the loop and added a check that measures request volume before pushing.",
-      tags: ["Neon","PostgreSQL","pg_stat_statements","PWA","E2E"],
+      title: "A free DB at 88% of its monthly transfer — no graph, so per-query call counts found a loop running every 0.75 seconds",
+      summary: "An alert said my study app's free DB (Neon) had used 4.37GB of its 5GB monthly transfer. At 100% the DB stops until next month. The free plan blocks the per-day graph, so I estimated from per-query call counts in pg_stat_statements. A read in the app code was emptying the cache and calling itself again every 0.75 seconds. Even after the fix was deployed, an open tab kept calling with the old code. I broke the loop and put a request-volume check in front of every push.",
+      tags: ["Neon","PostgreSQL","pg_stat_statements","usage limits","pre-push check"],
     },
     'readdress-cutover-2026-12': {
       title: "Moving four servers to a new network — move only the cable and they vanish, and the \"OK\" check lied",

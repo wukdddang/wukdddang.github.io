@@ -114,7 +114,7 @@ window.RECORDS = [
       { cmd: "sudo sed -i 's/^blacklist wdat_wdt/# blacklist wdat_wdt/' /lib/modprobe.d/blacklist_linux-hwe-6.17_*.conf", out: '' },
       { cmd: 'sudo dmesg | grep -i watchdog', out: "systemd[1]: Using hardware watchdog 'wdat_wdt', version 0, device /dev/watchdog0\nsystemd[1]: Watchdog running with a timeout of 30s." },
     ],
-    photos: [{ at: 'state', src: 'photos/minipc-hang-1.jpg', caption: '멈췄던 그 미니PC — NUC14MNK-B2 (12월에 다시 켰을 때 찍음)' }, { at: 'fix', src: 'photos/minipc-hang-2.jpg', caption: '4월에 올린 BIOS 0028 — 12월에 다시 켰을 때 화면 (MAC 주소 가림)' }],
+    photos: [{ at: 'state', src: '', caption: '그날의 미니PC — NUC14MNK-B2', pending: true }, { at: 'fix', src: '', caption: 'F7 BIOS 업데이트 화면 (0020 → 0028)', pending: true }],
     lessons: ['조용한 멈춤에는 cron 이 아니라 하드웨어 watchdog', '블랙리스트는 /etc 보다 /lib 이 이길 때가 있다 — 경로 전부 grep'],
   },
   {
@@ -156,10 +156,10 @@ window.RECORDS = [
   {
     id: 'vercel-token-403-2026-11',
     date: '2026-11-03',
-    title: '토큰을 새로 만들었는데 감시가 403 으로 죽었다',
+    title: "비밀값을 새 토큰보다 7분 먼저 바꿨다 — 감시 워크플로가 지운 토큰으로 돌다 403",
     level: 1, kind: 'incident', status: 'solved',
-    tags: ['GitHub Actions', 'Secrets', 'Vercel API'],
-    summary: '배포 한도 감시 워크플로가 새벽에 403 으로 실패했다. 비밀값에 들어 있던 건 새 토큰이 아니라, 이미 지운 옛 토큰이었다.',
+    tags: ["GitHub Actions","Secrets","토큰 교체","Vercel API"],
+    summary: "배포 한도를 감시하는 GitHub Actions 워크플로가 새벽 예약 실행에서 403 으로 실패했다. 손으로 돌린 실행은 성공했으니 권한 범위 문제는 아니었다. 시각을 나란히 놓자, 비밀값을 새 토큰 생성보다 7분 먼저 고친 것이 드러났다. 비밀값에 들어 있던 건 이미 지운 옛 토큰이었다.",
     what: ['배포 한도 감시(GitHub Actions)의 예약 실행 #4 가 `HTTP 403 Forbidden` 으로 실패했다. 수동 실행 #1~3 은 성공했었다.'],
     impact: ['감시가 멈춤 — 한도를 넘어도 알림이 오지 않는 상태.'],
     cause: [
@@ -241,10 +241,10 @@ window.RECORDS = [
   {
     id: 'vercel-deploy-quota-2026-11',
     date: '2026-11-02',
-    title: '24시간에 배포 116번 — 무료 한도를 넘어 앱 갱신이 멈췄다',
+    title: "24시간에 배포 116번 — 팀 단위 한도에 걸려 반영이 멈췄고, 세는 방식을 두 번 잘못 알았다",
     level: 1, kind: 'incident', status: 'solved',
-    tags: ['Vercel', 'Hobby 한도', 'GitHub Actions', '규칙'],
-    summary: '작은 수정마다 커밋하고 푸시한 결과, 팀 전체의 「최근 24시간 100회」 배포 한도를 넘었다. 한 앱의 새 문제 세트가 하루 가까이 반영되지 않았다.',
+    tags: ["Vercel","배포 한도","GitHub Actions","감시","규칙"],
+    summary: "작은 수정마다 커밋하고 푸시한 결과, 팀 전체의 「최근 24시간 100회」 배포 한도를 넘어 한 앱의 새 문제 세트가 하루 가까이 반영되지 않았다. 한도는 앱마다가 아니라 팀 전체로 셌고, 자정이 아니라 최근 24시간으로 굴러갔다. 묶어서 한 번만 푸시하는 규칙과, 2시간마다 배포 수를 세 80건을 넘으면 알리는 감시를 같이 뒀다.",
     what: ['최근 24시간 배포 116건: linux-daily 97 · jp-vocab-app 14 · cert-daily 3 · 기타 2.'],
     impact: ['cert-daily 의 새 문제 20개가 GitHub 에는 올라갔지만 라이브에 반영되지 않음.', '한도는 자정 초기화가 아니라 「굴러가는 24시간」이라, 언제 풀리는지 계산해야 했다.'],
     cause: [
@@ -331,9 +331,9 @@ window.RECORDS = [
       { note: '12월 11일 22:25 · 기록 그대로 · 모양은 다시 적음', cmd: 'uptime', out: 'up 1 day, 1:41,  load average: 0.00' },
     ],
     photos: [
-      { at: 'state', src: 'photos/minipc-revival-1.jpg', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C, 맥북 창에 미니PC BIOS 가 떴다 (MAC 주소 가림)' },
-      { at: 'fix', src: 'photos/minipc-revival-2.jpg', caption: 'BIOS 0032 업데이트 — F7 Flash Update 화면 (0028 에서 올리기 직전)' },
-      { at: 'end', src: 'photos/minipc-revival-3.jpg', caption: 'Rocky Linux 10.3 — KVM 창에 뜬 로그인 화면' },
+      { at: 'state', src: '', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C', pending: true },
+      { at: 'fix', src: '', caption: 'BIOS 0032 업데이트 화면 (F7)', pending: true },
+      { at: 'end', src: '', caption: 'Rocky Linux 10.3 첫 로그인', pending: true },
     ],
     lessons: ['포맷 전 회수는 「비밀번호가 있을 때」만 계획이다', '판별용 OS 에는 판별을 흐리는 설정을 넣지 않는다'],
   },
@@ -341,10 +341,10 @@ window.RECORDS = [
     {
     id: 'app-db-s3-backup-2026-11',
     date: '2026-11-06',
-    title: '되돌리기가 6시간뿐인 DB — 매일 밤 S3 백업과 매월 복구 리허설',
+    title: "플랫폼 밖 사본 0개 — DB 5개를 매일 S3 로, 매월 복원해 행 수까지 맞춰 보기",
     level: 2, kind: 'build', status: 'solved',
-    tags: ['AWS S3', 'IAM OIDC', 'GitHub Actions', 'pg_dump', 'AWS Budgets'],
-    summary: '무료 Postgres(Neon Free)의 자체 되돌리기는 최근 6시간뿐이었다. 하루 뒤에 안 실수에는 사본이 없었다. 매일 밤 덤프를 S3 로, 매월 실제로 복원해 행 수까지 맞춰 보는 체계를 만들었다.',
+    tags: ["AWS S3","IAM OIDC","GitHub Actions","pg_dump","복구 리허설","AWS Budgets"],
+    summary: "공부 앱 5개의 DB(Neon 무료)는 자체 되돌리기가 최근 6시간뿐이었고, 플랫폼 밖 사본은 하나도 없었다. 매일 밤 GitHub Actions 가 덤프를 떠 S3 에 올리게 했다. AWS 키는 저장소에 두지 않고 OIDC 역할로, 권한은 버킷 하나 · 삭제 없음으로 좁혔고, 지우는 건 수명 주기 규칙만 한다. 올라가는 것과 되살릴 수 있는 건 달라서, 매월 실제로 복원해 행 수를 맞춰 본다.",
     what: [
       '공부 앱 5개의 기록(카드 진도 · 오답 · 질문)은 다시 만들 수 없는 데이터다.',
       'Neon Free 의 instant restore 는 최근 6시간 · 변경 기록 1GB 까지.',
@@ -377,10 +377,10 @@ window.RECORDS = [
   {
     id: 'neon-region-migration-2026-11',
     date: '2026-11-09',
-    title: 'DB 를 미국에서 싱가포르로 — 무중단은 아니어도, 틀리지 않게 옮기기',
+    title: "DB 3개를 미국에서 싱가포르로 — 행 수 · 시퀀스 · 해시로 검증한 이전, 그리고 이전으로 안 풀린 지연",
     level: 2, kind: 'migration', status: 'solved',
-    tags: ['PostgreSQL 18', 'pg_dump · pg_restore', 'WSL', 'Vercel regions', 'md5 검증'],
-    summary: '한국에서 쓰는 앱인데 DB 가 미국에 있어 첫 화면이 2~3초씩 걸렸다. 앱 3개의 DB 를 싱가포르로 옮기고, 행 수 · 시퀀스 · 테이블별 해시로 하나도 틀리지 않았는지 확인했다.',
+    tags: ["PostgreSQL 18","pg_dump · pg_restore","리전 이전","데이터 검증","Vercel regions"],
+    summary: "한국에서 쓰는 앱인데 DB 가 미국에 있어 첫 화면이 2~3초씩 걸렸다. 앱 3개의 DB 를 싱가포르로 옮기면서 행 수 · 시퀀스 · 테이블별 해시를 옛 DB 와 비교했고, 그 DB 를 바라보던 백업 주소도 같이 옮겼다. 한 앱은 옮긴 뒤에도 느렸다. 코드를 읽고 짐작한 원인은 틀렸고, 브라우저에서 재 보니 첫 화면 뒤에 도는 재다운로드가 섞여 있었다.",
     what: ['cert-daily · linux-daily · jp-vocab-app 의 Neon DB(미국) → 싱가포르 새 DB, 앱 서버 함수도 싱가포르(sin1)로.'],
     impact: ['cert-daily 첫 화면: 따뜻할 때 약 450~480ms, 식었을 때 2.4~2.9초 → 약 290ms.', 'linux-daily 는 여전히 4.5~6.6초. 처음엔 「API 17번 차례 호출」 탓으로 봤지만 틀렸다 — 실측하니 4단계 호출 + 첫 화면 뒤 3초 늦게 도는 백그라운드 재다운로드가 섞인 숫자였다(별도 수정).'],
     cause: [
@@ -684,13 +684,13 @@ window.RECORDS = [
   {
     id: "neon-egress-loop-2026-11",
     date: "2026-11-23",
-    title: "무료 DB 전송량이 한 달에 88% — 조회가 캐시를 비우고 자기를 다시 부른 고리",
+    title: "무료 DB 전송량 88% 경보 — 그래프 없이 쿼리별 호출 수로 0.75초마다 도는 고리를 찾았다",
     level: 1,
     kind: "incident",
     status: "solved",
     where: "home",
-    tags: ["Neon","PostgreSQL","pg_stat_statements","PWA","E2E"],
-    summary: "공부 앱(linux-daily)의 무료 DB 월 전송량이 5GB 중 4.37GB까지 찼다. 100%가 되면 다음 달까지 DB가 멈춘다. 쿼리별 호출 수를 보니, 새로 받기가 캐시를 비우고 자기를 다시 부르는 고리가 0.75초마다 돌고 있었다. 고리를 끊고, 푸시 전에 요청 양을 재는 검사를 넣었다.",
+    tags: ["Neon","PostgreSQL","pg_stat_statements","사용량 한도","배포 전 검사"],
+    summary: "공부 앱의 무료 DB(Neon) 월 전송량이 5GB 중 4.37GB까지 찼다는 경보가 왔다. 100%가 되면 다음 달까지 DB가 멈춘다. 날짜별 그래프는 무료 플랜에서 막혀 있어서, pg_stat_statements 의 쿼리별 호출 수로 어림했다. 앱 코드의 조회가 캐시를 비우고 자기를 다시 부르는 고리가 0.75초마다 돌고 있었다. 고치고 배포한 뒤에도 열려 있던 탭이 옛 코드로 계속 불렀다. 고리를 끊고, 푸시 전에 요청 양을 재는 관문을 배포 절차에 넣었다.",
     photos: [],
   },
   {
