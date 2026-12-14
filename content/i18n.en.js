@@ -566,7 +566,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {h: "The slow side was the sender"},
       {p: "Changing the sender changed the numbers completely:"},
       {ul: ["From a Wi-Fi laptop: about 0.1 MB/s","From a server on a slow network: about 0.185 MB/s","From a wired server with NVMe: 8.9–47 MB/s"]},
-      {p: "That is a 50–250x difference. The bottleneck was the measuring side, not the NAS. It later turned out that the slow server sat on a separate network, and moving it onto the same network made it about 50x faster. The modest write speed looks like the cost of RAID5 parity and a low-power CPU (a guess)."},
+      {p: "That is a 50–250x difference. The bottleneck was the measuring side, not the NAS. It later turned out that the slow server had been moved to another network during network separation work. Moving it back made it about 50x faster. The modest write speed looks like the cost of RAID5 parity and a low-power CPU (a guess)."},
       {p: "Still, inside one switch, ping is usually under 1 ms. 12 ms suggests there may be routing or a VPN hop in between. So \"the fast wired server\" should only be read as \"much better than the slow server\". I have not checked the path yet."},
       {h: "Three measurement traps"},
       {ol: ["dd across the network reports cache speed. Without oflag=direct it showed \"9.0 GB/s\". The real speed came from the receiver's resource monitor (about 10 MB/s received).","Measure from a slow place and a healthy target looks guilty. Cross-check once more from a fast place.","It is easy to mistake a number taken under load for the normal one. Measure again at idle."]},
