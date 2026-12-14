@@ -17,7 +17,7 @@ window.I18N.en = {
     heroLine: 'Things that happened while running a home server and personal services. What happened, what I tried, where I was wrong, and how it got fixed.',
     heroMeta: '{n} posts · since {since}',
     down: '↓ Read posts',
-    nowLabel: 'Working on now (as of {date})', nowLog: 'How it changed', related: 'Related post',
+    nowLabel: 'Working on now (as of {date})', nowLog: 'How it changed', nowMore: 'Details in the post', related: 'Related post',
     todo: 'Not written yet — ',
     tocLevels: 'Stages', tocPost: 'In this post', tocAbout: 'About', top: '↑ Back to top', tocAria: 'Contents',
     notFound: 'Post not found', backToList: 'Back to list',
@@ -67,12 +67,7 @@ window.I18N.en = {
   },
   now: {
     title: 'Watching the mini PC',
-    text: 'Leaving it running without changing anything and checking that it does not reboot. First verdict on Saturday, December 19. Then I install the graphics firmware and watch again until December 28. If neither period has a reboot, the things that must always be on (the practice terminal, monitoring) move to this mini PC.',
-    log: [
-      { date: '2026-12-10', text: 'Fresh install of BIOS 0032 and Rocky Linux 10.3, and a 24-hour idle test started. The condition set then: "no watchdog reboot for one month".' },
-      { date: '2026-12-11', text: 'Passed the 24-hour idle test (0 reboots) and a 30-minute load test (peak 72–74°C, no shutdowns). The new OS has no watchdog, so the condition became "0 reboots for two weeks (verdict on December 24) + 3–4 days after installing the graphics firmware".' },
-      { date: '2026-12-13', text: 'Decided to shorten the watch. First verdict December 24 → December 19; the watch after the firmware install 3–4 days → about a week (until December 28).' },
-    ],
+    text: 'I am leaving it running without changing anything and checking that it does not reboot. The first verdict is on Saturday, December 19. After that I install the graphics firmware and watch again until December 28. If it passes both, the things that must always be on (the practice terminal, monitoring) move to this mini PC.',
   },
   records: {
     'minipc-hang-2026-04': {
@@ -114,6 +109,11 @@ window.I18N.en = {
     },
     'minipc-revival-2026-12': {
       title: 'Reviving the mini PC I had given up on — KVM · BIOS 0032 · Rocky Linux 10.3',
+      log: [
+        { date: '2026-12-10', title: 'Start', text: 'I updated the BIOS to 0032 and installed Rocky Linux 10.3 fresh. That night I started a 24-hour test of leaving it on without doing anything.', changes: [{ k: 'Pass condition', to: 'No watchdog reboot for one month' }] },
+        { date: '2026-12-11', title: 'Tests passed, condition changed', text: 'There was not a single reboot in 24 hours. It did not shut off under 30 minutes of load either, and the highest temperature was 72–74°C. But the new OS has no watchdog installed, so the original condition no longer made sense.', changes: [{ k: 'Pass condition', from: 'No watchdog reboot for one month', to: '0 reboots for two weeks (verdict on December 24) + 3–4 days after installing the graphics firmware' }] },
+        { date: '2026-12-13', title: 'Watch period split differently', text: 'I moved the first verdict five days earlier and lengthened the watch after the firmware install by about the same amount. The watch still ends around December 28.', changes: [{ k: 'First verdict', from: 'December 24', to: 'December 19 (Sat)' }, { k: 'Watch after firmware', from: '3–4 days', to: 'About a week (until December 28)' }] },
+      ],
       summary: 'I connected the mini PC, switched off for three months, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. On December 10 I started a 24-hour idle test.',
       tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', 'Rescue mode'],
       photos: ['NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C', 'BIOS 0032 update screen (F7)', 'First login on Rocky Linux 10.3'],
@@ -153,7 +153,7 @@ window.I18N.en = {
     },
   },
   quests: [
-    { title: 'Mini PC one-month stability verdict', note: '0 watchdog reboots · replace it if it recurs' },
+    { title: 'Mini PC watch verdict', note: 'First on December 19 · after the firmware, until December 28 · 0 reboots · replace it if it recurs' },
     { title: 'Move the practice terminal and Zabbix to the mini PC', note: 'Things that must always be on come first · decide how to expose them (Tailscale / Tunnel)' },
     { title: 'Move one app to self-hosting', note: 'Keep the current deployment as a fallback and run both for 2–4 weeks' },
     { title: 'Mini PC backups to S3 · monitor for "silent backup failures"', note: 'restic · Zabbix' },
@@ -272,7 +272,7 @@ window.I18N.en = {
       { term: true },
       { photo: 2 },
       { h: 'Still watching' },
-      { p: 'Over about an hour and a half of firmware, rescue mode and install, it never shut off or rebooted. That is one observation. After that I started a test where it is left on for 24 hours doing nothing. If there is no reboot for one month, I move to the next step. If it happens again, I replace the machine.' },
+      { p: 'Over about an hour and a half of firmware, rescue mode and install, it never shut off or rebooted. That is one observation. After that I started a test where it is left on for 24 hours doing nothing. The pass condition changed twice after that; it is written down below under "How it changed". If it happens again, I replace the machine.' },
       { next: 'Put the account password in the password manager on the day the server is installed. That way it can be opened on the day it breaks.' },
     ],
 

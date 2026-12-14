@@ -155,4 +155,18 @@ html:lang(en) body{word-break:normal}
 .cv ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:.95rem;opacity:.9}
 .cv ul li{margin:.15rem 0}
 @media (max-width:640px){.cv>li{grid-template-columns:1fr}}
-.now p{margin:0 0 .4rem} .now-h{margin:.6rem 0 .2rem!important} .now-log{margin:0;padding-left:1.1rem} .now-log li{margin:.15rem 0}
+.now p{margin:0}
+.tl{list-style:none;margin:1rem 0 0;padding:0 0 0 1.3rem;border-left:2px solid var(--line)}
+.tl li{position:relative;margin:0 0 1.6rem}
+.tl li:last-child{margin-bottom:.4rem}
+.tl li::before{content:'';position:absolute;left:calc(-1.3rem - 6px);top:.42rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-d{font-weight:700;font-size:1rem}
+.tl-d span{font-weight:400;color:var(--mute);margin-left:.35rem}
+.paper .tl p{margin:.35rem 0 .55rem}
+.tl-c{margin:0;padding:.55rem .85rem;border-radius:8px;background:rgba(0,0,0,.28);font-size:.9rem}
+.tl-c div{display:grid;grid-template-columns:7.5rem 1fr;gap:.8rem;padding:.15rem 0}
+.tl-c dt{color:var(--mute)}
+.tl-c dd{margin:0}
+.tl-c s{color:var(--mute)}
+.tl-c .ar{color:var(--accent);margin:0 .15rem}
+@media (max-width:560px){.tl-c div{grid-template-columns:1fr;gap:0}}
