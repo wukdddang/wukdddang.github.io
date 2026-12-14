@@ -114,7 +114,7 @@ window.RECORDS = [
       { cmd: "sudo sed -i 's/^blacklist wdat_wdt/# blacklist wdat_wdt/' /lib/modprobe.d/blacklist_linux-hwe-6.17_*.conf", out: '' },
       { cmd: 'sudo dmesg | grep -i watchdog', out: "systemd[1]: Using hardware watchdog 'wdat_wdt', version 0, device /dev/watchdog0\nsystemd[1]: Watchdog running with a timeout of 30s." },
     ],
-    photos: [{ at: 'state', src: '', caption: '그날의 미니PC — NUC14MNK-B2', pending: true }, { at: 'fix', src: '', caption: 'F7 BIOS 업데이트 화면 (0020 → 0028)', pending: true }],
+    photos: [{ at: 'state', src: 'photos/minipc-hang-1.jpg', caption: '멈췄던 그 미니PC — NUC14MNK-B2 (12월에 다시 켰을 때 찍음)' }, { at: 'fix', src: 'photos/minipc-hang-2.jpg', caption: '4월에 올린 BIOS 0028 — 12월에 다시 켰을 때 화면 (MAC 주소 가림)' }],
     lessons: ['조용한 멈춤에는 cron 이 아니라 하드웨어 watchdog', '블랙리스트는 /etc 보다 /lib 이 이길 때가 있다 — 경로 전부 grep'],
   },
   {
@@ -331,9 +331,9 @@ window.RECORDS = [
       { note: '12월 11일 22:25 · 기록 그대로 · 모양은 다시 적음', cmd: 'uptime', out: 'up 1 day, 1:41,  load average: 0.00' },
     ],
     photos: [
-      { at: 'state', src: '', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C', pending: true },
-      { at: 'fix', src: '', caption: 'BIOS 0032 업데이트 화면 (F7)', pending: true },
-      { at: 'end', src: '', caption: 'Rocky Linux 10.3 첫 로그인', pending: true },
+      { at: 'state', src: 'photos/minipc-revival-1.jpg', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C, 맥북 창에 미니PC BIOS 가 떴다 (MAC 주소 가림)' },
+      { at: 'fix', src: 'photos/minipc-revival-2.jpg', caption: 'BIOS 0032 업데이트 — F7 Flash Update 화면 (0028 에서 올리기 직전)' },
+      { at: 'end', src: 'photos/minipc-revival-3.jpg', caption: 'Rocky Linux 10.3 — KVM 창에 뜬 로그인 화면' },
     ],
     lessons: ['포맷 전 회수는 「비밀번호가 있을 때」만 계획이다', '판별용 OS 에는 판별을 흐리는 설정을 넣지 않는다'],
   },

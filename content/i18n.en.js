@@ -74,7 +74,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: 'The mini PC froze without a word — a temperature warning below absolute zero',
       summary: 'The mini PC running my services at home was frozen, answering neither SSH nor ping. I found a firmware-bug warning in dmesg, updated the BIOS, and set up a hardware watchdog so it reboots itself when it hangs.',
       tags: ['NUC14', 'Ubuntu 24.04', 'BIOS', 'watchdog', 'dmesg'],
-      photos: ['The mini PC that day — NUC14MNK-B2', 'F7 BIOS update screen (0020 → 0028)'],
+      photos: ['The mini PC that froze — NUC14MNK-B2 (taken in December when I turned it back on)', 'BIOS 0028 from the April update — the screen when I turned it back on in December (MAC address hidden)'],
     },
     'lab-vm-web-terminal-2026-10': {
   "title": "Opening a home practice VM to my devices only — there was one more path I thought I had closed",
@@ -129,7 +129,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       ],
       summary: 'I connected the mini PC, unused since May, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. It passed the 24-hour idle test and a 30-minute load test, and I am watching it until the first check on December 19.',
       tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', 'Rescue mode'],
-      photos: ['NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C', 'BIOS 0032 update screen (F7)', 'First login on Rocky Linux 10.3'],
+      photos: ['NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C, with the mini PC BIOS in a MacBook window (MAC address hidden)', 'BIOS 0032 update — the F7 Flash Update screen (just before updating from 0028)', 'Rocky Linux 10.3 — the login screen in the KVM window'],
       terminal: {
         2: { note: 'sizes as recorded · layout rewritten' },
         3: { note: 'December 11, 22:25 · as recorded · layout rewritten' },

@@ -78,7 +78,7 @@ navAll: 'すべて', stageEmpty: 'この分類の記事はまだありません�
       title: 'ミニPCが黙って止まった — 絶対零度より低い温度の警告',
       summary: '自宅でサービスを動かしていたミニPCが、SSHもpingも通らない状態で止まっていた。dmesg のファームウェアバグ警告を見つけてBIOSを上げ、ハードウェア watchdog で「止まったら自分で再起動する」経路を作った。',
       tags: ['NUC14', 'Ubuntu 24.04', 'BIOS', 'watchdog', 'dmesg'],
-      photos: ['あの日のミニPC — NUC14MNK-B2', 'F7 BIOS 更新画面 (0020 → 0028)'],
+      photos: ['止まったあのミニPC — NUC14MNK-B2 (12月に再び起動したときに撮影)', '4月に上げた BIOS 0028 — 12月に再び起動したときの画面 (MACアドレスは伏せた)'],
       terminal: {},
     },
     'lab-vm-web-terminal-2026-10': {
@@ -136,7 +136,7 @@ navAll: 'すべて', stageEmpty: 'この分類の記事はまだありません�
       ],
       summary: '5月から電源を切っていたミニPCをUSB KVMでMacBookにつなぎ、BIOSを上げてRocky Linuxを新しく入れた。昔のログを先に回収する計画は失敗した。24時間放置テストと30分の負荷テストは通過し、12月19日の1回目の判定まで様子を見ている。',
       tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', 'レスキューモード'],
-      photos: ['NanoKVM-USB の接続 — ミニPCのHDMI → KVM → MacBookのUSB-C', 'BIOS 0032 更新画面 (F7)', 'Rocky Linux 10.3 の初ログイン'],
+      photos: ['NanoKVM-USB の接続 — ミニPCのHDMI → KVM → MacBookのUSB-C、MacBook のウィンドウにミニPCの BIOS が出た (MACアドレスは伏せた)', 'BIOS 0032 の更新 — F7 Flash Update 画面 (0028 から上げる直前)', 'Rocky Linux 10.3 — KVM ウィンドウに出たログイン画面'],
       terminal: {
         2: { note: 'サイズは記録どおり · 形は書き直したもの' },
         3: { note: '12月11日 22:25 · 記録どおり · 形は書き直したもの' },
