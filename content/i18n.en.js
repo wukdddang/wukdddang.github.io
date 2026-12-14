@@ -114,7 +114,7 @@ window.I18N.en = {
         { date: '2026-12-11', title: 'Tests passed, condition changed', text: 'There was not a single reboot in 24 hours. It did not shut off under 30 minutes of load either, and the highest temperature was 72–74°C. But the new OS has no watchdog installed, so the original condition no longer made sense.', changes: [{ k: 'Pass condition', from: 'No watchdog reboot for one month', to: '0 reboots for two weeks (verdict on December 24) + 3–4 days after installing the graphics firmware' }] },
         { date: '2026-12-13', title: 'Watch period split differently', text: 'I moved the first verdict five days earlier and lengthened the watch after the firmware install by about the same amount. The watch still ends around December 28.', changes: [{ k: 'First verdict', from: 'December 24', to: 'December 19 (Sat)' }, { k: 'Watch after firmware', from: '3–4 days', to: 'About a week (until December 28)' }] },
       ],
-      summary: 'I connected the mini PC, switched off for three months, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. On December 10 I started a 24-hour idle test.',
+      summary: 'I connected the mini PC, unused since May, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. On December 10 I started a 24-hour idle test.',
       tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', 'Rescue mode'],
       photos: ['NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C', 'BIOS 0032 update screen (F7)', 'First login on Rocky Linux 10.3'],
       terminal: {
@@ -202,7 +202,7 @@ window.I18N.en = {
       { p: 'I added `intel_idle.max_cstate=2` to GRUB and rebooted. The record ends here. I did not write down whether it worked.' },
       { term: true },
       { h: 'In September I looked the other way' },
-      { p: 'In September the reboots kept repeating too, so I stopped running it. At that point I thought it was a power problem and tried to lower power use. The BIOS did not have that option, so I could not.' },
+      { p: 'I had not used the mini PC since May. When I went over the problem again in September, I thought it was a power problem. I thought of lowering power use, but the BIOS did not have that option.' },
       { p: 'The May diagnosis lived only in another repository, and in September I did not see it. If it froze while idle, lowering power was the opposite direction. I was looking for a different answer without having understood the problem.' },
       { next: 'When reboots repeat, first check whether it is "a reset after a freeze". Keep diagnostic records in one place.' },
     ],
@@ -257,8 +257,8 @@ window.I18N.en = {
     ],
 
     'minipc-revival-2026-12': [
-      { h: 'Switched on after three months' },
-      { p: 'I decided to turn the mini PC back on after it had been off since September. With a USB KVM (NanoKVM-USB), I connected its screen and keyboard to Chrome on my MacBook.' },
+      { h: 'Switched on after seven months' },
+      { p: 'I decided to turn the mini PC back on. I had not used it since May. With a USB KVM (NanoKVM-USB), I connected its screen and keyboard to Chrome on my MacBook.' },
       { photo: 0 },
       { p: 'The existing Ubuntu came up to the login screen without rebooting.' },
       { h: 'I tried to rescue the old records first' },
