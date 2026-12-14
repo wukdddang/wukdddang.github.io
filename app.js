@@ -1,18 +1,18 @@
-// 인프라 마이스터 수련기 — 블로그형 렌더러 (빌드 없음)
+// 서버 일지 — 기록 사이트 렌더러 (빌드 없음)
 // 글 하나 = 이런 상태였다 → 처음엔 이렇게 해 봤다(빗나감) → 다시 들여다보니 → 그래서 이렇게 했다 → 해결됐다/아직
 (function () {
   'use strict';
   // ───────── 언어 ─────────
   var KO = {
-    brand: '인프라 마이스터 수련기', navPosts: '글', navLevels: '레벨', navAbout: '소개',
+    brand: '서버 일지', navPosts: '글', navLevels: '단계', navAbout: '소개',
     kind: { incident: '장애', build: '구축', migration: '이전' }, flag: { watching: '지켜보는 중', open: '원인 미확정' },
-    heroH1: '견습부터 마이스터까지', heroRole: '{role}의 수련 일지입니다.',
-    heroLine: '집 서버와 개인 서비스를 굴리다 겪은 일을 적습니다. 어떻게 판단했고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
-    heroMeta: '지금 레벨: Lv{lv} {name} · 글 {n}편', down: '↓ 글 읽기', nowLabel: '지금 하는 일 ({date})', related: '관련 글',
-    todo: '아직 쓰지 못한 글 — ', tocLevels: '레벨', tocPost: '이 글', tocAbout: '소개', top: '↑ 맨 위로', tocAria: '목차',
+    heroH1: '겪은 일을 적어 둡니다', heroRole: '웹 개발을 하다가 서버 운영에 손대기 시작한 사람의 기록입니다.',
+    heroLine: '집 서버와 개인 서비스를 운영하면서 겪은 일을 적습니다. 무엇이 있었고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
+    heroMeta: '글 {n}편 · {since}부터', down: '↓ 글 읽기', nowLabel: '지금 하는 일 ({date})', related: '관련 글',
+    todo: '아직 쓰지 못한 글 — ', tocLevels: '단계', tocPost: '이 글', tocAbout: '소개', top: '↑ 맨 위로', tocAria: '목차',
     notFound: '글을 찾을 수 없습니다', backToList: '목록으로', minRead: '{n}분', next: '다음엔', photoPending: '사진 자리 — ',
-    termTitle: '그때의 터미널', replay: '다시 재생', levelsH1: '레벨 기준', levelsIntro: '이슈의 난이도를 실무 연차 감각에 빗대 나눴습니다. ',
-    here: '지금 여기', nextCond: '다음 레벨 조건: ', postsN: '글 {n}편', aboutBlog: '이 블로그', history: '이력', aboutHow: '쓰는 방식',
+    termTitle: '그때의 터미널', replay: '다시 재생', levelsH1: '단계', levelsIntro: '다루는 문제의 성격에 따라 나눴습니다. 글이 있는 단계와 그다음 단계만 보입니다.',
+    here: '지금 여기', nextCond: '다음 레벨 조건: ', postsN: '글 {n}편', aboutBlog: '이 사이트', history: '이력', aboutHow: '쓰는 방식',
     howP1: '판단한 것, 해 본 것, 안 된 것, 다시 본 것, 된 것을 일어난 순서대로 적습니다. 틀린 판단도 지우지 않습니다.',
     howP2: '터미널 출력은 실제 기록을 옮겼고, 모양만 다시 적은 것은 표시해 두었습니다. 회사 업무 이야기는 글로 싣지 않습니다.',
     aboutStack: '써 본 것 · 배울 것', used: '써 본 것', learn: '배울 것', certs: '자격', links: '링크',
@@ -52,6 +52,15 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
   function lvOf(n) { return LEVELS.filter(function (l) { return l.lv === n; })[0] || { lv: n, name: 'Lv' + n }; }
+  function maxLv() { return RECORDS.reduce(function (m, r) { return Math.max(m, r.level || 1); }, 1); }
+  function shownLevels() { var m = maxLv(); return LEVELS.filter(function (L) { return L.lv <= m + 1; }); }
+  function fmtMonth(d) {
+    var p = String(d || '').split('-'), y = p[0], m = Number(p[1]);
+    if (!y || !m) return '';
+    if (LANG === 'en') return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y;
+    if (LANG === 'ja') return y + '年' + m + '月';
+    return y + '년 ' + m + '월';
+  }
   function sorted() { return RECORDS.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }); }
   function fmtDate(d) {
     var p = d.split('-'), y = p[0], m = Number(p[1]), dd = Number(p[2]);
@@ -66,12 +75,12 @@
 
   // ───────── 홈 ─────────
   function home() {
-    var cur = lvOf(RANK.lv);
+    var since = RECORDS.reduce(function (m, r) { return !m || r.date < m ? r.date : m; }, '');
     hero.className = 'hero';
     hero.innerHTML = '<h1>' + esc(t('heroH1')) + '</h1>' +
-      '<p>' + esc(t('heroRole', { role: PROFILE.role || '' })) + '</p>' +
+      '<p>' + esc(t('heroRole')) + '</p>' +
       '<p>' + esc(t('heroLine')) + '</p>' +
-      '<p class="meta">' + esc(t('heroMeta', { lv: cur.lv, name: cur.name, n: RECORDS.length })) + '</p><p class="down">' + esc(t('down')) + '</p>';
+      '<p class="meta">' + esc(t('heroMeta', { n: RECORDS.length, since: fmtMonth(since) })) + '</p><p class="down">' + esc(t('down')) + '</p>';
 
     var h = '';
     if (NOW) {
@@ -80,10 +89,10 @@
         (nr ? ' <a href="#/r/' + esc(nr.id) + '">' + esc(t('related')) + '</a>' : '') + '</p>';
     }
     var list = sorted();
-    LEVELS.forEach(function (L) {
+    shownLevels().forEach(function (L) {
       var recs = list.filter(function (r) { return r.level === L.lv; });
       var qs = QUESTS.filter(function (q) { return q.lv === L.lv; });
-      h += '<section class="lvsec"><h2 id="lv' + L.lv + '">Lv' + L.lv + ' ' + esc(L.name) + ' <span class="yr">' + esc(L.yr || '') + '</span></h2>';
+      h += '<section class="lvsec"><h2 id="lv' + L.lv + '">' + esc(L.name) + '</h2>';
       h += '<p class="bar">' + esc(L.bar) + '</p><ul class="posts">';
       recs.forEach(function (r) {
         h += '<li><time>' + esc(r.date) + ' · ' + esc(KIND[r.kind] || '') + '</time>' + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
@@ -103,7 +112,7 @@
     if (!r) { hero.className = 'hero short'; hero.innerHTML = '<h1>' + esc(t('notFound')) + '</h1>'; app.innerHTML = '<p><a href="#/">' + esc(t('backToList')) + '</a></p>'; buildToc(); return; }
     var L = lvOf(r.level);
     hero.className = 'hero short';
-    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · Lv' + r.level + ' ' + esc(L.name) + ' · ' + esc(KIND[r.kind] || '') + ' · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
+    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · ' + esc(L.name) + ' · ' + esc(KIND[r.kind] || '') + ' · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
       '<h1>' + esc(r.title) + '</h1>';
     var story = STORIES[r.id] || [], n = 0, h = '';
     story.forEach(function (it) {
@@ -178,13 +187,13 @@
   // ───────── 레벨 · 소개 ─────────
   function levels() {
     hero.className = 'hero short';
-    hero.innerHTML = '<h1>' + esc(t('levelsH1')) + '</h1><p>' + esc(t('levelsIntro')) + esc(RANK.note || '') + '</p>';
+    hero.innerHTML = '<h1>' + esc(t('levelsH1')) + '</h1><p>' + esc(t('levelsIntro')) + '</p>';
     var h = '<ul class="lvlist">';
-    LEVELS.forEach(function (L) {
+    shownLevels().forEach(function (L) {
       var n = RECORDS.filter(function (r) { return r.level === L.lv; }).length;
-      h += '<li><h2 id="lvd' + L.lv + '">Lv' + L.lv + ' ' + esc(L.name) + (L.lv === RANK.lv ? '<span class="here">' + esc(t('here')) + '</span>' : '') + '</h2>' +
-        '<p><b>' + esc(L.bar) + '</b> <span class="mute small">(' + esc(L.yr || '') + ')</span><br>' + esc(L.desc) + '</p>' +
-        '<p class="small mute">' + (L.up ? esc(t('nextCond')) + esc(L.up) + ' · ' : '') + esc(t('postsN', { n: n })) + '</p></li>';
+      h += '<li><h2 id="lvd' + L.lv + '">' + esc(L.name) + '</h2>' +
+        '<p><b>' + esc(L.bar) + '</b><br>' + esc(L.desc) + '</p>' +
+        '<p class="small mute">' + esc(t('postsN', { n: n })) + '</p></li>';
     });
     app.innerHTML = h + '</ul>';
     buildToc(t('tocLevels'));
