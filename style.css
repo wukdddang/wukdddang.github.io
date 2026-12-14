@@ -23,7 +23,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--code-bg);padding:.
 .brand{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:#fff!important;text-decoration:none}
 .top{align-items:center}
 .brand{display:inline-flex;align-items:center;gap:.45rem}
-.brand .logo{width:1.4em;height:1.4em;flex:none;filter:drop-shadow(0 1px 3px rgba(60,20,10,.45))}
+.brand .logo{width:1.6em;height:1.6em;flex:none;border-radius:22%;box-shadow:0 1px 4px rgba(60,20,10,.45)}
 .top nav{display:flex;gap:1.2rem;font-size:.92rem}
 .top .lang{margin-left:auto;gap:.15rem;font-size:.8rem}
 .top .lang a{padding:.1rem .45rem;border-radius:999px;border:1px solid transparent}
