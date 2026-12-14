@@ -461,7 +461,7 @@ window.RECORDS = [
   {
     id: "shared-disk-db-crash-2026-06",
     date: "2026-06-15",
-    title: "여럿이 쓰는 디스크가 차자 DB 가 같이 죽었다 — 그리고 매일 백업은 빈 파일이었다",
+    title: "여럿이 쓰는 디스크가 차자 DB 가 같이 죽었다 — 그리고 그날 새벽 백업은 빈 파일이었다",
     level: 4,
     kind: "incident",
     status: "solved",
@@ -598,7 +598,7 @@ window.RECORDS = [
   {
     id: "raid-disk-alert-cooling-2026-11",
     date: "2026-11-09",
-    title: "RAID 디스크가 고장 나도 아무도 몰랐다 — 알림 경로를 만들자 과열부터 울렸다",
+    title: "RAID 디스크가 고장 나도 아무도 모를 상태였다 — 알림 경로를 만들자 과열부터 울렸다",
     level: 2,
     kind: "build",
     status: "watching",
@@ -636,9 +636,9 @@ window.RECORDS = [
     status: "solved",
     where: "work",
     tags: ["sha256sum","rsync -c","DDR5 · ECC 없음","BIOS","Hyper-V","CIFS 마운트 옵션"],
-    summary: "복사본을 내용으로 대조하다가 파일 하나가 원본과 다른 것을 찾았다. 원본을 두 번 해시하자 두 값이 서로 달랐다. 오류 기록은 0건이었고, 원인은 규격보다 빠르게 돌던 메모리였다. 규격으로 되돌린 뒤 같은 시험 208회가 모두 같은 값을 냈다.",
+    summary: "복사본을 내용으로 대조하다가 파일 하나가 원본과 다른 것을 찾았다. 원본을 두 번 해시하자 두 값이 서로 달랐다. 오류 기록은 0건이었다. 규격보다 빠르게 돌던 메모리를 규격으로 되돌리자 같은 시험 208회가 모두 같은 값을 냈다(정황상 원인).",
     terminal: [
-      {cmd: "f=/var/tmp/_memtest.bin\nsudo dd if=/dev/urandom of=$f bs=1M count=20480 status=none; sync\nfor i in 1 2 3 4 5 6 7 8; do sudo sha256sum $f | cut -c1-12; done | sort | uniq -c", out: "(문제 서버 위 VM: 값이 2~3종류로 갈림 · 메모리를 규격으로 낮춘 뒤: 한 줄 — 208회 모두 같은 값)", note: "명령은 기록 그대로 · 결과는 말로 다시 적음"},
+      {cmd: "f=/var/tmp/_memtest.bin\nsudo dd if=/dev/urandom of=$f bs=1M count=20480 status=none; sync\nfor i in 1 2 3 4 5 6 7 8; do sudo sha256sum $f | cut -c1-12; done | sort | uniq -c", out: "(11-17 문제 서버 위 VM, 4GB × 8: 값이 2~3종류로 갈림 · 규격으로 낮춘 뒤 20GB: 208회 모두 같은 값)", note: "명령은 기록 그대로 · 결과는 말로 다시 적음"},
       {cmd: "cmp -l <같은 파일 1회째> <같은 파일 2회째>", out: "(18바이트 다름 — 전부 같은 비트 하나: 0xDF ↔ 0xFF, 0x20 ↔ 0x00)", note: "결과는 기록 그대로 · 모양은 다시 적음"},
     ],
     photos: [],
@@ -652,7 +652,7 @@ window.RECORDS = [
     status: "solved",
     where: "work",
     tags: ["NetworkManager","nmcli","DHCP","고정 IP","journalctl"],
-    summary: "회사 전산실을 옮긴 날, 랜선을 꽂은 서버 3대가 모두 「Network is unreachable」 을 냈다. 한 대는 고정 IP 설정이 묶인 포트가 아닌 다른 포트에 꽂혀 있었고, 두 대는 주소를 자동(DHCP)으로 받는데 새 망에 DHCP 가 없었다. 링크 → 주소 → 길 순서로 아래 층부터 지워 나갔다.",
+    summary: "회사 전산실을 옮긴 날, 랜선을 꽂은 서버 3대가 모두 인터넷이 안 됐다(두 대는 「Network is unreachable」). 한 대는 고정 IP 설정이 묶인 포트가 아닌 다른 포트에 꽂혀 있었고, 두 대는 주소를 자동(DHCP)으로 받는데 새 망에 DHCP 가 없었다. 링크 → 주소 → 길 순서로 아래 층부터 지워 나갔다.",
     terminal: [
       {cmd: "ping 8.8.8.8", out: "connect: Network is unreachable"},
       {note: "기록 그대로 · 모양은 다시 적음", cmd: "sudo nmcli con mod <프로파일> ipv4.method manual ipv4.addresses <주소>/24 ipv4.gateway <게이트웨이> ipv4.dns 8.8.8.8\nsudo nmcli con up <프로파일>", out: ""},
@@ -669,7 +669,7 @@ window.RECORDS = [
     status: "solved",
     where: "work",
     tags: ["VLAN","PVID","LLDP","ARP","ip addr","SSH"],
-    summary: "회사 서버 3대를 옛 서버망에서 새 망으로 옮기라는 일을 받았다. 새 주소를 잠깐 붙였다 떼는 시험을 해 보니 세 대 모두 새 게이트웨이에 닿지 않았다. 꽂힌 스위치 포트가 옛 망 VLAN 이라, 서버 쪽 설정만으로는 옮길 수 없었다. 영구 변경 없이 원인과 요청할 것만 정리했다.",
+    summary: "회사 서버 3대를 옛 서버망에서 새 망으로 옮기라는 일을 받았다. 새 주소를 잠깐 붙였다 떼는 시험을 해 보니 세 대 모두 새 게이트웨이에 닿지 않았다. 꽂힌 스위치 포트가 옛 망 VLAN 이라, 서버 쪽 설정만으로는 옮길 수 없었다. 옮길 서버에는 영구 변경 없이 원인과 요청할 것만 정리했다.",
     terminal: [
       {note: "기록된 동작을 명령 형태로 옮김 · 출력은 기록된 결과만", cmd: "sudo ip addr add <새 주소>/24 dev <포트>\nping -c 3 <새 망 게이트웨이>", out: "3 packets transmitted, 0 received, 100% packet loss"},
       {note: "기록된 동작을 명령 형태로 옮김 · 출력은 기록된 결과만", cmd: "ip neigh show <새 망 게이트웨이>\nsudo ip addr del <새 주소>/24 dev <포트>", out: "<새 망 게이트웨이> dev <포트> FAILED"},
