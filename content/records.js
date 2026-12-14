@@ -118,37 +118,41 @@ window.RECORDS = [
     lessons: ['조용한 멈춤에는 cron 이 아니라 하드웨어 watchdog', '블랙리스트는 /etc 보다 /lib 이 이길 때가 있다 — 경로 전부 grep'],
   },
   {
-    id: 'lab-vm-web-terminal-2026-10',
-    date: '2026-10-31',
-    title: '공부 앱에서 진짜 리눅스를 치게 하기 — 집 VM 웹 터미널',
-    level: 1, kind: 'build', status: 'solved',
-    tags: ['Hyper-V', 'Ubuntu', 'ttyd', 'Tailscale', 'ufw'],
-    summary: '리눅스 공부 앱(linux-daily)의 실습 탭에서, 집 윈도우 PC 위의 Ubuntu VM 터미널을 브라우저로 열 수 있게 했다. 인터넷에는 열지 않고 내 기기끼리만 닿게 했다.',
-    what: [
-      '카드로 명령을 외우는 것만으로는 부족해서, 실제 셸을 칠 곳이 필요했다.',
-      '집 윈도우 PC(Hyper-V)에 Ubuntu VM 을 만들고 웹 터미널(ttyd)을 띄웠다.',
-    ],
-    impact: ['맥북 브라우저에서 앱의 실습 탭 → 집 VM 셸까지 한 번에 열림.'],
-    cause: [
-      { guess: true, t: '처음 생각: 웹 페이지 안에서 SSH 를 직접 연다 → 브라우저는 SSH(TCP)를 직접 못 연다.' },
-      { guess: true, t: 'Cloudflare Tunnel 로 공개 주소를 만든다 → 도메인 DNS 가 Vercel 에 있어서 DNS 이전 문제가 따라온다. 보류.' },
-      { t: '선택: Tailscale(내 기기끼리 사설망) + tailscale serve 로 ttyd 를 tailnet 안에서만 HTTPS 로 연다. Vercel 서버는 집 VM 에 닿지 않는다 — 브라우저가 직접 연다.' },
-    ],
-    fix: [
-      'VM 방화벽(ufw)은 tailscale0 인터페이스만 허용.',
-      'VM 의 Tailscale 키 만료를 끄고 태그를 붙임(실습기가 몇 달 뒤 갑자기 끊기지 않게).',
-    ],
-    prevent: [
-      '남은 것: 정전 뒤 자동으로 켜지게 BIOS 「AC 전원 복구」 설정, 원격 전원 장치 검토.',
-      '한계: 집 PC 가 꺼져 있으면 실습도 끊긴다 → 항상 켜진 미니PC 로 옮기는 게 다음 단계.',
-    ],
-    terminal: [
-      { note: '출력은 설정을 바탕으로 다시 적은 것', cmd: 'sudo ufw status', out: 'Status: active\nTo                         Action      From\n--                         ------      ----\nAnywhere on tailscale0     ALLOW       Anywhere' },
-      { note: '출력은 설정을 바탕으로 다시 적은 것 · 주소 가림', cmd: 'tailscale serve status', out: 'https://lab-vm.<tailnet>.ts.net (tailnet only)\n|-- / proxy http://127.0.0.1:7681' },
-    ],
-    photos: [{ at: 'end', src: '', caption: '브라우저 안에서 열린 집 VM 터미널', pending: true }],
-    lessons: ['「공개하지 않는다」도 설계 선택지다', '브라우저가 할 수 없는 일(TCP 직접 연결)을 먼저 확인'],
-  },
+  "id": "lab-vm-web-terminal-2026-10",
+  "date": "2026-10-31",
+  "title": "집 실습 VM 을 내 기기에서만 열리게 — 막았다고 생각한 길이 하나 더 있었다",
+  "level": 2,
+  "kind": "build",
+  "status": "watching",
+  "where": "home",
+  "tags": [
+    "Tailscale",
+    "Hyper-V",
+    "ttyd",
+    "ufw",
+    "Windows 방화벽",
+    "DNS"
+  ],
+  "summary": "리눅스 공부 앱의 실습 탭에서 집 VM 터미널을 열려고 Tailscale 사설망을 만들었다. 집 PC 를 같은 망에 붙이자 실습 VM 에서 집 PC 의 원격 데스크톱 · 파일 공유 포트가 보였다. Tailscale 정책으로 막았지만 Hyper-V 가상 스위치를 거치는 길이 하나 더 열려 있었다. 둘 다 막았다. 이름 풀이(DNS)가 가끔 멈추는 문제는 아직 계기를 모른다.",
+  "terminal": [
+    {
+      "note": "Tailscale 정책 파일 일부 · 기록을 바탕으로 다시 적은 것 · 주소 가림",
+      "cmd": "# Tailscale admin → Access controls",
+      "out": "{\n  \"grants\": [\n    { \"src\": [\"autogroup:member\"], \"dst\": [\"*\"], \"ip\": [\"*\"] }\n  ],\n  \"tests\": [\n    { \"src\": \"tag:lab\", \"deny\": [\"<home-pc>:445\", \"<home-pc>:3389\"] }\n  ]\n}"
+    },
+    {
+      "note": "기록된 규칙 내용을 명령으로 다시 적은 것",
+      "cmd": "New-NetFirewallRule -DisplayName \"lab-vm block RDP/SMB/WinRM (Default Switch)\" `\n  -Direction Inbound -InterfaceAlias \"vEthernet (Default Switch)\" `\n  -Protocol TCP -LocalPort 3389,445,139,5985,5986 -Action Block",
+      "out": ""
+    },
+    {
+      "note": "출력은 설정을 바탕으로 다시 적은 것",
+      "cmd": "sudo ufw status",
+      "out": "Status: active\nTo                         Action      From\n--                         ------      ----\nAnywhere on tailscale0     ALLOW       Anywhere"
+    }
+  ],
+  "photos": []
+},
   {
     id: 'vercel-token-403-2026-11',
     date: '2026-11-03',

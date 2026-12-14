@@ -77,15 +77,28 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       photos: ['The mini PC that day — NUC14MNK-B2', 'F7 BIOS update screen (0020 → 0028)'],
     },
     'lab-vm-web-terminal-2026-10': {
-      title: 'Typing real Linux inside a study app — a web terminal on a home VM',
-      summary: 'From the practice tab of my Linux study app (linux-daily), a browser can now open the terminal of an Ubuntu VM on my Windows PC at home. It is not open to the internet; only my own devices can reach it.',
-      tags: ['Hyper-V', 'Ubuntu', 'ttyd', 'Tailscale', 'ufw'],
-      photos: ['The home VM terminal opened inside the browser'],
-      terminal: {
-        0: { note: 'output rewritten from the configuration' },
-        1: { note: 'output rewritten from the configuration · address hidden' },
-      },
+  "title": "Opening a home practice VM to my devices only — there was one more path I thought I had closed",
+  "summary": "To open a home VM terminal from the practice tab of my Linux study app, I built a Tailscale private network. When I added my home PC to it, the practice VM could see the PC's remote desktop and file sharing ports. I blocked that with Tailscale policy, but one more path through the Hyper-V virtual switch was still open. Both are closed now. What sometimes stops name resolution (DNS) is still unknown.",
+  "tags": [
+    "Tailscale",
+    "Hyper-V",
+    "ttyd",
+    "ufw",
+    "Windows Firewall",
+    "DNS"
+  ],
+  "terminal": {
+    "0": {
+      "note": "part of the Tailscale policy file · rewritten from my notes · address hidden"
     },
+    "1": {
+      "note": "the recorded rule rewritten as a command"
+    },
+    "2": {
+      "note": "output rewritten from the configuration"
+    }
+  }
+},
     'vercel-token-403-2026-11': {
       title: 'I made a new token, and the monitor died with a 403',
       summary: 'The deploy-limit monitoring workflow failed with a 403 before dawn. The secret did not hold the new token; it held the old one I had already deleted.',
@@ -357,25 +370,86 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     ],
 
     'lab-vm-web-terminal-2026-10': [
-      { h: 'I needed a shell to practice in' },
-      { p: 'My Linux study app (linux-daily) is an app for memorizing commands with cards. I needed somewhere to actually type them. I made an Ubuntu VM on Hyper-V on my Windows PC at home.' },
-      { h: 'I tried to open SSH from a web page' },
-      { p: 'I decided connecting over SSH straight from the app screen would do. A browser cannot open SSH (TCP) directly.' },
-      { h: 'I tried to make a public address' },
-      { p: 'I tried to give the VM a public address with Cloudflare Tunnel. The domain\'s DNS was at Vercel, so moving DNS came along with it. I put it on hold.' },
-      { h: 'I decided not to make it public' },
-      { p: 'It did not actually need to be on the internet. I made it reachable only from my own devices:' },
-      { ol: ['I made a private network of only my devices with Tailscale.', 'I ran a web terminal (ttyd) on the VM.', 'I served it over HTTPS inside that network only with tailscale serve.'] },
-      { p: 'The app server (Vercel) never reaches the home VM. The browser opens it directly.' },
-      { p: 'Two more things, so it keeps working safely:' },
-      { ul: ['The VM firewall (ufw) only allows tailscale0.', 'So it would not suddenly drop months later, I turned off Tailscale key expiry and tagged the machine.'] },
-      { term: true },
-      { h: 'It worked' },
-      { p: 'Pressing the practice tab in the app in my MacBook browser opens the home VM shell.' },
-      { photo: 0 },
-      { p: 'The catch: when the home PC is off, practice is off too. Moving it to the always-on mini PC is the next job.' },
-      { next: 'Before choosing a method, first decide "does this really have to be open to the internet?"' },
-    ],
+  {
+    "h": "I wanted to open a practice shell in the browser"
+  },
+  {
+    "p": "My Linux study app (linux-daily) is for memorizing commands with cards. I needed somewhere to actually type them, so I made an Ubuntu VM (lab-vm) on Hyper-V on my Windows PC at home. I wanted to open its terminal straight from the app's practice tab."
+  },
+  {
+    "p": "A browser cannot open SSH directly, so I needed a web terminal (ttyd). Cloudflare Tunnel, which gives a public address, would have meant moving my domain's DNS, so I dropped it. Above all, there was no reason to put a shell on the internet."
+  },
+  {
+    "ol": [
+      "I made a private network for my own devices only with Tailscale (a tailnet).",
+      "ttyd listens only on 127.0.0.1 inside the VM.",
+      "`tailscale serve` exposes it over HTTPS only inside the tailnet. The Tailscale identity stands in for a login.",
+      "The VM firewall (ufw) allows only `tailscale0`."
+    ]
+  },
+  {
+    "p": "The app server (Vercel) never reaches the home VM. The browser on my device opens the VM directly. At this point the tailnet had just two devices: the MacBook and the VM."
+  },
+  {
+    "h": "When I added the home PC, the VM could see it"
+  },
+  {
+    "p": "The next day I added my home Windows PC to the tailnet so I could use the practice tab there too. Right after, I probed the PC's ports from the VM terminal. 445 (file sharing) and 3389 (remote desktop) were open."
+  },
+  {
+    "p": "The initial policy let every device in the tailnet reach every other. A VM where I install and break things for practice could open connections to my own PC."
+  },
+  {
+    "h": "I fenced the VM in with Tailscale policy"
+  },
+  {
+    "ul": [
+      "I gave the VM the tag `tag:lab`. A tagged device is owned by the tag instead of my account.",
+      "I left one access rule (grant): \"my account's devices → anywhere\". Connections starting from a tagged device have no rule allowing them, so they are blocked.",
+      "In the policy file's tests I wrote \"VM → home PC 445 and 3389 must be denied\". If a later policy edit breaks this, it will not save."
+    ]
+  },
+  {
+    "p": "Probing again, the VM could no longer reach the home PC on 445 or 3389, could not ping it, and could not reach SSH (22) on the MacBook. The VM web terminal still opened from both the MacBook and the home PC."
+  },
+  {
+    "h": "But there was one more path"
+  },
+  {
+    "p": "The VM is also attached to Hyper-V's Default Switch, the virtual switch through which the home PC shares its internet over NAT. Probing the home PC's gateway address on that path, 3389 was still open. Tailscale policy only covers connections inside the Tailscale network. The virtual switch was a separate path."
+  },
+  {
+    "p": "I added a rule to the home PC firewall blocking 3389, 445, 139, 5985 and 5986 (WinRM) coming in from that virtual switch. Probing again, all four ports (3389, 445, 139, 5985) timed out. The VM's internet (HTTPS and DNS) still worked."
+  },
+  {
+    "term": true
+  },
+  {
+    "h": "Traffic between practice VMs got its own network"
+  },
+  {
+    "p": "Later I made two more Rocky VMs for RHCSA practice. Practice that passes between VMs (remote logging, NFS shares) runs on an internal-only switch (lab-net, 10.10.0.0/24) with no link to the outside. Only work that needs the internet goes out through the Default Switch."
+  },
+  {
+    "p": "I made one mistake here. I ran the address command meant for one VM on another VM as well, which created two connections with the same name and clashing addresses on that VM. I deleted every connection with that name and made it again."
+  },
+  {
+    "h": "Still open — name resolution sometimes stops"
+  },
+  {
+    "p": "In November all three VMs hit `Could not resolve host` at once. Ping by IP still worked. The Default Switch's DNS proxy is handled by the home PC's Internet Connection Sharing service (SharedAccess), and it had stopped. Starting the service again fixes it."
+  },
+  {
+    "p": "It came back a few times after that. I still do not know what makes it stop. I wrote the way to tell it apart (ping by IP works, only names fail) and the check order into the app's practice tab, and fix it that way each time."
+  },
+  {
+    "next": "When I add a device to a private network, I first probe what the new side can reach on the existing devices.",
+    "nextUl": [
+      "Private-network policy and a virtual switch are different paths. Check both.",
+      "Still to do: find what makes DNS stop. The practice shell also goes down whenever the home PC is off, so move it to a machine that stays on."
+    ]
+  }
+],
 
     'vercel-deploy-quota-2026-11': [
       { h: 'I pushed, and nothing changed' },
