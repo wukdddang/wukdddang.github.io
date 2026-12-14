@@ -281,7 +281,7 @@ window.RECORDS = [
       { date: '2026-12-13', title: '관찰 기간을 나눠 다시 잡음', text: '1차 판정을 닷새 앞당기고, 그만큼 펌웨어를 깐 뒤 지켜보는 기간을 늘렸다. 관찰이 끝나는 날은 12월 28일 무렵으로 전과 같다.', changes: [{ k: '1차 판정', from: '12월 24일', to: '12월 19일(토)' }, { k: '펌웨어 뒤 관찰', from: '3~4일', to: '약 1주(12월 28일까지)' }] },
     ],
     tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', '구조 모드'],
-    summary: '5월 이후 꺼 둔 미니PC를 USB KVM 으로 맥북에 연결해 BIOS 를 올리고 Rocky Linux 를 새로 깔았다. 예전 로그를 먼저 건지려던 계획은 실패했다. 12월 10일부터 24시간 방치 시험을 시작했다.',
+    summary: '5월 이후 꺼 둔 미니PC를 USB KVM 으로 맥북에 연결해 BIOS 를 올리고 Rocky Linux 를 새로 깔았다. 예전 로그를 먼저 건지려던 계획은 실패했다. 24시간 방치와 30분 부하 시험은 통과했고, 12월 19일 1차 판정까지 지켜보는 중이다.',
     what: [
       'USB KVM(NanoKVM-USB)으로 미니PC 화면 · 키보드를 맥북 Chrome 에 연결.',
       '기존 Ubuntu 는 재부팅 반복 없이 로그인 화면까지 올라왔다.',
@@ -302,7 +302,7 @@ window.RECORDS = [
     ],
     prevent: [
       '판정표: 설치 · 업데이트 중 꺼짐 → 전원 · 하드웨어 쪽 / 쉬는 중 화면이 얼어 멈춤 → 절전 쪽 / 24시간 멀쩡 → 예전 OS 설정 가능성(미확정).',
-      '다음 단계 조건: 1개월 동안 watchdog 재부팅 없음. 재발하면 x86 미니PC 교체.',
+      '다음 단계 조건: 12월 19일까지 재부팅 0회 → 그래픽 펌웨어를 깐 뒤 12월 28일까지 재부팅 0회. 재발하면 x86 미니PC 교체. (처음 조건 「1개월 동안 watchdog 재부팅 없음」은 12월 11일 · 13일에 바뀜 → 바뀐 과정)',
       '배운 것: 비밀번호를 비밀번호 관리자에 넣지 않은 서버는, 고장 난 날 열 수 없다. 새 OS 계정은 설치 당일 저장.',
     ],
     play: {
@@ -323,7 +323,7 @@ window.RECORDS = [
       { cmd: 'cat /sys/class/dmi/id/bios_version', out: 'MNTWLCPX.0032.2026.1013.2056' },
       { cmd: 'uname -r', out: '6.12.0-264.16.1.el10_3.x86_64' },
       { note: '크기는 기록 그대로 · 모양은 다시 적음', cmd: 'lsblk', out: 'nvme0n1         1.8T\n├─nvme0n1p1      ...  /boot/efi\n├─nvme0n1p2      ...  /boot\n└─nvme0n1p3\n  ├─rlm-root     70G  /\n  ├─rlm-swap    7.7G  [SWAP]\n  └─rlm-home    1.7T  /home' },
-      { cmd: 'uptime', out: '(12/11 20:45 이후 판정 예정)' },
+      { note: '12월 11일 22:25 · 기록 그대로 · 모양은 다시 적음', cmd: 'uptime', out: 'up 1 day, 1:41,  load average: 0.00' },
     ],
     photos: [
       { at: 'state', src: '', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C', pending: true },
