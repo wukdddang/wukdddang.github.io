@@ -53,7 +53,8 @@
   function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
   function lvOf(n) { return LEVELS.filter(function (l) { return l.lv === n; })[0] || { lv: n, name: 'Lv' + n }; }
   function maxLv() { return RECORDS.reduce(function (m, r) { return Math.max(m, r.level || 1); }, 1); }
-  function shownLevels() { var m = maxLv(); return LEVELS.filter(function (L) { return L.lv <= m + 1; }); }
+  // 메뉴 · 소개에는 글이 있는 분류만 (글 0편인 분류는 숨김)
+  function shownLevels() { return LEVELS.filter(function (L) { return RECORDS.some(function (r) { return r.level === L.lv; }); }); }
   function fmtMonth(d) {
     var p = String(d || '').split('-'), y = p[0], m = Number(p[1]);
     if (!y || !m) return '';
@@ -122,7 +123,7 @@
 
   function stage(n) {
     var L = lvOf(n), list = sorted().filter(function (r) { return r.level === n; });
-    var qs = QUESTS.filter(function (q) { return q.lv === n; });
+    var qs = []; // 아직 쓰지 못한 글은 공개하지 않음 (QUESTS 데이터는 records.js 에 남김)
     hero.className = 'hero short';
     hero.innerHTML = '<h1>' + esc(L.short || L.name) + '</h1><p><b>' + esc(L.bar || '') + '</b></p><p>' + esc(L.desc || '') + '</p><p class="meta">' + esc(t('postsN', { n: list.length })) + '</p>';
     var h = catNav(n) + (list.length ? listHtml(list) : '<p class="mute">' + esc(t('stageEmpty')) + '</p>');
@@ -242,7 +243,7 @@
       h += '<li><h2 id="lvd' + L.lv + '">' + esc(L.name) + '</h2>' +
         '<p><b>' + esc(L.bar) + '</b><br>' + esc(L.desc) + '</p>' +
         '<p class="small mute">' + esc(t('postsN', { n: n })) + '</p>' +
-        (function () { var qs = QUESTS.filter(function (q) { return q.lv === L.lv; }); if (!qs.length) return ''; return '<p class="small mute todo-h">' + esc(t('todoH')) + '</p><ul class="posts small">' + qs.map(function (q) { return '<li class="todo"><span class="t">' + esc(q.title) + '</span><span class="s">' + esc(q.note) + '</span></li>'; }).join('') + '</ul>'; })() + '</li>';
+        (function () { var qs = []; /* 못 쓴 글 숨김 */ if (!qs.length) return ''; return '<p class="small mute todo-h">' + esc(t('todoH')) + '</p><ul class="posts small">' + qs.map(function (q) { return '<li class="todo"><span class="t">' + esc(q.title) + '</span><span class="s">' + esc(q.note) + '</span></li>'; }).join('') + '</ul>'; })() + '</li>';
     });
     app.innerHTML = h + '</ul>';
     buildToc(t('tocLevels'));
