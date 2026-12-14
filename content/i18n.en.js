@@ -189,6 +189,10 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       { term: true },
       { h: 'I thought it was solved' },
       { p: 'A month later it started rebooting several times a day. That continues in the next post. So the cause in this post also remains unconfirmed.' },
+      { h: 'The warning again in December' },
+      { p: 'After I updated the BIOS to 0032 in December, the same warning still showed up.' },
+      { ul: ['I left it on in that state for over 26 hours. It did not freeze.', 'I put full load on the CPU and memory for 30 minutes. It still did not freeze.'] },
+      { p: 'So the April judgment, "it froze because of this bug", got weaker. This warning alone does not make it freeze. It may still matter only when combined with other conditions. Whether the warning went away after the April update to 0028 is not in the records.' },
       { next: 'Two things come first now:', nextUl: ['Read the kernel log before looking at resource numbers.', 'Read the BIOS release notes before suspecting the hardware.'] },
     ],
 
@@ -283,6 +287,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       { p: 'The reboot history after May can no longer be checked.' },
       { h: 'Updated the BIOS and installed fresh' },
       { p: 'I updated the BIOS from 0028 to 0032. It did not shut off during the update.' },
+      { p: 'The next day\'s boot log showed that the "-274°C" firmware warning from April still appeared on 0032. Updating the BIOS did not remove it.' },
       { photo: 1 },
       { p: 'Two things got in the way when using the KVM from the MacBook.' },
       { ul: ['F keys only reached the KVM with fn + F2 / F7 / F10.', 'Pasting into the KVM web screen turned everything into capital letters, so I typed short commands by hand.'] },
