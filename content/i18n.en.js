@@ -581,7 +581,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {h: "The data sat behind a slow network"},
       {p: "Satellite data was kept on a workstation another team used and on the NAS attached to it. Speed used to be fine."},
       {p: "Then the IT team carried out network separation work. I do not know exactly how they did it. Afterwards the network our computers were on and that workstation's network were split, and speed dropped to about 9MB/s."},
-      {p: "Saving and fetching data still worked. The problem was speed. It was far too slow to pull stored data and run analysis, so we decided to look for another way."},
+      {p: "Saving and fetching data still worked. The problem was speed. It was far too slow to pull stored data and run analysis. I wanted to ask the IT team to improve it, but it was not fixed because they were busy with other work. I could not wait any longer, so we decided to look for another way."},
       {p: "Around the same time another NAS was also slow because it sat on a different network from the processing servers; a colleague fixed that by moving it onto the same LAN. My part was the data on the slow NAS."},
       {h: "I built storage on a workstation on the same network"},
       {p: "A workstation on the same network as the analysis servers had four unused 10TB disks in it. Being on the same network, data moved quickly. I combined the four disks into an mdadm RAID5."},
