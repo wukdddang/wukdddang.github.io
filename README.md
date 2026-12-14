@@ -10,7 +10,7 @@
 index.html          껍데기
 style.css
 app.js              라우팅(#/ · #/r/<id> · #/levels · #/about) · 떠 있는 목차 · 터미널 재생
-content/records.js  기록 목록 · 메타 (LEVELS · PROFILE · RECORDS · QUESTS)
+content/records.js  기록 목록 · 메타 (LEVELS · PROFILE · NOW · RECORDS · QUESTS)
 content/stories.js  글 본문 (STORIES — 소제목 · 문단 · 사진 · 터미널 · 다음엔)
 content/i18n.en.js  영어 번역 (AI 번역 · 한국어가 원문)
 content/i18n.ja.js  일본어 번역 (AI 번역 · 미검수)
@@ -20,7 +20,7 @@ photos/             글 사진 (records.js 의 photos[].src · 글 안 위치는
 빌드 없음. GitHub Pages(main 브랜치 루트)로 바로 배포된다.
 
 ## 기록 추가
-끝난 이야기만 올린다. 사실이 바뀌면 원래 기록을 먼저 고치고, 여기는 필요할 때만 따라간다. 자주 바뀌는 「지금 하는 일」 같은 칸은 두지 않는다.
+진행 중인 일도 올린다(`NOW`). 일정이나 조건이 바뀌면 덮어쓰지 않고 `NOW.log` 에 날짜와 바뀐 내용을 더한다. 사실이 바뀌면 원래 기록을 먼저 고치고 여기도 따라 고친다.
 
 `content/records.js` 의 `RECORDS` 에 메타를, `content/stories.js` 의 `STORIES` 에 같은 id 로 본문을 추가.
 

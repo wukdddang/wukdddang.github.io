@@ -155,3 +155,4 @@ html:lang(en) body{word-break:normal}
 .cv ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:.95rem;opacity:.9}
 .cv ul li{margin:.15rem 0}
 @media (max-width:640px){.cv>li{grid-template-columns:1fr}}
+.now p{margin:0 0 .4rem} .now-h{margin:.6rem 0 .2rem!important} .now-log{margin:0;padding-left:1.1rem} .now-log li{margin:.15rem 0}

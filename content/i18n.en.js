@@ -17,6 +17,7 @@ window.I18N.en = {
     heroLine: 'Things that happened while running a home server and personal services. What happened, what I tried, where I was wrong, and how it got fixed.',
     heroMeta: '{n} posts · since {since}',
     down: '↓ Read posts',
+    nowLabel: 'Working on now (as of {date})', nowLog: 'How it changed', related: 'Related post',
     todo: 'Not written yet — ',
     tocLevels: 'Stages', tocPost: 'In this post', tocAbout: 'About', top: '↑ Back to top', tocAria: 'Contents',
     notFound: 'Post not found', backToList: 'Back to list',
@@ -63,6 +64,15 @@ window.I18N.en = {
       { when: '2016.03 – 2021.02', title: 'Sungkyunkwan University — B.S. in Civil and Environmental Engineering' },
     ],
     certs: ['Civil Engineer (Korean national license)', 'SQLD (SQL Developer, Korea)', 'Engineer Information Processing (Korean national license, preparing)', 'RHCSA (planned)'],
+  },
+  now: {
+    title: 'Watching the mini PC',
+    text: 'Leaving it running without changing anything and checking that it does not reboot. First verdict on Saturday, December 19. Then I install the graphics firmware and watch again until December 28. If neither period has a reboot, the things that must always be on (the practice terminal, monitoring) move to this mini PC.',
+    log: [
+      { date: '2026-12-10', text: 'Fresh install of BIOS 0032 and Rocky Linux 10.3, and a 24-hour idle test started. The condition set then: "no watchdog reboot for one month".' },
+      { date: '2026-12-11', text: 'Passed the 24-hour idle test (0 reboots) and a 30-minute load test (peak 72–74°C, no shutdowns). The new OS has no watchdog, so the condition became "0 reboots for two weeks (verdict on December 24) + 3–4 days after installing the graphics firmware".' },
+      { date: '2026-12-13', text: 'Decided to shorten the watch. First verdict December 24 → December 19; the watch after the firmware install 3–4 days → about a week (until December 28).' },
+    ],
   },
   records: {
     'minipc-hang-2026-04': {
