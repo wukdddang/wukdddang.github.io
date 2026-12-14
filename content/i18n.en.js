@@ -167,8 +167,8 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       tags: ["NAS","Uptime Kuma","robocopy","dd","RTL8125"],
     },
     'raid5-storage-build-2026-06': {
-      title: "It was not the NAS that was slow, it was the path — a RAID5 store from four idle 10 TB disks, and moving the data",
-      summary: "Processing servers at work were reading data strangely slowly. The cause was not the NAS hardware but the network path between the servers and the NAS. I combined four idle 10 TB disks in one server into RAID5 to make a fast store and moved data from the slow places onto it. I did not keep a backup.",
+      title: "No good place to keep the data — a RAID5 store from four idle 10TB disks in a processing server",
+      summary: "There was no good place for the data the processing servers read. The main NAS was full, and another NAS had become very slow after network work. I combined four idle 10TB disks in a processing server into RAID5, made it a store, and moved the data from the slow place onto it. I kept no backup.",
       tags: ["mdadm","RAID5","NFS","ext4","rsync"],
     },
     'monitoring-stack-2026-06': {
@@ -578,14 +578,12 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     ],
 
     'raid5-storage-build-2026-06': [
-      {h: "I thought processing had frozen"},
-      {p: "One processing job at work seemed to freeze at its first stage. At first I treated it as the processing program deadlocking and looked for workarounds."},
-      {p: "The real cause was elsewhere. The NAS it read data from was not on the same LAN as the processing servers but across a remote link. Round-trip latency was about 100 ms, and CIFS reads ran at 0.18 MB per second. It was not frozen; it was crawling through its reads."},
-      {h: "A colleague did the diagnosis and the move"},
-      {p: "Finding the cause and moving that NAS onto the same LAN as the processing servers was someone else's work. After the move, latency was 0.56 ms and reads ran at 90 MB per second (about 50 times faster). The address stayed the same, so the existing mounts kept working."},
-      {p: "What I took from it: \"slow\" does not mean \"that device is broken\". The device was fine; the path was slow. You only see the real bottleneck when you measure speed per source."},
-      {h: "My part: RAID5 from idle disks"},
-      {p: "One processing server had four 10 TB disks sitting unused. I combined them with mdadm into RAID5."},
+      {h: "There was no good place for the data"},
+      {p: "The satellite data the processing servers read was spread over several NAS units. This was the situation:"},
+      {ul: ["The main NAS was full (100% used).","Another NAS had become very slow to reach after network work at the company (about 7.5–9MB/s).","One processing server had four 10TB disks in it that nobody used."]},
+      {p: "The main NAS being slow was a separate problem: it sat on a different network from the processing servers. A colleague found that and moved it onto the same LAN (reads about 50× faster). What I did came next: making a fast place to keep the data."},
+      {h: "I built storage inside a processing server"},
+      {p: "The server with the disks was itself a processing server. Storage there would put the data right next to where it is processed. I combined the four 10TB disks into an mdadm RAID5."},
       {ul: ["Usable capacity: about 27 TiB (one disk's worth goes to parity for recovery)","It survives one disk failure.","Formatted as ext4 and tuned to the RAID layout.","/etc/fstab (UUID · nofail) and mdadm.conf make it come back automatically after a reboot.","Shared over NFS to two processing servers."]},
       {p: "Writes reached 465 MB per second. The initial sync took about 10 hours, but the array was usable during it."},
       {h: "I moved data off the slow places"},
