@@ -168,7 +168,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     },
     'raid5-storage-build-2026-06': {
       title: "The data to analyze sat behind a slow network — RAID5 from four idle 10TB disks in a workstation on the same network",
-      summary: "The NAS that held downloaded satellite data became very slow after network separation work, which made it hard to pull the data and run analysis. I combined four idle 10TB disks in a workstation on the same network as the analysis servers into RAID5, made it a store, and moved the data there. I kept no backup.",
+      summary: "The NAS that held satellite data was split from our network by the IT team's network separation work, and speed fell to about 9MB/s. Saving and fetching still worked, but it was far too slow for analysis. I combined four idle 10TB disks in a workstation on the same network as the analysis servers into RAID5, made it a store, and moved the data there. I kept no backup.",
       tags: ["mdadm","RAID5","NFS","ext4","rsync"],
     },
     'monitoring-stack-2026-06': {
@@ -579,8 +579,9 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
 
     'raid5-storage-build-2026-06': [
       {h: "The data sat behind a slow network"},
-      {p: "At work, satellite data was downloaded and kept on one NAS. As far as I know, after the company carried out network separation work, reaching that NAS became very slow (about 7.5–9MB/s)."},
-      {p: "When I tried to pull the stored data and run analysis jobs, just moving the data was far too slow."},
+      {p: "Satellite data was kept on a workstation another team used and on the NAS attached to it. Speed used to be fine."},
+      {p: "Then the IT team carried out network separation work. I do not know exactly how they did it. Afterwards the network our computers were on and that workstation's network were split, and speed dropped to about 9MB/s."},
+      {p: "Saving and fetching data still worked. The problem was speed. It was far too slow to pull stored data and run analysis, so we decided to look for another way."},
       {p: "Around the same time another NAS was also slow because it sat on a different network from the processing servers; a colleague fixed that by moving it onto the same LAN. My part was the data on the slow NAS."},
       {h: "I built storage on a workstation on the same network"},
       {p: "A workstation on the same network as the analysis servers had four unused 10TB disks in it. Being on the same network, data moved quickly. I combined the four disks into an mdadm RAID5."},
