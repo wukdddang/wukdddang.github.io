@@ -9,7 +9,7 @@
 ```
 index.html          껍데기
 style.css
-app.js              라우팅(#/ 최신순 · #/s/<단계 번호> 분류 · #/c/<incident|build|migration> 종류 · #/r/<id> · #/about) · 떠 있는 목차 · 터미널 재생
+app.js              라우팅(#/ 최신순 · #/s/<분류 번호> Fix · Guard · Rebuild … (머리글 메뉴 = 첫 화면 필터) · #/r/<id> · #/about) · 떠 있는 목차 · 터미널 재생
 content/records.js  기록 목록 · 메타 (LEVELS · PROFILE · NOW · RECORDS · QUESTS)
 content/stories.js  글 본문 (STORIES — 소제목 · 문단 · 사진 · 터미널 · 다음엔)
 content/i18n.en.js  영어 번역 (AI 번역 · 한국어가 원문)

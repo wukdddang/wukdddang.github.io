@@ -95,19 +95,19 @@
     buildToc();
   }
 
-  var KINDS = ['incident', 'build', 'migration'];
+  // 필터 = 머리글 메뉴와 같은 분류(Fix · Guard · Rebuild …). 글이 있는 분류만 버튼으로.
   function catNav(cur) {
     var h = '<nav class="cats" aria-label="' + esc(t('catAria')) + '"><a href="#/"' + (!cur ? ' class="on"' : '') + '>' + esc(t('catAll')) + ' <span>' + RECORDS.length + '</span></a>';
-    KINDS.forEach(function (k) {
-      var n = RECORDS.filter(function (r) { return r.kind === k; }).length; if (!n) return;
-      h += '<a href="#/c/' + k + '"' + (cur === k ? ' class="on"' : '') + '>' + esc(KIND[k] || k) + ' <span>' + n + '</span></a>';
+    LEVELS.forEach(function (L) {
+      var n = RECORDS.filter(function (r) { return r.level === L.lv; }).length; if (!n) return;
+      h += '<a href="#/s/' + L.lv + '"' + (cur === L.lv ? ' class="on"' : '') + ' title="' + esc(L.bar || '') + '">' + esc(L.short || L.name) + ' <span>' + n + '</span></a>';
     });
     return h + '</nav>';
   }
   function listHtml(list) {
     var h = '<ul class="posts">';
     list.forEach(function (r) {
-      h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/c/' + esc(r.kind) + '">' + esc(KIND[r.kind] || '') + '</a>' + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
+      h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/s/' + r.level + '">' + esc(lvOf(r.level).short || lvOf(r.level).name) + '</a>' + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
         '<a class="t" href="#/r/' + esc(r.id) + '">' + esc(r.title) + '</a><span class="s">' + esc(r.summary) + '</span></li>';
     });
     return h + '</ul>';
@@ -125,7 +125,7 @@
     var qs = QUESTS.filter(function (q) { return q.lv === n; });
     hero.className = 'hero short';
     hero.innerHTML = '<h1>' + esc(L.short || L.name) + '</h1><p><b>' + esc(L.bar || '') + '</b></p><p>' + esc(L.desc || '') + '</p><p class="meta">' + esc(t('postsN', { n: list.length })) + '</p>';
-    var h = list.length ? listHtml(list) : '<p class="mute">' + esc(t('stageEmpty')) + '</p>';
+    var h = catNav(n) + (list.length ? listHtml(list) : '<p class="mute">' + esc(t('stageEmpty')) + '</p>');
     if (qs.length) h += '<h2 id="todo" class="todo-h2">' + esc(t('todoH')) + '</h2><ul class="posts">' + qs.map(function (q) { return '<li class="todo"><span class="t">' + esc(q.title) + '</span><span class="s">' + esc(q.note) + '</span></li>'; }).join('') + '</ul>';
     app.innerHTML = h;
     buildToc();
@@ -138,7 +138,7 @@
     if (!r) { hero.className = 'hero short'; hero.innerHTML = '<h1>' + esc(t('notFound')) + '</h1>'; app.innerHTML = '<p><a href="#/">' + esc(t('backToList')) + '</a></p>'; buildToc(); return; }
     var L = lvOf(r.level);
     hero.className = 'hero short';
-    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/c/' + esc(r.kind) + '">' + esc(KIND[r.kind] || '') + '</a> · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
+    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
       '<h1>' + esc(r.title) + '</h1>';
     var story = STORIES[r.id] || [], n = 0, h = '', logDone = false;
     function logHtml() {
@@ -275,7 +275,6 @@
     else if (parts[0] === 'r') { var pr = RECORDS.filter(function (x) { return x.id === decodeURIComponent(parts[1] || ''); })[0]; if (pr) navKey = '#/s/' + pr.level; }
     document.querySelectorAll('.top nav.main a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === navKey); });
     if (parts[0] === 'r' && parts[1]) post(decodeURIComponent(parts[1]));
-    else if (parts[0] === 'c' && parts[1]) category(parts[1]);
     else if (parts[0] === 's' && parts[1]) stage(Number(parts[1]));
     else if (parts[0] === 'about') about();
     else home();
