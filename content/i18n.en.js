@@ -10,7 +10,7 @@ window.I18N.en = {
   ui: {
     brand: 'Server Notes',
     navPosts: 'Posts', navLevels: 'Stages', navAbout: 'About',
-    kind: { incident: 'Incident', build: 'Build', migration: 'Migration' },
+    kind: { incident: 'Incident', build: 'Build', migration: 'Migration' }, catAll: 'All', catAria: 'Categories', catIntro: '{n} posts in {name}', todoH: 'Not written yet',
     flag: { watching: 'Watching', open: 'Cause unconfirmed' },
     heroH1: 'Notes on what happened',
     heroRole: 'Notes from a web developer who started running his own servers.',

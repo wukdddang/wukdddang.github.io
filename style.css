@@ -57,7 +57,7 @@ h3{font-size:1rem;margin:1.6rem 0 .3rem}
 .posts{list-style:none;padding:0;margin:0}
 .posts li{padding:.8rem 0;border-bottom:1px solid var(--line)}
 .posts li:last-child{border-bottom:0}
-.posts time{font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.posts time{font-size:.8rem;color:var(--mute)}
 .posts .t{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:700;line-height:1.45;color:var(--text)!important;text-decoration:none}
 .posts a.t:hover{color:var(--accent);text-decoration:underline}
 .posts .s{display:block;color:var(--mute);font-size:.92rem;line-height:1.65;margin-top:.15rem}
@@ -170,3 +170,11 @@ html:lang(en) body{word-break:normal}
 .tl-c s{color:var(--mute)}
 .tl-c .ar{color:var(--accent);margin:0 .15rem}
 @media (max-width:560px){.tl-c div{grid-template-columns:1fr;gap:0}}
+.cats{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.2rem}
+.cats a{padding:.28rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.88rem;color:var(--text)!important;text-decoration:none}
+.cats a span{color:var(--mute);font-size:.8rem;margin-left:.15rem}
+.cats a.on{border-color:var(--accent);background:rgba(255,255,255,.08)}
+.cats a:hover{border-color:var(--accent)}
+.posts a.cat{font-size:.78rem;color:var(--mute)!important;text-decoration:none}
+.posts a.cat:hover{color:var(--accent)!important;text-decoration:underline}
+.lvlist .todo-h{margin:.8rem 0 .2rem!important}

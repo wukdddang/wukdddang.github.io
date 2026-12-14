@@ -10,7 +10,7 @@ window.I18N.ja = {
   ui: {
     brand: 'サーバー日誌',
     navPosts: '記事', navLevels: '段階', navAbout: '紹介',
-    kind: { incident: '障害', build: '構築', migration: '移行' },
+    kind: { incident: '障害', build: '構築', migration: '移行' }, catAll: 'すべて', catAria: 'カテゴリー', catIntro: '{name}の記事 {n}本', todoH: 'まだ書けていない記事',
     flag: { watching: '経過観察中', open: '原因未確定' },
     heroH1: '起きたことを書き留めています',
     heroRole: 'Web開発をしながら、サーバー運用に手を出し始めた人の記録です。',

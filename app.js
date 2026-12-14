@@ -5,7 +5,7 @@
   // ───────── 언어 ─────────
   var KO = {
     brand: '서버 일지', navPosts: '글', navLevels: '단계', navAbout: '소개',
-    kind: { incident: '장애', build: '구축', migration: '이전' }, flag: { watching: '지켜보는 중', open: '원인 미확정' },
+    kind: { incident: '장애', build: '구축', migration: '이전' }, catAll: '전체', catAria: '카테고리', catIntro: '{name} 글 {n}편', todoH: '아직 쓰지 못한 글', flag: { watching: '지켜보는 중', open: '원인 미확정' },
     heroH1: '겪은 일을 적어 둡니다', heroRole: '웹 개발을 하다가 서버 운영에 손대기 시작한 사람의 기록입니다.',
     heroLine: '집 서버와 개인 서비스를 운영하면서 겪은 일을 적습니다. 무엇이 있었고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
     heroMeta: '글 {n}편 · {since}부터', down: '↓ 글 읽기', nowLabel: '지금 하는 일 ({date} 기준)', nowLog: '바뀐 과정', nowMore: '글에서 자세히 보기', related: '관련 글',
@@ -89,21 +89,35 @@
         (nr ? ' <a href="#/r/' + esc(nr.id) + '">' + esc(t('nowMore')) + ' →</a>' : '') + '</p>';
       h += '</div>';
     }
-    var list = sorted();
-    shownLevels().forEach(function (L) {
-      var recs = list.filter(function (r) { return r.level === L.lv; });
-      var qs = QUESTS.filter(function (q) { return q.lv === L.lv; });
-      h += '<section class="lvsec"><h2 id="lv' + L.lv + '">' + esc(L.name) + '</h2>';
-      h += '<p class="bar">' + esc(L.bar) + '</p><ul class="posts">';
-      recs.forEach(function (r) {
-        h += '<li><time>' + esc(r.date) + ' · ' + esc(KIND[r.kind] || '') + '</time>' + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
-          '<a class="t" href="#/r/' + esc(r.id) + '">' + esc(r.title) + '</a><span class="s">' + esc(r.summary) + '</span></li>';
-      });
-      qs.forEach(function (q) { h += '<li class="todo"><span class="t">' + esc(t('todo')) + esc(q.title) + '</span><span class="s">' + esc(q.note) + '</span></li>'; });
-      h += '</ul></section>';
-    });
+    h += catNav('');
+    h += listHtml(sorted());
     app.innerHTML = h;
-    buildToc(t('tocLevels'));
+    buildToc();
+  }
+
+  var KINDS = ['incident', 'build', 'migration'];
+  function catNav(cur) {
+    var h = '<nav class="cats" aria-label="' + esc(t('catAria')) + '"><a href="#/"' + (!cur ? ' class="on"' : '') + '>' + esc(t('catAll')) + ' <span>' + RECORDS.length + '</span></a>';
+    KINDS.forEach(function (k) {
+      var n = RECORDS.filter(function (r) { return r.kind === k; }).length; if (!n) return;
+      h += '<a href="#/c/' + k + '"' + (cur === k ? ' class="on"' : '') + '>' + esc(KIND[k] || k) + ' <span>' + n + '</span></a>';
+    });
+    return h + '</nav>';
+  }
+  function listHtml(list) {
+    var h = '<ul class="posts">';
+    list.forEach(function (r) {
+      h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/c/' + esc(r.kind) + '">' + esc(KIND[r.kind] || '') + '</a>' + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
+        '<a class="t" href="#/r/' + esc(r.id) + '">' + esc(r.title) + '</a><span class="s">' + esc(r.summary) + '</span></li>';
+    });
+    return h + '</ul>';
+  }
+  function category(k) {
+    var list = sorted().filter(function (r) { return r.kind === k; });
+    hero.className = 'hero short';
+    hero.innerHTML = '<h1>' + esc(KIND[k] || k) + '</h1><p>' + esc(t('catIntro', { name: KIND[k] || k, n: list.length })) + '</p>';
+    app.innerHTML = catNav(k) + listHtml(list);
+    buildToc();
   }
 
   // ───────── 글 ─────────
@@ -113,7 +127,7 @@
     if (!r) { hero.className = 'hero short'; hero.innerHTML = '<h1>' + esc(t('notFound')) + '</h1>'; app.innerHTML = '<p><a href="#/">' + esc(t('backToList')) + '</a></p>'; buildToc(); return; }
     var L = lvOf(r.level);
     hero.className = 'hero short';
-    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · ' + esc(L.name) + ' · ' + esc(KIND[r.kind] || '') + ' · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
+    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/c/' + esc(r.kind) + '">' + esc(KIND[r.kind] || '') + '</a> · ' + esc(L.name) + ' · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
       '<h1>' + esc(r.title) + '</h1>';
     var story = STORIES[r.id] || [], n = 0, h = '', logDone = false;
     function logHtml() {
@@ -211,7 +225,8 @@
       var n = RECORDS.filter(function (r) { return r.level === L.lv; }).length;
       h += '<li><h2 id="lvd' + L.lv + '">' + esc(L.name) + '</h2>' +
         '<p><b>' + esc(L.bar) + '</b><br>' + esc(L.desc) + '</p>' +
-        '<p class="small mute">' + esc(t('postsN', { n: n })) + '</p></li>';
+        '<p class="small mute">' + esc(t('postsN', { n: n })) + '</p>' +
+        (function () { var qs = QUESTS.filter(function (q) { return q.lv === L.lv; }); if (!qs.length) return ''; return '<p class="small mute todo-h">' + esc(t('todoH')) + '</p><ul class="posts small">' + qs.map(function (q) { return '<li class="todo"><span class="t">' + esc(q.title) + '</span><span class="s">' + esc(q.note) + '</span></li>'; }).join('') + '</ul>'; })() + '</li>';
     });
     app.innerHTML = h + '</ul>';
     buildToc(t('tocLevels'));
@@ -239,9 +254,10 @@
   function route() {
     clearInterval(timer);
     var parts = (location.hash || '#/').replace(/^#\/?/, '').split('/');
-    if (parts[0] && parts[0] !== 'r' && parts[0] !== 'levels' && parts[0] !== 'about') return; // 목차 앵커는 무시
-    document.querySelectorAll('.top nav.main a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#/' + (parts[0] === 'r' ? '' : parts[0])); });
+    if (parts[0] && parts[0] !== 'r' && parts[0] !== 'c' && parts[0] !== 'levels' && parts[0] !== 'about') return; // 목차 앵커는 무시
+    document.querySelectorAll('.top nav.main a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#/' + (parts[0] === 'r' || parts[0] === 'c' ? '' : parts[0])); });
     if (parts[0] === 'r' && parts[1]) post(decodeURIComponent(parts[1]));
+    else if (parts[0] === 'c' && parts[1]) category(parts[1]);
     else if (parts[0] === 'levels') levels();
     else if (parts[0] === 'about') about();
     else home();
