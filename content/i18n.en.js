@@ -17,7 +17,6 @@ window.I18N.en = {
     heroLine: 'Things that happened while running a home server and personal services. What happened, what I tried, where I was wrong, and how it got fixed.',
     heroMeta: '{n} posts · since {since}',
     down: '↓ Read posts',
-    nowLabel: 'Working on now ({date})', related: 'Related post',
     todo: 'Not written yet — ',
     tocLevels: 'Stages', tocPost: 'In this post', tocAbout: 'About', top: '↑ Back to top', tocAria: 'Contents',
     notFound: 'Post not found', backToList: 'Back to list',
@@ -65,10 +64,6 @@ window.I18N.en = {
     ],
     certs: ['Civil Engineer (Korean national license)', 'SQLD (SQL Developer, Korea)', 'Engineer Information Processing (Korean national license, preparing)', 'RHCSA (planned)'],
   },
-  now: {
-    title: 'Mini PC 24-hour idle test',
-    text: 'After BIOS 0032 and a fresh Rocky Linux 10.3 install, it has been left running untouched since 12/10 20:45. After 12/11 20:45 I judge it by uptime and the boot history. The condition for the next step: "no watchdog reboot for one month".',
-  },
   records: {
     'minipc-hang-2026-04': {
       title: 'The mini PC froze without a word — a temperature warning below absolute zero',
@@ -109,7 +104,7 @@ window.I18N.en = {
     },
     'minipc-revival-2026-12': {
       title: 'Reviving the mini PC I had given up on — KVM · BIOS 0032 · Rocky Linux 10.3',
-      summary: 'I connected the mini PC, switched off for three months, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. It is now in a 24-hour idle test.',
+      summary: 'I connected the mini PC, switched off for three months, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. On December 10 I started a 24-hour idle test.',
       tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', 'Rescue mode'],
       photos: ['NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C', 'BIOS 0032 update screen (F7)', 'First login on Rocky Linux 10.3'],
       terminal: {
@@ -267,7 +262,7 @@ window.I18N.en = {
       { term: true },
       { photo: 2 },
       { h: 'Still watching' },
-      { p: 'Over about an hour and a half of firmware, rescue mode and install, it never shut off or rebooted. That is one observation. Right now it is in a test where it is left on for 24 hours doing nothing. If there is no reboot for one month, I move to the next step. If it happens again, I replace the machine.' },
+      { p: 'Over about an hour and a half of firmware, rescue mode and install, it never shut off or rebooted. That is one observation. After that I started a test where it is left on for 24 hours doing nothing. If there is no reboot for one month, I move to the next step. If it happens again, I replace the machine.' },
       { next: 'Put the account password in the password manager on the day the server is installed. That way it can be opened on the day it breaks.' },
     ],
 

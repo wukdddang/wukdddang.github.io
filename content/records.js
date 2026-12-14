@@ -1,5 +1,6 @@
 // 서버 일지 — 기록 데이터
-// 원본은 비공개 위키(LLM-WIKI). 여기는 공개용 사본이다.
+// 공개용으로 다시 쓴 기록. 사실이 바뀌면 원래 기록을 먼저 고치고, 여기는 끝난 이야기만 올린다.
+// 자주 바뀌는 「지금 하는 일」 칸은 두지 않는다(2026-12-14).
 // 공개 전 지울 것: 공인 IP · 내부 주소 · 시리얼 · 계정/프로젝트 ID · 버킷 이름 · 집 주소 · 회사 업무.
 //
 // 기록 하나 = 일지 틀 5칸(무슨 일 · 영향 · 원인 · 조치 · 재발 방지) + 선택: 풀어보기 · 터미널 · 사진
@@ -48,13 +49,6 @@ window.PROFILE = {
 };
 
 // 지금 하고 있는 것 — 사이트 맨 위 「지금」 칸
-window.NOW = {
-  updated: '2026-12-11',
-  title: '미니PC 24시간 방치 시험 중',
-  text: 'BIOS 0032 · Rocky Linux 10.3 재설치 후 12/10 20:45부터 아무것도 안 하고 켜 둔 상태. 12/11 20:45 이후 uptime · 부팅 기록으로 판정한다. 다음 단계로 가는 조건은 「1개월 동안 watchdog 재부팅 없음」.',
-  record: 'minipc-revival-2026-12',
-};
-
 window.RECORDS = [
     {
     id: 'minipc-hang-2026-04',
@@ -274,7 +268,7 @@ window.RECORDS = [
     title: '포기했던 미니PC를 되살리기 — KVM · BIOS 0032 · Rocky Linux 10.3',
     level: 1, kind: 'build', status: 'watching',
     tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', '구조 모드'],
-    summary: '석 달 동안 꺼 둔 미니PC를 USB KVM 으로 맥북에 연결해 BIOS 를 올리고 Rocky Linux 를 새로 깔았다. 예전 로그를 먼저 건지려던 계획은 실패했다. 지금은 24시간 방치 시험 중.',
+    summary: '석 달 동안 꺼 둔 미니PC를 USB KVM 으로 맥북에 연결해 BIOS 를 올리고 Rocky Linux 를 새로 깔았다. 예전 로그를 먼저 건지려던 계획은 실패했다. 12월 10일부터 24시간 방치 시험을 시작했다.',
     what: [
       'USB KVM(NanoKVM-USB)으로 미니PC 화면 · 키보드를 맥북 Chrome 에 연결.',
       '기존 Ubuntu 는 재부팅 반복 없이 로그인 화면까지 올라왔다.',
@@ -440,7 +434,7 @@ window.RECORDS = [
   },
 ];
 
-// 아직 만나지 못한 퀘스트 — 계획(위키 「집 서버 × AWS 시나리오」 단계)
+// 아직 만나지 못한 퀘스트 — 계획 단계
 window.QUESTS = [
   { lv: 1, title: '미니PC 1개월 안정 판정', note: 'watchdog 재부팅 0회 · 재발하면 교체' },
   { lv: 2, title: '실습 터미널 · Zabbix 를 미니PC 로', note: '항상 켜져 있어야 하는 것부터 · 공개 방식 결정(Tailscale / Tunnel)' },

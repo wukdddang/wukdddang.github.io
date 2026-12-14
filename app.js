@@ -8,7 +8,7 @@
     kind: { incident: '장애', build: '구축', migration: '이전' }, flag: { watching: '지켜보는 중', open: '원인 미확정' },
     heroH1: '겪은 일을 적어 둡니다', heroRole: '웹 개발을 하다가 서버 운영에 손대기 시작한 사람의 기록입니다.',
     heroLine: '집 서버와 개인 서비스를 운영하면서 겪은 일을 적습니다. 무엇이 있었고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지.',
-    heroMeta: '글 {n}편 · {since}부터', down: '↓ 글 읽기', nowLabel: '지금 하는 일 ({date})', related: '관련 글',
+    heroMeta: '글 {n}편 · {since}부터', down: '↓ 글 읽기',
     todo: '아직 쓰지 못한 글 — ', tocLevels: '단계', tocPost: '이 글', tocAbout: '소개', top: '↑ 맨 위로', tocAria: '목차',
     notFound: '글을 찾을 수 없습니다', backToList: '목록으로', minRead: '{n}분', next: '다음엔', photoPending: '사진 자리 — ',
     termTitle: '그때의 터미널', replay: '다시 재생', levelsH1: '단계', levelsIntro: '다루는 문제의 성격에 따라 나눴습니다. 글이 있는 단계와 그다음 단계만 보입니다.',
@@ -42,7 +42,7 @@
     return c;
   });
   var QUESTS = (window.QUESTS || []).map(function (q, i) { return over(q, TR && TR.quests && TR.quests[i]); });
-  var PROFILE = over(window.PROFILE || {}, TR && TR.profile), NOW = window.NOW && over(window.NOW, TR && TR.now);
+  var PROFILE = over(window.PROFILE || {}, TR && TR.profile);
   var RANK = over(window.RANK || { lv: 1 }, TR && TR.rankNote ? { note: TR.rankNote } : null);
   var STORIES = (TR && TR.stories) ? Object.assign({}, window.STORIES, TR.stories) : (window.STORIES || {});
   var app = document.getElementById('app'), hero = document.getElementById('hero'), toc = document.getElementById('toc');
@@ -83,11 +83,6 @@
       '<p class="meta">' + esc(t('heroMeta', { n: RECORDS.length, since: fmtMonth(since) })) + '</p><p class="down">' + esc(t('down')) + '</p>';
 
     var h = '';
-    if (NOW) {
-      var nr = RECORDS.filter(function (r) { return r.id === NOW.record; })[0];
-      h += '<p class="now"><b>' + esc(t('nowLabel', { date: NOW.updated })) + '</b> — ' + esc(NOW.title) + '. ' + esc(NOW.text) +
-        (nr ? ' <a href="#/r/' + esc(nr.id) + '">' + esc(t('related')) + '</a>' : '') + '</p>';
-    }
     var list = sorted();
     shownLevels().forEach(function (L) {
       var recs = list.filter(function (r) { return r.level === L.lv; });
