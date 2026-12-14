@@ -160,6 +160,9 @@
       if (it.next) h += logHtml();
       if (it.h) h += '<h2 id="s' + (n++) + '">' + esc(it.h) + '</h2>';
       else if (it.p) h += '<p>' + md(it.p) + '</p>';
+      else if (it.ol) h += '<ol class="st-list">' + it.ol.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ol>';
+      else if (it.ul) h += '<ul class="st-list">' + it.ul.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>';
+      else if (it.quote) h += '<blockquote class="st-quote">' + md(it.quote) + '</blockquote>';
       else if (it.photo != null) { var p = (r.photos || [])[it.photo]; if (p) h += photoHtml(p); }
       else if (it.term && r.terminal && r.terminal.length) h += termHtml(r);
       else if (it.next) h += '<div class="next"><h2 id="s' + (n++) + '">' + esc(t('next')) + '</h2><p>' + md(it.next) + '</p></div>';

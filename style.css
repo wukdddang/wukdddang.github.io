@@ -180,3 +180,8 @@ html:lang(en) body{word-break:normal}
 .lvlist .todo-h{margin:.8rem 0 .2rem!important}
 .todo-h2{font-size:1.05rem;color:var(--mute);margin-top:2.4rem}
 .hero .meta a,.paper .meta a{color:inherit}
+.paper .st-list{margin:.5rem 0 .9rem;padding-left:1.4rem}
+.paper .st-list li{margin:.25rem 0;line-height:1.75}
+.paper ol.st-list li::marker{color:var(--accent);font-weight:700}
+.paper ul.st-list li::marker{color:var(--accent)}
+.paper .st-quote{margin:.6rem 0 .9rem;padding:.55rem .9rem;border-left:3px solid var(--accent);background:rgba(0,0,0,.28);border-radius:0 8px 8px 0;font-size:.92rem;overflow-x:auto}
