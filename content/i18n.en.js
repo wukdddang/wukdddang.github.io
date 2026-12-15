@@ -292,7 +292,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "A free DB at 88% of its monthly transfer — no graph, so per-query call counts found a loop running every 0.75 seconds",
       summary: "An alert said my study app's free DB (Neon) had used 4.4GB (88%) of its 5GB monthly transfer. At 100% the DB stops until next month. The free plan blocks the per-day graph, so I estimated from per-query call counts in pg_stat_statements. A read in the app code was emptying the cache and calling itself again every 0.75 seconds. Even after the fix was deployed, an open tab kept calling with the old code. I broke the loop and put a request-volume check in front of every push.",
       tags: ["Neon","PostgreSQL","pg_stat_statements","usage limits","pre-push check"],
-    , photos: ["The Neon alert on November 23 — 88% (4.4GB) of the 5GB monthly transfer"]},
+    photos: ["The Neon alert on November 23 — 88% (4.4GB) of the 5GB monthly transfer"]},
     'readdress-cutover-2026-12': {
       title: "Moving four servers to a new network — move only the cable and they vanish, and the \"OK\" check lied",
       summary: "The administrator prepared a switch with ports on the new network, and I moved four servers. The first attempt, moving only the cables, made them vanish from both networks, so I rolled back. Three servers tied together by addresses were moved at once with \"scheduled IP change + automatic rollback after 10 minutes\", with about a minute of downtime. But the rollback check could report a false \"OK\", and the same day an overlapping switch-side job cut them off for about 80 minutes (cause awaiting confirmation).",
