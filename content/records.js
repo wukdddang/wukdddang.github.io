@@ -135,22 +135,17 @@ window.RECORDS = [
   ],
   "summary": "리눅스 공부 앱의 실습 탭에서 집 VM 터미널을 열려고 Tailscale 사설망을 만들었다. 집 PC 를 같은 망에 붙이자 실습 VM 에서 집 PC 의 원격 데스크톱 · 파일 공유 포트가 보였다. Tailscale 정책으로 막았지만 Hyper-V 가상 스위치를 거치는 길이 하나 더 열려 있었다. 둘 다 막았다. 이름 풀이(DNS)가 가끔 멈추는 문제는 아직 계기를 모른다.",
   "terminal": [
-    {
-      "note": "Tailscale 정책 파일 일부 · 기록을 바탕으로 다시 적은 것 · 주소 가림",
-      "cmd": "# Tailscale admin → Access controls",
-      "out": "{\n  \"grants\": [\n    { \"src\": [\"autogroup:member\"], \"dst\": [\"*\"], \"ip\": [\"*\"] }\n  ],\n  \"tests\": [\n    { \"src\": \"tag:lab\", \"deny\": [\"<home-pc>:445\", \"<home-pc>:3389\"] }\n  ]\n}"
-    },
-    {
-      "note": "기록된 규칙 내용을 명령으로 다시 적은 것",
-      "cmd": "New-NetFirewallRule -DisplayName \"lab-vm block RDP/SMB/WinRM (Default Switch)\" `\n  -Direction Inbound -InterfaceAlias \"vEthernet (Default Switch)\" `\n  -Protocol TCP -LocalPort 3389,445,139,5985,5986 -Action Block",
-      "out": ""
-    },
-    {
-      "note": "출력은 설정을 바탕으로 다시 적은 것",
-      "cmd": "sudo ufw status",
-      "out": "Status: active\nTo                         Action      From\n--                         ------      ----\nAnywhere on tailscale0     ALLOW       Anywhere"
-    }
-  ],
+  {
+    "note": "기록된 규칙 내용을 명령으로 다시 적은 것",
+    "cmd": "New-NetFirewallRule -DisplayName \"lab-vm block RDP/SMB/WinRM (Default Switch)\" `\n  -Direction Inbound -InterfaceAlias \"vEthernet (Default Switch)\" `\n  -Protocol TCP -LocalPort 3389,445,139,5985,5986 -Action Block",
+    "out": ""
+  },
+  {
+    "note": "출력은 설정을 바탕으로 다시 적은 것",
+    "cmd": "sudo ufw status",
+    "out": "Status: active\nTo                         Action      From\n--                         ------      ----\nAnywhere on tailscale0     ALLOW       Anywhere"
+  }
+],
   "photos": [{"at":"state","src":"photos/lab-vm-web-terminal-1.jpg","caption":"실제 Tailscale 정책 파일 — 태그 기기(VM)에서 출발하는 허용 규칙은 없고, tests 로 VM → 집 PC 445 · 3389, 맥북 22 가 막히는지 저장할 때마다 검사한다"}]
 },
   {
@@ -272,7 +267,7 @@ window.RECORDS = [
       ],
     },
     terminal: [],
-    photos: [{ at: 'state', src: 'photos/vercel-deploy-quota-1.jpg', caption: '11월 2일 linux-daily 커밋 목록 — ✕ 0/1 은 Vercel 의 「Deployment rate limited — retry in 24 hours」 (일부 줄은 뺌)' }],
+    photos: [{ at: 'state', src: 'photos/vercel-deploy-quota-1.jpg', caption: '11월 2일 linux-daily 커밋 목록 — ✕ 0/1 은 Vercel 의 「Deployment rate limited — retry in 24 hours」' }],
     lessons: ['한도의 「범위」와 「창」을 먼저 확인', '사람 습관이 원인이면 규칙 + 감시'],
   },
   {

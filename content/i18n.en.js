@@ -88,16 +88,13 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     "DNS"
   ],
   "terminal": {
-    "0": {
-      "note": "part of the Tailscale policy file · rewritten from my notes · address hidden"
-    },
-    "1": {
-      "note": "the recorded rule rewritten as a command"
-    },
-    "2": {
-      "note": "output rewritten from the configuration"
-    }
-  }, photos: ["The actual Tailscale policy file — no allow rule starts from the tagged VM, and tests check on every save that VM → home PC 445 · 3389 and MacBook 22 are blocked"]},
+  "0": {
+    "note": "the recorded rule rewritten as a command"
+  },
+  "1": {
+    "note": "output rewritten from the configuration"
+  }
+}, photos: ["The actual Tailscale policy file — no allow rule starts from the tagged VM, and tests check on every save that VM → home PC 445 · 3389 and MacBook 22 are blocked"]},
     'vercel-token-403-2026-11': {
       title: "I updated the secret 7 minutes before making the new token — a monitoring workflow ran on a deleted token and got 403",
       summary: "A GitHub Actions workflow that watches the deploy limit failed with 403 on a scheduled early-morning run. Manual runs had succeeded, so it was not a permission-scope problem. Lining up the timestamps showed I had edited the secret 7 minutes before creating the new token. The secret held the old token, which I had already deleted.",
@@ -117,7 +114,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "116 deploys in 24 hours — a team-wide limit stopped releases, and I had misread how it counts in two ways",
       summary: "Committing and pushing every small change pushed me past the team-wide limit of 100 deploys in the last 24 hours, and one app's new problem set went unpublished for almost a day. The limit counted the whole team, not each app, and it rolled over the last 24 hours, not at midnight. I set a rule to batch changes into one push, plus a monitor that counts deploys every 2 hours and alerts above 80.",
       tags: ["Vercel","deploy limits","GitHub Actions","monitoring","rules"],
-      photos: ['linux-daily commits on November 2 — ✕ 0/1 is Vercel\'s "Deployment rate limited — retry in 24 hours" (some rows left out)'],
+      photos: ['linux-daily commits on November 2 — ✕ 0/1 is Vercel\'s "Deployment rate limited — retry in 24 hours"'],
     },
     'minipc-revival-2026-12': {
       title: 'Reviving the mini PC I had given up on — KVM · BIOS 0032 · Rocky Linux 10.3',
