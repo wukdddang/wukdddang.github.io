@@ -151,7 +151,7 @@ window.RECORDS = [
       "out": "Status: active\nTo                         Action      From\n--                         ------      ----\nAnywhere on tailscale0     ALLOW       Anywhere"
     }
   ],
-  "photos": []
+  "photos": [{"at":"state","src":"photos/lab-vm-web-terminal-1.jpg","caption":"실제 Tailscale 정책 파일 — 태그 기기(VM)에서 출발하는 허용 규칙은 없고, tests 로 VM → 집 PC 445 · 3389, 맥북 22 가 막히는지 저장할 때마다 검사한다 (주소 · 계정 가림)"}]
 },
   {
     id: 'vercel-token-403-2026-11',

@@ -97,8 +97,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     "2": {
       "note": "output rewritten from the configuration"
     }
-  }
-},
+  }, photos: ["The actual Tailscale policy file — no allow rule starts from the tagged VM, and tests check on every save that VM → home PC 445 · 3389 and MacBook 22 are blocked (addresses and account hidden)"]},
     'vercel-token-403-2026-11': {
       title: "I updated the secret 7 minutes before making the new token — a monitoring workflow ran on a deleted token and got 403",
       summary: "A GitHub Actions workflow that watches the deploy limit failed with 403 on a scheduled early-morning run. Manual runs had succeeded, so it was not a permission-scope problem. Lining up the timestamps showed I had edited the secret 7 minutes before creating the new token. The secret held the old token, which I had already deleted.",
@@ -417,6 +416,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       "In the policy file's tests I wrote \"VM → home PC 445 and 3389 must be denied\". If a later policy edit breaks this, it will not save."
     ]
   },
+      {photo: 0},
   {
     "p": "Probing again, the VM could no longer reach the home PC on 445 or 3389, could not ping it, and could not reach SSH (22) on the MacBook. The VM web terminal still opened from both the MacBook and the home PC."
   },
