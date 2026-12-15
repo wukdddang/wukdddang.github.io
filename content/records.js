@@ -666,7 +666,7 @@ window.RECORDS = [
       {cmd: "f=/var/tmp/_memtest.bin\nsudo dd if=/dev/urandom of=$f bs=1M count=20480 status=none; sync\nfor i in 1 2 3 4 5 6 7 8; do sudo sha256sum $f | cut -c1-12; done | sort | uniq -c", out: "(11-17 문제 서버 위 VM, 4GB × 8: 값이 2~3종류로 갈림 · 규격으로 낮춘 뒤 20GB: 208회 모두 같은 값)", note: "명령은 기록 그대로 · 결과는 말로 다시 적음"},
       {cmd: "cmp -l <같은 파일 1회째> <같은 파일 2회째>", out: "(18바이트 다름 — 전부 같은 비트 하나: 0xDF ↔ 0xFF, 0x20 ↔ 0x00)", note: "결과는 기록 그대로 · 모양은 다시 적음"},
     ],
-    photos: [],
+    photos: [{ at: "state", src: "photos/bitflip-hash-1.jpg", caption: "11월 17일 전산실 — 두 서버가 랙에 바짝 붙어 있어 모니터를 연결하지 못했다" }, { at: "fix", src: "photos/bitflip-hash-2.jpg", caption: "11월 20일 BIOS 저장 화면 — DRAM 6000 → 5600, 전압 1.250V → Auto" }],
   },
   {
     id: "server-room-move-static-ip-2026-11",
@@ -683,7 +683,7 @@ window.RECORDS = [
       {note: "기록 그대로 · 모양은 다시 적음", cmd: "sudo nmcli con mod <프로파일> ipv4.method manual ipv4.addresses <주소>/24 ipv4.gateway <게이트웨이> ipv4.dns 8.8.8.8\nsudo nmcli con up <프로파일>", out: ""},
       {note: "기록 그대로 · 모양은 다시 적음 · 주소 가림", cmd: "sudo journalctl -u NetworkManager --since \"2026-11-01\" --until \"2026-11-15\" | grep -i dhcp4 | tail", out: "dhcp4 (<포트>): activation: beginning transaction (timeout in 45 seconds)\ndhcp4 (<포트>): state changed new lease, address=<주소>\n...\ndhcp4 (<포트>): canceled DHCP transaction\ndhcp4 (<포트>): state changed no lease"},
     ],
-    photos: [],
+    photos: [{ at: "state", src: "photos/server-room-move-1.jpg", caption: "새 전산실 랙 앞 — 모니터를 바닥에 두고 서버마다 옮겨 꽂으며 봤다" }, { at: "state", src: "photos/server-room-move-2.jpg", caption: "첫 확인 — 1.1.1.1 도 8.8.8.8 도 「Network is unreachable」" }, { at: "fix", src: "photos/server-room-move-3.jpg", caption: "첫 번째 서버의 nmcli device status — 랜 포트 셋 중 하나만 disconnected, 둘은 unavailable" }, { at: "end", src: "photos/server-room-move-4.jpg", caption: "포트가 하나뿐인 서버에 고정 IP 를 넣은 뒤 — 게이트웨이 ping, 주소, google.com ping 순서로 통과" }],
   },
   {
     id: "readdress-vlan-survey-2026-11",
@@ -729,7 +729,7 @@ window.RECORDS = [
       {note: "기록된 동작을 명령 형태로 옮김", cmd: "docker compose down\ndocker volume rm <NFS 볼륨>\ndocker compose up -d", out: ""},
       {note: "기록된 동작을 명령 형태로 옮김", cmd: "sudo exportfs -ra", out: ""},
     ],
-    photos: [],
+    photos: [{ at: "state", src: "photos/readdress-cutover-1.jpg", caption: "12월 3일, 서버 랜선을 꽂은 스위치 포트" }, { at: "fix", src: "photos/readdress-cutover-2.jpg", caption: "12월 3일, 옮기기 전 서버 뒤 랜 포트" }],
   },
 ];
 
