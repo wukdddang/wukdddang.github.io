@@ -283,6 +283,8 @@
   function route() {
     clearInterval(timer);
     var parts = (location.hash || '#/').replace(/^#\/?/, '').split('/');
+    var MOVED = { 'app-db-s3-backup-2026-11': 'backup-old-db-2026-12' }; // 합친 글의 옛 주소
+    if (parts[0] === 'r' && MOVED[parts[1]]) { location.replace('#/r/' + MOVED[parts[1]]); return; }
     if (parts[0] && parts[0] !== 'r' && parts[0] !== 'c' && parts[0] !== 's' && parts[0] !== 'w' && parts[0] !== 'levels' && parts[0] !== 'about') return; // 목차 앵커는 무시
     var navKey = '#/';
     if (parts[0] === 's') navKey = '#/s/' + parts[1];

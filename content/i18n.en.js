@@ -135,15 +135,6 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
         3: { note: 'December 11, 22:25 · as recorded · layout rewritten' },
       },
     },
-    'app-db-s3-backup-2026-11': {
-      title: "Zero copies outside the platform — nightly S3 dumps of 5 DBs, and a monthly restore that checks row counts",
-      summary: "The DBs of my five study apps (Neon free) could roll back only the last 6 hours, and there was no copy outside the platform. A GitHub Actions job now dumps them to S3 every night. No AWS key lives in the repo: it uses an OIDC role scoped to one bucket with no delete permission, and only lifecycle rules remove objects. Uploading is not the same as being able to restore, so every month a real restore checks the row counts.",
-      tags: ["AWS S3","IAM OIDC","GitHub Actions","pg_dump","restore drill","AWS Budgets"],
-      photos: ['First restore rehearsal — row counts match for all 5 apps (bucket name hidden)'],
-      terminal: {
-        2: { out: '(no differences → ✅ row counts match)' },
-      },
-    },
     'neon-region-migration-2026-11': {
       title: "Moving 3 DBs from the US to Singapore — a move verified by row counts, sequences and hashes, and the delay it did not fix",
       summary: "The apps are used in Korea but the DBs were in the US, so first screens took 2–3 seconds. I moved three apps' DBs to Singapore, compared row counts, sequences and per-table hashes against the old DBs, and moved the backup address that pointed at them too. One app was still slow afterwards. The cause I guessed from reading the code was wrong; measuring in the browser showed a background re-download mixed into the first load.",
@@ -155,15 +146,32 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'backup-old-db-2026-12': {
-      title: 'The backup "succeeded" for two weeks — it was just looking at a deleted DB',
-      summary: 'One app failed password authentication in the scheduled backup. Following it up: that app had moved to a new DB two weeks earlier, and the backup had been "successfully" copying the old DB the whole time. It only showed up as a failure once the old DB was deleted the day before.',
-      tags: ['GitHub Actions', 'pg_dump', 'Vercel API', 'Neon', 'Silent failure'],
-      photos: ['The backup-failure alert — an issue opened by the bot (DB address, IP and bucket name hidden)', 'Backup results for 6 apps after the fix (bucket name hidden)'],
-      terminal: {
-        0: { cmd: '# backup result (connection check test — deliberately wrong values)', out: '| linux-daily | ❌ | DB changed — app uses `<new DB ID>`, backup URL has `<old DB ID>` → update the secret |\n| hub         | ❌ | A Neon DB is attached in Vercel but there is no line in the list — not backed up |\nConnection check: 6 apps checked against Vercel Storage' },
-        1: { cmd: '# after the fix', out: '| cert-daily   | ✅ | 1.5M · 9 tables · 6685 rows |\n| linux-daily  | ✅ | 2.9M · 19 tables · 4941 rows |\n| jp-vocab-app | ✅ | 1.5M · 26 tables · 15741 rows |\n| iching-app   | ✅ | 8.0K · 2 tables · 7 rows |\n| elec-prep    | ✅ | 32K · 15 tables · 53 rows |\n| hub          | ✅ | 296K · 2 tables · 11 rows |' },
-      },
+  "title": "The backup \"succeeded\" for two weeks — what I missed even with S3 backups and restore drills",
+  "summary": "The DBs of my five study apps had no copy outside the platform, so I set up nightly dumps to S3 and a monthly restore that checks row counts. A month later, one app failed in a scheduled backup. That app had moved to a new DB two weeks earlier, and the backup had been \"successfully\" copying the old DB the whole time. The restore drill only checked that a dump comes back, not that it was a dump of the right DB. I added a check right before the backup that matches each app's current DB against the backup target.",
+  "tags": [
+    "AWS S3",
+    "IAM OIDC",
+    "GitHub Actions",
+    "pg_dump",
+    "restore drill",
+    "silent failure"
+  ],
+  "photos": [
+    "First restore rehearsal — row counts match for all 5 apps (bucket name hidden)",
+    "The backup-failure alert — an issue opened by the bot (DB address, IP and bucket name hidden)",
+    "Backup results for 6 apps after the fix (bucket name hidden)"
+  ],
+  "terminal": {
+    "0": {
+      "cmd": "# backup result (connection check test — deliberately wrong values)",
+      "out": "| linux-daily | ❌ | DB changed — app uses `<new DB ID>`, backup URL has `<old DB ID>` → update the secret |\n| hub         | ❌ | A Neon DB is attached in Vercel but there is no line in the list — not backed up |\nConnection check: 6 apps checked against Vercel Storage"
     },
+    "1": {
+      "cmd": "# after the fix",
+      "out": "| cert-daily   | ✅ | 1.5M · 9 tables · 6685 rows |\n| linux-daily  | ✅ | 2.9M · 19 tables · 4941 rows |\n| jp-vocab-app | ✅ | 1.5M · 26 tables · 15741 rows |\n| iching-app   | ✅ | 8.0K · 2 tables · 7 rows |\n| elec-prep    | ✅ | 32K · 15 tables · 53 rows |\n| hub          | ✅ | 296K · 2 tables · 11 rows |"
+    }
+  }
+},
     'disk-full-auto-archive-2026-06': {
       title: "A processing job died halfway — a full disk, and a cleanup rule that moves instead of deleting",
       summary: "A long-running job on a processing server at work suddenly died partway through. The cause was not the algorithm but the disk. I wrote a cleanup script that moves only long-untouched intermediate output to the NAS, and switched it on in a \"report only\" mode first.",
@@ -517,25 +525,6 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       { next: 'Put the account password in the password manager on the day the server is installed. That way it can be opened on the day it breaks.' },
     ],
 
-    'app-db-s3-backup-2026-11': [
-      { h: 'There was no copy' },
-      { p: 'My 5 study apps collect records like card progress, wrong answers and questions. That data cannot be recreated. The DB (Neon Free) could only roll itself back 6 hours. If I noticed a mistake a day later, there was nowhere to go back to. Copies outside the platform: 0.' },
-      { h: 'To S3 every night' },
-      { p: 'Every night at 03:40, GitHub Actions takes a pg_dump of each app and uploads it to S3 together with per-table row counts.' },
-      { p: 'To keep AWS keys out of the repository, I used a GitHub OIDC role, with narrow permissions:' },
-      { ul: ['It can only be used from this repository\'s main branch.', 'It only allows list, read and write on a single bucket. No delete permission.', 'Only S3 lifecycle rules delete anything (daily copies 35 days, monthly copies 400 days).'] },
-      { p: 'I set up alerts too:' },
-      { ul: ['A failure opens an issue and sends an email.', 'The next success closes the issue by itself.', 'A billing alert is set at $1 a month.'] },
-      { h: 'Uploading does not prove it can be restored' },
-      { p: 'Dumps piling up and being able to restore from them are different things. On the 3rd of every month, the latest dump is restored into a temporary Postgres and the row counts are compared with those at dump time.' },
-      { term: true },
-      { h: 'It worked' },
-      { p: 'The first backup succeeded for all 5 apps. The first restore test matched row counts for all 5.' },
-      { photo: 0 },
-      { p: 'Two things remain.' },
-      { ol: ['I made everything by hand in the AWS console. Rebuilding it depends on memory.', 'I set it up with the root account.'] },
-      { next: 'Next time, two things from the start:', nextUl: ['Build it as code (Terraform).', 'Do not work as the root account.'] },
-    ],
 
     'neon-region-migration-2026-11': [
       { h: 'The first screen was slow' },
@@ -553,30 +542,153 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     ],
 
     'backup-old-db-2026-12': [
-      { h: 'Only one failed in the scheduled backup' },
-      { p: 'In the scheduled backup on December 10, only linux-daily failed. The other 4 succeeded.' },
-      { p: 'The backup was set to run at 03:40, but that day it actually ran at 16:53. GitHub scheduled runs sometimes start late.' },
-      { quote: '`password authentication failed for user \'neondb_owner\'`' },
-      { photo: 0 },
-      { h: 'I thought the password had changed' },
-      { p: 'I assumed the password had changed. But it had succeeded up to the day before. I had to look at what changed between yesterday and today.' },
-      { h: 'I lined up the dates' },
-      { ul: ['November 9: the backup URL (secret) was last edited.', 'November 24: this app\'s DB moved to a new DB.', 'December 9, 14:00: the old DB was deleted.'] },
-      { p: 'From November 24, the backup was looking at the old DB. While the old DB was alive it could connect, so it "succeeded". Deleting it was what finally made it fail. The two weeks of backups in between were probably copies of the old DB, not the one actually in use (I did not open them).' },
-      { p: 'When I moved the DBs on November 9, I changed the backup URL the same day. When I moved this one app again on November 24, I missed that step. It lived only in my memory.' },
-      { h: 'Fixed the URL' },
-      { p: 'I got the current URL from the DB service API and refilled the secret. A manual backup of all 5 succeeded, and the failure issue closed by itself.' },
-      { h: 'So it is not missed again' },
-      { p: 'Right before the backup, it now reads "the ID of the DB each app is currently attached to" from the Vercel API and matches it against the ID written on the backup URL line. If any of these is true, it fails:' },
-      { ul: ['The IDs differ.', 'An app is missing from the list.', 'The API cannot be read.'] },
-      { p: 'I tested it with deliberately wrong values:' },
-      { ul: ['The app with the old ID: caught.', 'The app with its line removed: caught.'] },
-      { p: 'That test also showed that the DB of a dashboard app (hub) I had built ten days earlier had never been on the backup list at all. I added it as the 6th.' },
-      { term: true },
-      { photo: 1 },
-      { p: 'There is a limit. If only the ID on a line is fixed and not the URL, it will not catch it. So the ID and the URL are taken together from the same API response.' },
-      { next: 'When a backup says "success", first check that it succeeded against the right target.' },
-    ],
+  {
+    "h": "There was no copy"
+  },
+  {
+    "p": "My 5 study apps collect records like card progress, wrong answers and questions. That data cannot be recreated. The DB (Neon Free) could only roll itself back 6 hours. If I noticed a mistake a day later, there was nowhere to go back to. Copies outside the platform: 0."
+  },
+  {
+    "h": "To S3 every night"
+  },
+  {
+    "p": "Every night at 03:40, GitHub Actions takes a pg_dump of each app and uploads it to S3 together with per-table row counts."
+  },
+  {
+    "p": "To keep AWS keys out of the repository, I used a GitHub OIDC role, with narrow permissions:"
+  },
+  {
+    "ul": [
+      "It can only be used from this repository's main branch.",
+      "It only allows list, read and write on a single bucket. No delete permission.",
+      "Only S3 lifecycle rules delete anything (daily copies 35 days, monthly copies 400 days)."
+    ]
+  },
+  {
+    "p": "I set up alerts too:"
+  },
+  {
+    "ul": [
+      "A failure opens an issue and sends an email.",
+      "The next success closes the issue by itself.",
+      "A billing alert is set at $1 a month."
+    ]
+  },
+  {
+    "h": "A backup is only a backup once it is restored"
+  },
+  {
+    "p": "Dumps piling up and being able to restore from them are different things. On the 3rd of every month, the latest dump is restored into a temporary Postgres and the row counts are compared with those at dump time."
+  },
+  {
+    "p": "The first backup succeeded for all 5 apps. The first restore test matched row counts for all 5."
+  },
+  {
+    "photo": 0
+  },
+  {
+    "h": "A month later, only one failed"
+  },
+  {
+    "p": "In the scheduled backup on December 10, only linux-daily failed. The other 4 succeeded."
+  },
+  {
+    "p": "The backup was set to run at 03:40, but that day it actually ran at 16:53. GitHub scheduled runs sometimes start late."
+  },
+  {
+    "quote": "`password authentication failed for user 'neondb_owner'`"
+  },
+  {
+    "photo": 1
+  },
+  {
+    "h": "I thought the password had changed"
+  },
+  {
+    "p": "I assumed the password had changed. But it had succeeded up to the day before. I had to look at what changed between yesterday and today."
+  },
+  {
+    "h": "I lined up the dates"
+  },
+  {
+    "ul": [
+      "November 9: the backup URL (secret) was last edited.",
+      "November 24: this app's DB moved to a new DB.",
+      "December 9, 14:00: the old DB was deleted."
+    ]
+  },
+  {
+    "p": "From November 24, the backup was looking at the old DB. While the old DB was alive it could connect, so it \"succeeded\". Deleting it was what finally made it fail. The two weeks of backups in between were probably copies of the old DB, not the one actually in use (I did not open them)."
+  },
+  {
+    "p": "When I moved the DBs on November 9, I changed the backup URL the same day. When I moved this one app again on November 24, I missed that step. It lived only in my memory."
+  },
+  {
+    "h": "Why the drill did not catch it"
+  },
+  {
+    "p": "The monthly restore drill checks that the restored row counts match the counts written at dump time. It does not check which DB the dump came from. A dump of the old DB restores just as well and its row counts match too, so the drill could pass with the wrong target. \"Can it be restored?\" and \"Did it capture the right thing?\" were different questions."
+  },
+  {
+    "h": "Fixed the URL"
+  },
+  {
+    "p": "I got the current URL from the DB service API and refilled the secret. A manual backup of all 5 succeeded, and the failure issue closed by itself."
+  },
+  {
+    "h": "So it is not missed again"
+  },
+  {
+    "p": "Right before the backup, it now reads \"the ID of the DB each app is currently attached to\" from the Vercel API and matches it against the ID written on the backup URL line. If any of these is true, it fails:"
+  },
+  {
+    "ul": [
+      "The IDs differ.",
+      "An app is missing from the list.",
+      "The API cannot be read."
+    ]
+  },
+  {
+    "p": "I tested it with deliberately wrong values:"
+  },
+  {
+    "ul": [
+      "The app with the old ID: caught.",
+      "The app with its line removed: caught."
+    ]
+  },
+  {
+    "p": "That test also showed that the DB of a dashboard app (hub) I had built ten days earlier had never been on the backup list at all. I added it as the 6th."
+  },
+  {
+    "term": true
+  },
+  {
+    "photo": 2
+  },
+  {
+    "p": "There is a limit. If only the ID on a line is fixed and not the URL, it will not catch it. So the ID and the URL are taken together from the same API response."
+  },
+  {
+    "h": "Still left"
+  },
+  {
+    "p": "Two things remain."
+  },
+  {
+    "ol": [
+      "I made everything by hand in the AWS console. Rebuilding it depends on memory.",
+      "I set it up with the root account."
+    ]
+  },
+  {
+    "next": "When a backup says \"success\", first check that it succeeded against the right target.",
+    "nextUl": [
+      "Build it as code (Terraform).",
+      "Do not work as the root account."
+    ]
+  }
+],
     'disk-full-auto-archive-2026-06': [
       {h: "The job died halfway"},
       {p: "On June 1, a satellite data processing job on a processing server at work stopped at step 14 of many. The error said there was no space left to write."},
