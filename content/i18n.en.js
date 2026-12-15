@@ -71,13 +71,13 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
   },
   records: {
     'minipc-hang-2026-04': {
-      title: 'The mini PC froze without a word — a temperature warning below absolute zero',
+      title: 'The mini PC froze without a word, and the temperature warning said below absolute zero',
       summary: 'The mini PC running my services at home was frozen, answering neither SSH nor ping. I found a firmware-bug warning in dmesg, updated the BIOS, and set up a hardware watchdog so it reboots itself when it hangs.',
       tags: ['NUC14', 'Ubuntu 24.04', 'BIOS', 'watchdog', 'dmesg'],
       photos: ['The mini PC that day — NUC14MNK-B2', 'F7 BIOS update screen (0020 → 0028)'],
     },
     'lab-vm-web-terminal-2026-10': {
-  "title": "Opening a home practice VM to my devices only — there was one more path I thought I had closed",
+  "title": "I locked my practice VM to my own devices, but there was one more way in",
   "summary": "To open a home VM terminal from the practice tab of my Linux study app, I built a Tailscale private network. When I added my home PC to it, the practice VM could see the PC's remote desktop and file sharing ports. I blocked that with Tailscale policy, but one more path through the Hyper-V virtual switch was still open. Both are closed now. What sometimes stops name resolution (DNS) is still unknown.",
   "tags": [
     "Tailscale",
@@ -96,13 +96,13 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
   }
 }, photos: ["The actual Tailscale policy file — no allow rule starts from the tagged VM, and tests check on every save that VM → home PC 445 · 3389 and MacBook 22 are blocked"]},
     'vercel-token-403-2026-11': {
-      title: "I updated the secret 7 minutes before making the new token — a monitoring workflow ran on a deleted token and got 403",
+      title: "I swapped tokens and got a 403 the next morning: I did it in the wrong order",
       summary: "A GitHub Actions workflow that watches the deploy limit failed with 403 on a scheduled early-morning run. Manual runs had succeeded, so it was not a permission-scope problem. Lining up the timestamps showed I had edited the secret 7 minutes before creating the new token. The secret held the old token, which I had already deleted.",
       tags: ["GitHub Actions","Secrets","token rotation","Vercel API"],
       photos: ['The monitoring workflow that failed with 403 — the "count deploys" step (scheduled run before dawn, November 3)'],
     },
     'minipc-reboot-loop-2026-05': {
-      title: 'The mini PC I thought I fixed rebooted 1–5 times a day — what the watchdog was hiding',
+      title: 'The mini PC I thought I\'d fixed was actually rebooting 1–5 times a day',
       summary: 'The freezes did not go away after the April fix; the watchdog was turning them into "reboots". Because it only happened while idle, I put failing to wake from deep CPU sleep at the top of the list. The work stopped before I recorded whether the fix worked.',
       tags: ['NUC14', 'watchdog', 'C-state', 'pstore', 'Grafana'],
       photos: [],
@@ -111,13 +111,13 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'vercel-deploy-quota-2026-11': {
-      title: "116 deploys in 24 hours — a team-wide limit stopped releases, and I had misread how it counts in two ways",
+      title: "I hit Vercel's limit after 116 deploys in a day",
       summary: "Committing and pushing every small change pushed me past the team-wide limit of 100 deploys in the last 24 hours, and one app's new problem set went unpublished for almost a day. The limit counted the whole team, not each app, and it rolled over the last 24 hours, not at midnight. I set a rule to batch changes into one push, plus a monitor that counts deploys every 2 hours and alerts above 80.",
       tags: ["Vercel","deploy limits","GitHub Actions","monitoring","rules"],
       photos: ['linux-daily commits on November 2 — ✕ 0/1 is Vercel\'s "Deployment rate limited — retry in 24 hours"'],
     },
     'minipc-revival-2026-12': {
-      title: 'Reviving the mini PC I had given up on — KVM · BIOS 0032 · Rocky Linux 10.3',
+      title: 'Bringing back the mini PC I\'d given up on',
       log: [
         { date: '2026-12-10', title: 'Start', text: 'I updated the BIOS to 0032 and installed Rocky Linux 10.3 fresh. That night I started a 24-hour test of leaving it on without doing anything.', changes: [{ k: 'Pass condition', to: 'No watchdog reboot for one month' }] },
         { date: '2026-12-11', title: 'Tests passed, condition changed', text: 'There was not a single reboot in 24 hours. It did not shut off under 30 minutes of load either, and the highest temperature was 72–74°C. But the new OS has no watchdog installed, so the original condition no longer made sense.', changes: [{ k: 'Pass condition', from: 'No watchdog reboot for one month', to: '0 reboots for two weeks (verdict on December 24) + 3–4 days after installing the graphics firmware' }] },
@@ -132,7 +132,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'neon-region-migration-2026-11': {
-      title: "Moving 3 DBs from the US to Singapore — a move verified by row counts, sequences and hashes, and the delay it did not fix",
+      title: "I moved 3 DBs to Singapore and it was still slow",
       summary: "The apps are used in Korea but the DBs were in the US, so first screens took 2–3 seconds. I moved three apps' DBs to Singapore, compared row counts, sequences and per-table hashes against the old DBs, and moved the backup address that pointed at them too. One app was still slow afterwards. The cause I guessed from reading the code was wrong; measuring in the browser showed a background re-download mixed into the first load.",
       tags: ["PostgreSQL 18","pg_dump · pg_restore","region move","data verification","Vercel regions"],
       photos: [],
@@ -142,7 +142,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'backup-old-db-2026-12': {
-  "title": "The backup \"succeeded\" for two weeks — what I missed even with S3 backups and restore drills",
+  "title": "The backup said \"success\" for two whole weeks",
   "summary": "The DBs of my five study apps had no copy outside the platform, so I set up nightly dumps to S3 and a monthly restore that checks row counts. A month later, one app failed in a scheduled backup. That app had moved to a new DB two weeks earlier, and the backup had been \"successfully\" copying the old DB the whole time. The restore drill only checked that a dump comes back, not that it was a dump of the right DB. I added a check right before the backup that matches each app's current DB against the backup target.",
   "tags": [
     "AWS S3",
@@ -169,37 +169,37 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
   }
 },
     'disk-full-auto-archive-2026-06': {
-      title: "A processing job died halfway — a full disk, and a cleanup rule that moves instead of deleting",
+      title: "A full disk killed a processing job",
       summary: "A long-running job on a processing server at work suddenly died partway through. The cause was not the algorithm but the disk. I wrote a cleanup script that moves only long-untouched intermediate output to the NAS, and switched it on in a \"report only\" mode first.",
       tags: ["ENOSPC","rsync","systemd timer","NAS","dry-run"],
     },
     'shared-disk-db-crash-2026-06': {
-      title: "A shared disk filled up and took the DB down with it — and that morning's backup was an empty file",
+      title: "A shared disk filled up and took the DB down, and that day's backup was an empty file",
       summary: "When /home on a server shared by several people filled up, the PostgreSQL living on it could not write its WAL and stopped, and the whole dashboard went dark. Deleting re-creatable intermediate output brought it back, but it turned out the daily automatic backup had been leaving only an empty file while the disk was full.",
       tags: ["PostgreSQL","WAL","pg_dump","CIFS","rsync"],
     },
     'nas-slow-source-2026-06': {
-      title: "It was not the NAS that was slow — but I never tested the shutdowns",
+      title: "I thought the NAS was slow, but it wasn't the NAS",
       summary: "At work I diagnosed a NAS that people said was \"unstable now and then\". I suspected a failed disk and a failed network card, but measurements ruled out both. The slowness came from the side I measured from (a Wi-Fi laptop and a server on a slow network). But this NAS was a device that suddenly shut down when it handled several jobs at once. My test kept sending one file at a time, so it never tested that symptom. The NAS was later removed, and the cause was never found.",
       tags: ["NAS","Uptime Kuma","robocopy","dd","RTL8125"],
     },
     'raid5-storage-build-2026-06': {
-      title: "The data to analyze sat behind a slow network — RAID5 from four idle 10TB disks in a workstation on the same network",
+      title: "Building RAID5 from four idle 10TB disks",
       summary: "The NAS that held satellite data was split from our network by the IT team's network separation work, and speed fell to about 9MB/s. Saving and fetching still worked, but it was far too slow for analysis. I combined four idle 10TB disks in a workstation on the same network as the analysis servers into RAID5, made it a store, and moved the data there. I kept no backup.",
       tags: ["mdadm","RAID5","NFS","ext4","rsync"],
     },
     'monitoring-stack-2026-06': {
-      title: "Know before the disk fills up — monitoring a mixed fleet in one day",
+      title: "Setting up monitoring in a day, so I'd know before a disk fills up",
       summary: "At work we only learned that the processing servers' disks were full after they stopped. In one day I set up Prometheus, Grafana and Alertmanager across 3 Linux servers, a Windows storage server and a NAS, so an email arrives before a disk fills up. Every server was different, so one install method did not work.",
       tags: ["Prometheus","Grafana","Alertmanager","node_exporter","windows_exporter","SNMP"],
     },
     'nas-mount-standardize-2026-06': {
-      title: "The same NAS at a different path on each server — I searched the code before changing anything",
+      title: "A different NAS path on every server, so I searched the code before changing anything",
       summary: "On 3 processing servers at work, the same NAS was mounted at three different paths. Before changing the path, I found every piece of code that used it and confirmed only one place was affected. Then I unified it with Ansible, one server at a time, adding the new path while keeping the old mount alive.",
       tags: ["Ansible","NFS","fstab","showmount","git archive"],
     },
     'job-hang-thread-dump-2026-06': {
-      title: "A processing job froze as soon as it started — I dropped the word \"deadlock\" and took a thread dump",
+      title: "The freeze I thought was a deadlock, so I took a thread dump",
       summary: "A processing job moved to a new work server stopped at its first step with CPU at 0%. I guessed it was \"a deadlock caused by too many cores\", and I was wrong. A thread dump taken with kill -3 pointed to the real cause: the server had no internet access, and the job hung while downloading a data tile.",
       tags: ["Java","thread dump","k3s","egress","ss"],
       terminal: {
@@ -207,7 +207,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'queue-backlog-10m-2026-07': {
-      title: "10.73 million events piled up in a queue — and nobody noticed for two days",
+      title: "10.73 million events piled up in a queue, and I didn't know for two days",
       summary: "While checking a work processing pipeline end to end, I found 10.73 million events piled up in its event queue. Server monitoring was all green. A poller was re-publishing events for unfinished job steps every 30 seconds, and part of the fuel was SQL I had run the day before.",
       tags: ["PostgreSQL","pgmq","Prometheus","postgres_exporter","State machine"],
       terminal: {
@@ -215,7 +215,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'alert-mail-storm-2026-07': {
-      title: "72 alert emails a day — not too many alerts, but alerts multiplied three ways",
+      title: "72 alert emails a day, and each alert was arriving three times",
       summary: "Work server alerts arrived as about 72 emails a day, half of them bounces. Only 6 alerts had actually fired. Bounces, one disk reported by several servers, and re-sending every 4 hours were multiplying each other. Cutting each path brought it to 8 a day, and later 0.",
       tags: ["Prometheus","Alertmanager","amtool","node_exporter","NFS"],
       terminal: {
@@ -224,7 +224,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'nfs-hard-to-soft-2026-08': {
-      title: "One storage server stalled and the whole API froze — NFS mounts from hard to soft",
+      title: "When one storage server stalled, the whole API froze",
       summary: "At work, an NFS server kept rebooting, and the processes on the API server that used that NFS froze with it. I fixed the host mount to soft right away, but the Docker volume attached to the same NFS stayed hard for almost a month. I switched that to soft too and wrote down why the cost of soft was acceptable.",
       tags: ["NFS","mount","Docker volume","D state","Linux"],
       terminal: {
@@ -234,12 +234,12 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'registry-gc-multiarch-2026-11': {
-      title: "The registry I \"restored\" had been broken for a month — multi-arch images destroyed by GC",
+      title: "The registry marked \"restored\" had been broken for a month",
       summary: "The cleanup job (GC) on the Docker registry at work destroyed multi-arch images. I thought I had finished the restore in September, but my checks were shallow, so I missed half the damage, and tags that could not be pulled stayed hidden for over a month. In November a deeper check found them; I fixed them and upgraded to 3.1.2, where the bug is fixed.",
       tags: ["Docker Registry","distribution","garbage-collect","OCI index","multi-arch"],
     },
     'raid-disk-alert-cooling-2026-11': {
-      title: "Nobody would have known if a RAID disk died — once alerts worked, overheating went off first",
+      title: "I set up RAID failure alerts, and overheating went off first",
       summary: "A RAID5 on a storage server at work sent its failure alerts nowhere. The server has no internet, so another server reads its log and forwards alerts to my phone. As soon as monitoring was on, two disks raised overheating alarms, and I got the cause wrong once.",
       tags: ["mdadm","smartmontools","ntfy","Prometheus · Grafana","node_exporter textfile"],
       terminal: {
@@ -248,7 +248,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'researcher-vms-hyperv-2026-11': {
-      title: "The day I handed over 3 VMs to researchers — 96 files left at 0 bytes after a forced restart",
+      title: "The day I handed over the researchers' VMs, 96 files went to 0 bytes",
       summary: "I turned on Hyper-V on two servers at work, built three Ubuntu VMs for researchers, attached the NAS and handed them over. Three things bit me that day: the kernel had no cifs module, 96 files on one VM became 0 bytes after a forced restart, and creating a virtual switch emptied the DNS settings.",
       tags: ["Hyper-V","Ubuntu 24.04","cloud-init","SMB · cifs","fstab","dpkg --verify"],
       terminal: {
@@ -257,7 +257,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'silent-bitflip-hash-verify-2026-11': {
-      title: "One server was quietly corrupting data — the same file hashed differently every time",
+      title: "The same file hashed differently every time I read it",
       summary: "While comparing copies by content, I found one file that differed from the original. Hashing the original twice gave two different values. There were zero error records. When I set the memory, which had been running faster than its rating, back to spec, the same test gave identical values 208 times (the likely cause).",
       tags: ["sha256sum","rsync -c","DDR5 · no ECC","BIOS","Hyper-V","CIFS mount options"],
       terminal: {
@@ -266,7 +266,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'server-room-move-static-ip-2026-11': {
-      title: "After the server room moved, three servers had no network — same symptom, a different cause on each",
+      title: "After moving the server room, three servers had no internet",
       summary: "On the day the company server room moved, none of the three servers I plugged in could reach the internet (two said \"Network is unreachable\"). One was plugged into a port other than the one its static IP profile was tied to; two expected an address from DHCP, and the new network had no DHCP. I ruled things out from the bottom layer up: link → address → route.",
       tags: ["NetworkManager","nmcli","DHCP","Static IP","journalctl"],
       terminal: {
@@ -275,7 +275,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'readdress-vlan-survey-2026-11': {
-      title: "Changing a server's IP is not enough to join the new network — the switch port VLAN I found with an add-and-remove test",
+      title: "I thought changing the IP was enough, but the switch port VLAN was different",
       summary: "I was asked to move three company servers from the old server network to a new one. When I briefly added a new address and removed it again, none of the three could reach the new gateway. The switch ports they were plugged into were on the old VLAN, so the servers' own settings could not move them. With no permanent change to the servers being moved, I worked out the cause and what to ask for.",
       tags: ["VLAN","PVID","LLDP","ARP","ip addr","SSH"],
       terminal: {
@@ -285,12 +285,12 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       },
     },
     'neon-egress-loop-2026-11': {
-      title: "A free DB at 88% of its monthly transfer — no graph, so per-query call counts found a loop running every 0.75 seconds",
+      title: "A free DB hit 88% of its transfer, and a query was running every 0.75 seconds",
       summary: "An alert said my study app's free DB (Neon) had used 4.4GB (88%) of its 5GB monthly transfer. At 100% the DB stops until next month. The free plan blocks the per-day graph, so I estimated from per-query call counts in pg_stat_statements. A read in the app code was emptying the cache and calling itself again every 0.75 seconds. Even after the fix was deployed, an open tab kept calling with the old code. I broke the loop and put a request-volume check in front of every push.",
       tags: ["Neon","PostgreSQL","pg_stat_statements","usage limits","pre-push check"],
     photos: ["The Neon alert on November 23 — 88% (4.4GB) of the 5GB monthly transfer"]},
     'readdress-cutover-2026-12': {
-      title: "Moving four servers to a new network — move only the cable and they vanish, and the \"OK\" check lied",
+      title: "Moving four servers to a new network, where \"OK\" wasn't OK",
       summary: "The administrator prepared a switch with ports on the new network, and I moved four servers. The first attempt, moving only the cables, made them vanish from both networks, so I rolled back. Three servers tied together by addresses were moved at once with \"scheduled IP change + automatic rollback after 10 minutes\", with about a minute of downtime. But the rollback check could report a false \"OK\", and the same day an overlapping switch-side job cut them off for about 80 minutes (cause awaiting confirmation).",
       tags: ["VLAN","NFS","Docker volume","Auto rollback","ARP"],
       terminal: {

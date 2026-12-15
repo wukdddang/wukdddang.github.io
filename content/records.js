@@ -61,7 +61,7 @@ window.RECORDS = [
     {
     id: 'minipc-hang-2026-04',
     date: '2026-04-08',
-    title: '미니PC가 아무 말 없이 멈췄다 — 절대 영도보다 낮은 온도 경고',
+    title: '말없이 멈춘 미니PC, 온도 경고는 절대영도 아래였다',
     level: 1, kind: 'incident', status: 'open',
     tags: ['NUC14', 'Ubuntu 24.04', 'BIOS', 'watchdog', 'dmesg'],
     summary: '집에서 서비스를 돌리던 미니PC가 SSH도 ping도 안 되는 상태로 멈춰 있었다. dmesg 의 펌웨어 버그 경고를 찾아 BIOS 를 올리고, 하드웨어 watchdog 으로 「멈추면 스스로 재부팅」하는 길을 만들었다.',
@@ -120,7 +120,7 @@ window.RECORDS = [
   {
   "id": "lab-vm-web-terminal-2026-10",
   "date": "2026-10-31",
-  "title": "집 실습 VM 을 내 기기에서만 열리게 — 막았다고 생각한 길이 하나 더 있었다",
+  "title": "실습 VM을 내 기기에서만 열리게 막았는데, 길이 하나 더 있었다",
   "level": 2,
   "kind": "build",
   "status": "watching",
@@ -151,7 +151,7 @@ window.RECORDS = [
   {
     id: 'vercel-token-403-2026-11',
     date: '2026-11-03',
-    title: "비밀값을 새 토큰보다 7분 먼저 바꿨다 — 감시 워크플로가 지운 토큰으로 돌다 403",
+    title: "토큰 바꾼 다음 날 새벽 403, 순서를 거꾸로 했다",
     level: 1, kind: 'incident', status: 'solved',
     tags: ["GitHub Actions","Secrets","토큰 교체","Vercel API"],
     summary: "배포 한도를 감시하는 GitHub Actions 워크플로가 새벽 예약 실행에서 403 으로 실패했다. 손으로 돌린 실행은 성공했으니 권한 범위 문제는 아니었다. 시각을 나란히 놓자, 비밀값을 새 토큰 생성보다 7분 먼저 고친 것이 드러났다. 비밀값에 들어 있던 건 이미 지운 옛 토큰이었다.",
@@ -186,7 +186,7 @@ window.RECORDS = [
     {
     id: 'minipc-reboot-loop-2026-05',
     date: '2026-05-12',
-    title: '고쳤다고 생각한 미니PC가 하루 1~5번 재부팅했다 — watchdog 이 가린 것',
+    title: '고친 줄 알았던 미니PC, 사실 하루 1~5번씩 재부팅 중이었다',
     level: 1, kind: 'incident', status: 'open',
     tags: ['NUC14', 'watchdog', 'C-state', 'pstore', 'Grafana'],
     summary: '4월 조치 뒤에도 멈춤은 사라지지 않았고, watchdog 이 그것을 「재부팅」으로 바꿔 보여 주고 있었다. 쉬는 중에만 일어난다는 점에서 CPU 깊은 절전 복귀 실패를 1순위로 잡았다. 효과는 기록하지 못한 채 중단됐다.',
@@ -236,7 +236,7 @@ window.RECORDS = [
   {
     id: 'vercel-deploy-quota-2026-11',
     date: '2026-11-02',
-    title: "24시간에 배포 116번 — 팀 단위 한도에 걸려 반영이 멈췄고, 세는 방식을 두 번 잘못 알았다",
+    title: "하루에 배포 116번 하다 Vercel 한도에 걸렸다",
     level: 1, kind: 'incident', status: 'solved',
     tags: ["Vercel","배포 한도","GitHub Actions","감시","규칙"],
     summary: "작은 수정마다 커밋하고 푸시한 결과, 팀 전체의 「최근 24시간 100회」 배포 한도를 넘어 한 앱의 새 문제 세트가 하루 가까이 반영되지 않았다. 한도는 앱마다가 아니라 팀 전체로 셌고, 자정이 아니라 최근 24시간으로 굴러갔다. 묶어서 한 번만 푸시하는 규칙과, 2시간마다 배포 수를 세 80건을 넘으면 알리는 감시를 같이 뒀다.",
@@ -273,7 +273,7 @@ window.RECORDS = [
   {
     id: 'minipc-revival-2026-12',
     date: '2026-12-10',
-    title: '포기했던 미니PC를 되살리기 — KVM · BIOS 0032 · Rocky Linux 10.3',
+    title: '포기했던 미니PC 다시 살리기',
     level: 1, kind: 'build', status: 'watching',
     log: [
       { date: '2026-12-10', title: '시작', text: 'BIOS 를 0032 로 올리고 Rocky Linux 10.3 을 새로 깔았다. 그날 밤부터 아무것도 하지 않고 켜 두는 24시간 시험을 시작했다.', changes: [{ k: '통과 조건', to: '1개월 동안 watchdog 재부팅이 없을 것' }] },
@@ -336,7 +336,7 @@ window.RECORDS = [
   {
     id: 'neon-region-migration-2026-11',
     date: '2026-11-09',
-    title: "DB 3개를 미국에서 싱가포르로 — 행 수 · 시퀀스 · 해시로 검증한 이전, 그리고 이전으로 안 풀린 지연",
+    title: "DB 3개를 싱가포르로 옮겼는데 느린 건 그대로였다",
     level: 2, kind: 'migration', status: 'solved',
     tags: ["PostgreSQL 18","pg_dump · pg_restore","리전 이전","데이터 검증","Vercel regions"],
     summary: "한국에서 쓰는 앱인데 DB 가 미국에 있어 첫 화면이 2~3초씩 걸렸다. 앱 3개의 DB 를 싱가포르로 옮기면서 행 수 · 시퀀스 · 테이블별 해시를 옛 DB 와 비교했고, 그 DB 를 바라보던 백업 주소도 같이 옮겼다. 한 앱은 옮긴 뒤에도 느렸다. 코드를 읽고 짐작한 원인은 틀렸고, 브라우저에서 재 보니 첫 화면 뒤에 도는 재다운로드가 섞여 있었다.",
@@ -360,7 +360,7 @@ window.RECORDS = [
   {
   "id": "backup-old-db-2026-12",
   "date": "2026-12-10",
-  "title": "백업은 2주 동안 「성공」했다 — S3 백업과 복구 리허설을 만들고도 놓친 것",
+  "title": "백업은 2주 내내 「성공」이라고 했다",
   "level": 2,
   "kind": "incident",
   "status": "solved",
@@ -478,7 +478,7 @@ window.RECORDS = [
   {
     id: "disk-full-auto-archive-2026-06",
     date: "2026-06-01",
-    title: "처리 작업이 중간에 죽었다 — 디스크가 꽉 찬 서버와, 지우지 않고 옮기는 정리 규칙",
+    title: "디스크가 꽉 차서 처리 작업이 죽었다",
     level: 2,
     kind: "incident",
     status: "solved",
@@ -490,7 +490,7 @@ window.RECORDS = [
   {
     id: "shared-disk-db-crash-2026-06",
     date: "2026-06-15",
-    title: "여럿이 쓰는 디스크가 차자 DB 가 같이 죽었다 — 그리고 그날 새벽 백업은 빈 파일이었다",
+    title: "같이 쓰던 디스크가 차서 DB까지 죽었고, 그날 백업은 빈 파일이었다",
     level: 4,
     kind: "incident",
     status: "solved",
@@ -502,7 +502,7 @@ window.RECORDS = [
   {
     id: "nas-slow-source-2026-06",
     date: "2026-06-23",
-    title: "느린 건 NAS가 아니었다 — 그런데 꺼지는 문제는 시험하지 못했다",
+    title: "NAS가 느린 줄 알았는데 NAS 탓이 아니었다",
     level: 1,
     kind: "incident",
     status: "solved",
@@ -514,7 +514,7 @@ window.RECORDS = [
   {
     id: "raid5-storage-build-2026-06",
     date: "2026-06-23",
-    title: "분석할 데이터가 느린 망 너머에 있었다 — 같은 망 워크스테이션의 놀던 10TB 4장으로 RAID5 만들기",
+    title: "놀던 10TB 디스크 4장으로 RAID5 만들기",
     level: 4,
     kind: "build",
     status: "solved",
@@ -526,7 +526,7 @@ window.RECORDS = [
   {
     id: "monitoring-stack-2026-06",
     date: "2026-06-24",
-    title: "디스크가 차기 전에 알게 — 섞인 서버들에 모니터링을 하루에 깔기",
+    title: "디스크 차기 전에 알 수 있게, 하루 만에 모니터링 깔기",
     level: 2,
     kind: "build",
     status: "solved",
@@ -538,7 +538,7 @@ window.RECORDS = [
   {
     id: "nas-mount-standardize-2026-06",
     date: "2026-06-24",
-    title: "같은 NAS가 서버마다 다른 경로에 — 바꾸기 전에 코드부터 뒤졌다",
+    title: "서버마다 다른 NAS 경로, 바꾸기 전에 코드부터 뒤졌다",
     level: 3,
     kind: "build",
     status: "solved",
@@ -550,7 +550,7 @@ window.RECORDS = [
   {
     id: "job-hang-thread-dump-2026-06",
     date: "2026-06-28",
-    title: "처리 작업이 시작하자마자 멈췄다 — 「데드락」이라는 이름을 버리고 스레드 덤프를 떴다",
+    title: "데드락인 줄 알았던 멈춤, 스레드 덤프를 떠 봤다",
     level: 1,
     kind: "incident",
     status: "solved",
@@ -565,7 +565,7 @@ window.RECORDS = [
   {
     id: "queue-backlog-10m-2026-07",
     date: "2026-07-15",
-    title: "이벤트 큐에 1,073만 건이 쌓였다 — 이틀 동안 아무도 몰랐다",
+    title: "이벤트 큐에 1,073만 건이 쌓이는 동안 이틀을 몰랐다",
     level: 2,
     kind: "incident",
     status: "solved",
@@ -580,7 +580,7 @@ window.RECORDS = [
   {
     id: "alert-mail-storm-2026-07",
     date: "2026-07-27",
-    title: "알림 메일이 하루 72통 — 알림이 많은 게 아니라 세 겹으로 불어나고 있었다",
+    title: "하루 72통 오던 알림 메일, 같은 알림이 세 번씩 오고 있었다",
     level: 2,
     kind: "incident",
     status: "solved",
@@ -598,7 +598,7 @@ window.RECORDS = [
   {
     id: "nfs-hard-to-soft-2026-08",
     date: "2026-08-24",
-    title: "스토리지 서버 하나가 멎으면 API 전체가 멈췄다 — NFS 마운트 hard → soft",
+    title: "스토리지 서버 하나 멈추면 API 전체가 멈추던 문제",
     level: 4,
     kind: "incident",
     status: "solved",
@@ -615,7 +615,7 @@ window.RECORDS = [
   {
     id: "registry-gc-multiarch-2026-11",
     date: "2026-11-02",
-    title: "「복구 완료」였던 레지스트리가 한 달째 고장 나 있었다 — GC가 부순 멀티아치 이미지",
+    title: "「복구 완료」라던 레지스트리가 한 달째 고장 나 있었다",
     level: 2,
     kind: "incident",
     status: "solved",
@@ -627,7 +627,7 @@ window.RECORDS = [
   {
     id: "raid-disk-alert-cooling-2026-11",
     date: "2026-11-09",
-    title: "RAID 디스크가 고장 나도 아무도 모를 상태였다 — 알림 경로를 만들자 과열부터 울렸다",
+    title: "RAID 고장 알림을 만들었더니 과열 알림부터 왔다",
     level: 2,
     kind: "build",
     status: "watching",
@@ -643,7 +643,7 @@ window.RECORDS = [
   {
     id: "researcher-vms-hyperv-2026-11",
     date: "2026-11-16",
-    title: "연구원용 VM 3대를 만들어 넘긴 날 — 강제 재시작 뒤 0바이트가 된 파일 96개",
+    title: "연구원용 VM 넘긴 날, 파일 96개가 0바이트가 됐다",
     level: 2,
     kind: "build",
     status: "solved",
@@ -659,7 +659,7 @@ window.RECORDS = [
   {
     id: "silent-bitflip-hash-verify-2026-11",
     date: "2026-11-17",
-    title: "서버 한 대가 데이터를 조용히 깨뜨렸다 — 같은 파일의 해시가 읽을 때마다 달랐다",
+    title: "같은 파일인데 읽을 때마다 해시가 달랐다",
     level: 2,
     kind: "incident",
     status: "solved",
@@ -675,7 +675,7 @@ window.RECORDS = [
   {
     id: "server-room-move-static-ip-2026-11",
     date: "2026-11-18",
-    title: "전산실을 옮긴 뒤 서버 3대가 인터넷이 안 됐다 — 증상은 같아도 원인은 대마다 달랐다",
+    title: "전산실 옮기고 서버 3대가 인터넷이 안 됐다",
     level: 1,
     kind: "incident",
     status: "solved",
@@ -692,7 +692,7 @@ window.RECORDS = [
   {
     id: "readdress-vlan-survey-2026-11",
     date: "2026-11-19",
-    title: "서버 IP 만 바꿔선 새 망에 못 붙는다 — 붙였다 떼는 시험으로 찾은 스위치 포트의 VLAN",
+    title: "IP만 바꾸면 될 줄 알았는데, 스위치 포트 VLAN이 달랐다",
     level: 4,
     kind: "migration",
     status: "solved",
@@ -709,7 +709,7 @@ window.RECORDS = [
   {
     id: "neon-egress-loop-2026-11",
     date: "2026-11-23",
-    title: "무료 DB 전송량 88% 경보 — 그래프 없이 쿼리별 호출 수로 0.75초마다 도는 고리를 찾았다",
+    title: "무료 DB 전송량 88% 경보, 0.75초마다 도는 쿼리가 있었다",
     level: 1,
     kind: "incident",
     status: "solved",
@@ -721,7 +721,7 @@ window.RECORDS = [
   {
     id: "readdress-cutover-2026-12",
     date: "2026-12-03",
-    title: "서버 4대를 새 망으로 옮겼다 — 랜선만 옮기면 사라지고, 「정상」 판정이 거짓말을 했다",
+    title: "서버 4대를 새 망으로 옮기다, 「정상」이 정상이 아니었다",
     level: 2,
     kind: "migration",
     status: "open",
