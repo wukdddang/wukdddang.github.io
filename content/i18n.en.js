@@ -97,7 +97,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     "2": {
       "note": "output rewritten from the configuration"
     }
-  }, photos: ["The actual Tailscale policy file — no allow rule starts from the tagged VM, and tests check on every save that VM → home PC 445 · 3389 and MacBook 22 are blocked (addresses and account hidden)"]},
+  }, photos: ["The actual Tailscale policy file — no allow rule starts from the tagged VM, and tests check on every save that VM → home PC 445 · 3389 and MacBook 22 are blocked"]},
     'vercel-token-403-2026-11': {
       title: "I updated the secret 7 minutes before making the new token — a monitoring workflow ran on a deleted token and got 403",
       summary: "A GitHub Actions workflow that watches the deploy limit failed with 403 on a scheduled early-morning run. Manual runs had succeeded, so it was not a permission-scope problem. Lining up the timestamps showed I had edited the secret 7 minutes before creating the new token. The secret held the old token, which I had already deleted.",
@@ -156,9 +156,9 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     "silent failure"
   ],
   "photos": [
-    "First restore rehearsal — row counts match for all 5 apps (bucket name hidden)",
-    "The backup-failure alert — an issue opened by the bot (DB address, IP and bucket name hidden)",
-    "Backup results for 6 apps after the fix (bucket name hidden)"
+    "First restore rehearsal — row counts match for all 5 apps",
+    "The backup-failure alert — an issue opened by the bot",
+    "Backup results for 6 apps after the fix"
   ],
   "terminal": {
     "0": {

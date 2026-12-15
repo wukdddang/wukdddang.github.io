@@ -151,7 +151,7 @@ window.RECORDS = [
       "out": "Status: active\nTo                         Action      From\n--                         ------      ----\nAnywhere on tailscale0     ALLOW       Anywhere"
     }
   ],
-  "photos": [{"at":"state","src":"photos/lab-vm-web-terminal-1.jpg","caption":"실제 Tailscale 정책 파일 — 태그 기기(VM)에서 출발하는 허용 규칙은 없고, tests 로 VM → 집 PC 445 · 3389, 맥북 22 가 막히는지 저장할 때마다 검사한다 (주소 · 계정 가림)"}]
+  "photos": [{"at":"state","src":"photos/lab-vm-web-terminal-1.jpg","caption":"실제 Tailscale 정책 파일 — 태그 기기(VM)에서 출발하는 허용 규칙은 없고, tests 로 VM → 집 PC 445 · 3389, 맥북 22 가 막히는지 저장할 때마다 검사한다"}]
 },
   {
     id: 'vercel-token-403-2026-11',
@@ -460,17 +460,17 @@ window.RECORDS = [
     {
       "at": "end",
       "src": "photos/app-db-s3-backup-1.jpg",
-      "caption": "첫 복구 리허설 결과 — 5개 앱 행 수 일치 (버킷 이름 가림)"
+      "caption": "첫 복구 리허설 결과 — 5개 앱 행 수 일치"
     },
     {
       "at": "state",
       "src": "photos/backup-old-db-1.jpg",
-      "caption": "백업 실패 알림 — 봇이 연 이슈 (DB 주소 · IP · 버킷 이름 가림)"
+      "caption": "백업 실패 알림 — 봇이 연 이슈"
     },
     {
       "at": "end",
       "src": "photos/backup-old-db-2.jpg",
-      "caption": "고친 뒤 6개 앱 백업 결과 표 (버킷 이름 가림)"
+      "caption": "고친 뒤 6개 앱 백업 결과 표"
     }
   ],
   "lessons": [
