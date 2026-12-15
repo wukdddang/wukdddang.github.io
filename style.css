@@ -189,8 +189,8 @@ html:lang(en) body{word-break:normal}
 .paper ol.st-list li::marker{color:var(--accent);font-weight:700}
 .paper ul.st-list li::marker{color:var(--accent)}
 .paper .st-quote{margin:.6rem 0 .9rem;padding:.55rem .9rem;border-left:3px solid var(--accent);background:rgba(0,0,0,.28);border-radius:0 8px 8px 0;font-size:.92rem;overflow-x:auto}
-/* 영어는 다른 글꼴로 (한국어 · 일본어 화면) — 한글 · 가나는 IBM Plex Sans 에 없어서 Pretendard 로 넘어감 */
-html:lang(ko),html:lang(ja){--sans:"IBM Plex Sans","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--serif:"IBM Plex Sans","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+/* 영어는 다른 글꼴로 (한국어 · 일본어 화면) — 한글 · 가나는 Atkinson Hyperlegible Next 에 없어서 Pretendard 로 넘어감 */
+html:lang(ko),html:lang(ja){--sans:"Atkinson Hyperlegible Next","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--serif:"Atkinson Hyperlegible Next","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 /* 계산식 */
 .math{font-family:"Cambria Math","STIX Two Math","STIX Two Text","Latin Modern Math","Times New Roman",serif;font-size:1.06em;padding:.05em .4em;margin:0 .1em;border-radius:4px;background:var(--code-bg);border-left:2px solid var(--mute);white-space:nowrap;letter-spacing:.01em}
 /* 표 */
