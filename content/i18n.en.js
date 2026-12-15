@@ -290,7 +290,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     },
     'neon-egress-loop-2026-11': {
       title: "A free DB at 88% of its monthly transfer — no graph, so per-query call counts found a loop running every 0.75 seconds",
-      summary: "An alert said my study app's free DB (Neon) had used 4.37GB of its 5GB monthly transfer. At 100% the DB stops until next month. The free plan blocks the per-day graph, so I estimated from per-query call counts in pg_stat_statements. A read in the app code was emptying the cache and calling itself again every 0.75 seconds. Even after the fix was deployed, an open tab kept calling with the old code. I broke the loop and put a request-volume check in front of every push.",
+      summary: "An alert said my study app's free DB (Neon) had used 4.4GB (88%) of its 5GB monthly transfer. At 100% the DB stops until next month. The free plan blocks the per-day graph, so I estimated from per-query call counts in pg_stat_statements. A read in the app code was emptying the cache and calling itself again every 0.75 seconds. Even after the fix was deployed, an open tab kept calling with the old code. I broke the loop and put a request-volume check in front of every push.",
       tags: ["Neon","PostgreSQL","pg_stat_statements","usage limits","pre-push check"],
     },
     'readdress-cutover-2026-12': {
@@ -1101,7 +1101,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
 
     'neon-egress-loop-2026-11': [
       {h: "An alert email arrived"},
-      {p: "On November 23, an email came from the DB service (Neon). The free DB for linux-daily had used 4.37GB (87.4%) of its 5GB monthly transfer. On the free plan, hitting 100% stops the DB until the next billing cycle (December 1)."},
+      {p: "On November 23, an email came from the DB service (Neon). The free DB for linux-daily had used 4.4GB (88%) of its 5GB monthly transfer. The console showed the exact figure: 4.37GB (87.4%). On the free plan, hitting 100% stops the DB until the next billing cycle (December 1)."},
       {p: "I had created this DB fresh on November 9 when moving it to Singapore, so the usage covered about 14.5 days."},
       {h: "There was no daily graph"},
       {p: "The free-plan console only showed monthly cumulative transfer. The API for daily figures only opened on pricier plans (403)."},
