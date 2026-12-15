@@ -114,7 +114,7 @@ window.RECORDS = [
       { cmd: "sudo sed -i 's/^blacklist wdat_wdt/# blacklist wdat_wdt/' /lib/modprobe.d/blacklist_linux-hwe-6.17_*.conf", out: '' },
       { cmd: 'sudo dmesg | grep -i watchdog', out: "systemd[1]: Using hardware watchdog 'wdat_wdt', version 0, device /dev/watchdog0\nsystemd[1]: Watchdog running with a timeout of 30s." },
     ],
-    photos: [{ at: 'state', src: '', caption: '그날의 미니PC — NUC14MNK-B2', pending: true }, { at: 'fix', src: '', caption: 'F7 BIOS 업데이트 화면 (0020 → 0028)', pending: true }],
+    photos: [],
     lessons: ['조용한 멈춤에는 cron 이 아니라 하드웨어 watchdog', '블랙리스트는 /etc 보다 /lib 이 이길 때가 있다 — 경로 전부 grep'],
   },
   {
@@ -325,11 +325,7 @@ window.RECORDS = [
       { note: '크기는 기록 그대로 · 모양은 다시 적음', cmd: 'lsblk', out: 'nvme0n1         1.8T\n├─nvme0n1p1      ...  /boot/efi\n├─nvme0n1p2      ...  /boot\n└─nvme0n1p3\n  ├─rlm-root     70G  /\n  ├─rlm-swap    7.7G  [SWAP]\n  └─rlm-home    1.7T  /home' },
       { note: '12월 11일 22:25 · 기록 그대로 · 모양은 다시 적음', cmd: 'uptime', out: 'up 1 day, 1:41,  load average: 0.00' },
     ],
-    photos: [
-      { at: 'state', src: '', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C', pending: true },
-      { at: 'fix', src: '', caption: 'BIOS 0032 업데이트 화면 (F7)', pending: true },
-      { at: 'end', src: '', caption: 'Rocky Linux 10.3 첫 로그인', pending: true },
-    ],
+    photos: [],
     lessons: ['포맷 전 회수는 「비밀번호가 있을 때」만 계획이다', '판별용 OS 에는 판별을 흐리는 설정을 넣지 않는다'],
   },
 
