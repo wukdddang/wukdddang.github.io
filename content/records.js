@@ -634,7 +634,7 @@ window.RECORDS = [
       {cmd: "mdadm --monitor --scan --oneshot --test", out: "", note: "명령만 기록 그대로 · 출력은 남기지 않았다"},
       {cmd: "curl -s localhost:9100/metrics | grep -E \"node_nvme_temp|textfile_scrape_error\"", out: "", note: "확인용 명령 · 온도 줄이 있고 에러 값이 0 이어야 한다"},
     ],
-    photos: [],
+    photos: [{"at":"state","src":"photos/raid-disk-alert-1.jpg","caption":"11월 9일 시험 알림 — 핸드폰까지 끝까지 도착했다"}, {"at":"state","src":"photos/raid-disk-alert-2.jpg","caption":"11월 10일 핸드폰에 온 과열 알림 — 경보선 55℃에 닿았다(기록된 최고 66℃)"}],
   },
   {
     id: "researcher-vms-hyperv-2026-11",
@@ -683,7 +683,7 @@ window.RECORDS = [
       {note: "기록 그대로 · 모양은 다시 적음", cmd: "sudo nmcli con mod <프로파일> ipv4.method manual ipv4.addresses <주소>/24 ipv4.gateway <게이트웨이> ipv4.dns 8.8.8.8\nsudo nmcli con up <프로파일>", out: ""},
       {note: "기록 그대로 · 모양은 다시 적음 · 주소 가림", cmd: "sudo journalctl -u NetworkManager --since \"2026-11-01\" --until \"2026-11-15\" | grep -i dhcp4 | tail", out: "dhcp4 (<포트>): activation: beginning transaction (timeout in 45 seconds)\ndhcp4 (<포트>): state changed new lease, address=<주소>\n...\ndhcp4 (<포트>): canceled DHCP transaction\ndhcp4 (<포트>): state changed no lease"},
     ],
-    photos: [{ at: "state", src: "photos/server-room-move-1.jpg", caption: "새 전산실 랙 앞 — 모니터를 바닥에 두고 서버마다 옮겨 꽂으며 봤다" }, { at: "state", src: "photos/server-room-move-2.jpg", caption: "첫 확인 — 1.1.1.1 도 8.8.8.8 도 「Network is unreachable」" }, { at: "fix", src: "photos/server-room-move-3.jpg", caption: "첫 번째 서버의 nmcli device status — 랜 포트 셋 중 하나만 disconnected, 둘은 unavailable" }, { at: "end", src: "photos/server-room-move-4.jpg", caption: "포트가 하나뿐인 서버에 고정 IP 를 넣은 뒤 — 게이트웨이 ping, 주소, google.com ping 순서로 통과" }],
+    photos: [{ at: "state", src: "photos/server-room-move-1.jpg", caption: "새 전산실 랙 앞 — 모니터를 바닥에 두고 서버마다 옮겨 꽂으며 봤다" }, { at: "state", src: "photos/server-room-move-2.jpg", caption: "첫 확인 — 1.1.1.1 도 8.8.8.8 도 「Network is unreachable」" }, { at: "fix", src: "photos/server-room-move-3.jpg", caption: "첫 번째 서버의 nmcli device status — 랜 포트 셋 중 하나만 disconnected, 둘은 unavailable" }, { at: "end", src: "photos/server-room-move-4.jpg", caption: "포트가 하나뿐인 서버에 고정 IP 를 넣은 뒤 — 게이트웨이 ping, 주소, google.com ping 순서로 통과" }, {"at":"state","src":"photos/server-room-move-5.jpg","caption":"같은 날 RAID 감시 알림 — 스토리지 서버에 SSH 가 291번 실패한 끝에 다시 닿았다"}],
   },
   {
     id: "readdress-vlan-survey-2026-11",
@@ -729,7 +729,7 @@ window.RECORDS = [
       {note: "기록된 동작을 명령 형태로 옮김", cmd: "docker compose down\ndocker volume rm <NFS 볼륨>\ndocker compose up -d", out: ""},
       {note: "기록된 동작을 명령 형태로 옮김", cmd: "sudo exportfs -ra", out: ""},
     ],
-    photos: [{ at: "state", src: "photos/readdress-cutover-1.jpg", caption: "12월 3일, 서버 랜선을 꽂은 스위치 포트" }, { at: "fix", src: "photos/readdress-cutover-2.jpg", caption: "12월 3일, 옮기기 전 서버 뒤 랜 포트" }],
+    photos: [{ at: "state", src: "photos/readdress-cutover-1.jpg", caption: "12월 3일, 서버 랜선을 꽂은 스위치 포트" }, { at: "fix", src: "photos/readdress-cutover-2.jpg", caption: "12월 3일, 옮기기 전 서버 뒤 랜 포트" }, {"at":"state","src":"photos/readdress-cutover-3.jpg","caption":"12월 3일 RAID 감시 알림 — 스토리지 서버에 SSH 가 3번 연속 실패(No route to host)"}],
   },
 ];
 

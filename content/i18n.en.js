@@ -243,7 +243,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       terminal: {
         0: {note: "command as recorded · output was not kept"},
         1: {note: "check command · a temperature line should be there and the error value should be 0"},
-      },
+      }, photos: ["Test alert on November 9 — it made it all the way to my phone","Overheat alert on my phone, November 10 — it hit the 55℃ limit (recorded max 66℃)"]
     },
     'researcher-vms-hyperv-2026-11': {
       title: "The day I handed over the researchers' VMs, 96 files went to 0 bytes",
@@ -268,7 +268,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "After moving the server room, three servers had no internet",
       summary: "On the day the company server room moved, none of the three servers I plugged in could reach the internet (two said \"Network is unreachable\"). One was plugged into a port other than the one its static IP profile was tied to; two expected an address from DHCP, and the new network had no DHCP. I ruled things out from the bottom layer up: link → address → route.",
       tags: ["NetworkManager","nmcli","DHCP","Static IP","journalctl"],
-      photos: ["In front of the rack in the new server room — I put the monitor on the floor and moved it from server to server", "First check — both 1.1.1.1 and 8.8.8.8 gave \"Network is unreachable\"", "nmcli device status on the first server — of its three LAN ports, only one is disconnected and two are unavailable", "After setting a static IP on the server with a single port — gateway ping, address, then google.com ping all passed in order"],
+      photos: ["In front of the rack in the new server room — I put the monitor on the floor and moved it from server to server", "First check — both 1.1.1.1 and 8.8.8.8 gave \"Network is unreachable\"", "nmcli device status on the first server — of its three LAN ports, only one is disconnected and two are unavailable", "After setting a static IP on the server with a single port — gateway ping, address, then google.com ping all passed in order", "A RAID monitor alert the same day — SSH reached the storage server again after 291 failed checks"],
       terminal: {
         1: {note: "as recorded · layout rewritten"},
         2: {note: "as recorded · layout rewritten · address hidden"},
@@ -293,7 +293,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "Moving four servers to a new network, where \"OK\" wasn't OK",
       summary: "The administrator prepared a switch with ports on the new network, and I moved four servers. The first attempt, moving only the cables, made them vanish from both networks, so I rolled back. Three servers tied together by addresses were moved at once with \"scheduled IP change + automatic rollback after 10 minutes\", with about a minute of downtime. But the rollback check could report a false \"OK\", and the same day an overlapping switch-side job cut them off for about 80 minutes (cause awaiting confirmation).",
       tags: ["VLAN","NFS","Docker volume","Auto rollback","ARP"],
-      photos: ["December 3 — switch ports with the server cables plugged in", "December 3 — the LAN port on the back of a server before the move"],
+      photos: ["December 3 — switch ports with the server cables plugged in", "December 3 — the LAN port on the back of a server before the move", "RAID monitor alert on December 3 — SSH to the storage server failed 3 times in a row (No route to host)"],
       terminal: {
         0: {note: "as recorded · layout rewritten · address hidden", cmd: "# auto-rollback log — right after the IP change, before moving the cable"},
         1: {note: "recorded actions written as commands"},
@@ -949,8 +949,10 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {p: "Two things came with it:"},
       {ul: ["If SSH fails 3 times in a row, a \"cannot connect\" alert arrives. Even if the whole server dies, I find out.","So alerts do not hang on a single config line, a missing disk is also checked separately through /proc/mdstat."]},
       {p: "I sent a test alert and confirmed it went all the way: RAID monitor → log → relay server → phone."},
+      {photo: 0},
       {h: "Overheating went off right away, and I got the cause wrong once"},
       {p: "As soon as monitoring was on, two disks alarmed at 63°C and 66–67°C (the records differ). The other two were at 42–44°C."},
+      {photo: 1},
       {p: "The device names ran sda, sdb, sdc, sdd, and the middle two (sdb, sdc) were hot. So I concluded that \"the middle two are squeezed and cannot shed heat\". That was wrong."},
       {p: "The next day I opened the case. The disks sat two each in a left and a right cage. The hot two were in the left cage, far from the front intake fans and right in front of the power supply. sdX is just a name Linux gives in the order it finds disks at boot; it has nothing to do with the slot."},
       {p: "The defect counters (reallocated, pending, uncorrectable sectors) were 0 on all four disks. It was not the disks; it was airflow."},
@@ -1064,6 +1066,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {ol: ["The address is really there (ip -br addr)","It can talk inside the same network (ping the gateway)","It can get outside and resolve names (ping google.com)"]},
       {photo: 3},
       {p: "I did not know how they got their addresses before the move, so I went back through the old logs of one server. Before the move it had been getting the same address from DHCP every time, renewing the lease every 12 hours, and on the afternoon of November 12 it ended with \"no lease\" (I did not match this against the moving date). It was most likely a DHCP reservation tied to the machine (a guess · I did not look at the DHCP server's settings)."},
+      {photo: 4},
       {h: "Most of what confused me was normal"},
       {ul: ["Nothing shows on screen while typing the sudo password. It never does.","The nmcli connect command hung for a while. It was waiting up to the default 45 seconds for a DHCP reply.","The log said \"No entries\". The log was not empty; I lacked permission.","A terminal someone else had left open showed old output. Diagnose only from commands you just ran yourself.","Network port LED colors mean different things on different boards, so they are no basis for a verdict. Judge from the OS."]},
       {p: "I also should have checked the profile name instead of guessing. The name in the command I copied did not match the real one, and it failed once."},
@@ -1154,6 +1157,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {p: "On that server, the one port it was plugged into was not on the new VLAN. The link LED was on but the new address did not answer, while the neighboring ports were fine. So I narrowed it to that one port. The check failed, and it rolled back by itself after 10 minutes. This time the rollback saved the machine. After the administrator opened that port to the new network, I moved it again and it passed in 7 seconds."},
       {h: "The same day, 80 minutes went down"},
       {p: "A few minutes later, all four machines on the new switch dropped at once. Machines on other switches and on the old network were fine. So I treated it as the new switch or its uplink and handed it to the administrator. The administrator worked on it on site, and at the 15:40 check all four were fine (0 reboots). At the longest, the outage was about 80 minutes."},
+      {photo: 2},
       {p: "Their IPs were already the new addresses, so moving back to the old switch could not save them. The automatic rollback was no longer armed because its 10-minute check had finished. The cause is still waiting on the administrator's confirmation."},
       {p: "Some work remains. The cluster network policy was only fixed in the repository and has not been applied yet (as of the December 3 record). The old addresses in the storage server's allow list will be removed once things are stable."},
       {next: "Next time:", nextUl: ["Move the port's VLAN and the machine's address together.","Before moving addresses, map where they are written down, and move tied machines together.","Define rollback success as reaching something that exists only on the new side. A test that passes on both sides proves nothing.","Do not overlap switch work on a migration day. If it must overlap, tell users first."]},
