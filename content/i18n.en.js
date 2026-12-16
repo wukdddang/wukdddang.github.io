@@ -962,7 +962,6 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {"table":{"head":["Disk position","Before · idle","Full Speed · idle","60-min read load"],"rows":[["Left top","66°C","52°C","55°C"],["Left bottom","63°C","50°C","53°C"],["Right bottom","44°C","37–38°C","39°C"],["Right top","42°C","36°C","38°C"]],"num":[1,2,3]}},
       {photo: 1},
       {p: "The fan setting alone was not enough. I did not test write load because the RAID holds real data."},
-      {p: "I got it wrong once more while reading the graph. I rewrote the afternoon's step-like rise as \"it keeps climbing even at idle\", but that period was my own load test. When reading a graph, first match it against what was being done at that time."},
       {h: "I made temperatures always visible"},
       {p: "Disk temperatures were only visible through smartctl with root. Loading the drivetemp module at every boot exposed them through hwmon, and the node_exporter and Prometheus already running collected them as they were. I made a Grafana dashboard for disk temperatures and added the NVMe SSD temperatures of the same servers."},
       {p: "One server with an old kernel (5.4) did not expose NVMe temperature through hwmon. Every minute it now reads it with smartctl and writes a text file, which node_exporter reads. There were two small traps:"},
