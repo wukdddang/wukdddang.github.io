@@ -634,7 +634,7 @@ window.RECORDS = [
       {cmd: "mdadm --monitor --scan --oneshot --test", out: "", note: "명령만 기록 그대로 · 출력은 남기지 않았다"},
       {cmd: "curl -s localhost:9100/metrics | grep -E \"node_nvme_temp|textfile_scrape_error\"", out: "", note: "확인용 명령 · 온도 줄이 있고 에러 값이 0 이어야 한다"},
     ],
-    photos: [{"at":"state","src":"photos/raid-disk-alert-1.jpg","caption":"11월 9일 시험 알림 — 핸드폰까지 끝까지 도착했다"}, {"at":"state","src":"photos/raid-disk-alert-2.jpg","caption":"11월 10일 핸드폰에 온 과열 알림 — 경보선 55℃에 닿았다(기록된 최고 66℃)"}],
+    photos: [{"at":"state","src":"photos/raid-disk-alert-1.jpg","caption":"11월 9일 시험 알림 — 핸드폰까지 끝까지 도착했다"}, {"at":"state","src":"photos/raid-disk-alert-2.jpg","caption":"11월 10일 14:12, 읽기 부하 시험 중 핸드폰에 온 과열 알림 — 경보선 55℃에 닿았다"}],
   },
   {
     id: "researcher-vms-hyperv-2026-11",

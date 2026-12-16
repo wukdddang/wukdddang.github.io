@@ -243,7 +243,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       terminal: {
         0: {note: "command as recorded · output was not kept"},
         1: {note: "check command · a temperature line should be there and the error value should be 0"},
-      }, photos: ["Test alert on November 9 — it made it all the way to my phone","Overheat alert on my phone, November 10 — it hit the 55℃ limit (recorded max 66℃)"]
+      }, photos: ["Test alert on November 9 — it made it all the way to my phone","14:12 on November 10, during the read load test — the overheat alert on my phone at the 55°C line"]
     },
     'researcher-vms-hyperv-2026-11': {
       title: "The day I handed over the researchers' VMs, 96 files went to 0 bytes",
@@ -952,14 +952,15 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {photo: 0},
       {h: "Overheating went off right away, and I got the cause wrong once"},
       {p: "As soon as monitoring was on, two disks alarmed at 63°C and 66–67°C (the records differ). The other two were at 42–44°C."},
-      {photo: 1},
       {p: "The device names ran sda, sdb, sdc, sdd, and the middle two (sdb, sdc) were hot. So I concluded that \"the middle two are squeezed and cannot shed heat\". That was wrong."},
       {p: "The next day I opened the case. The disks sat two each in a left and a right cage. The hot two were in the left cage, far from the front intake fans and right in front of the power supply. sdX is just a name Linux gives in the order it finds disks at boot; it has nothing to do with the slot."},
       {p: "The defect counters (reallocated, pending, uncorrectable sectors) were 0 on all four disks. It was not the disks; it was airflow."},
       {h: "I raised the fans and measured idle and load separately"},
-      {p: "I set the case fans to Full Speed in the BIOS. At idle the disks settled at 50°C and 52°C."},
+      {"p":"I set the case fans (CHA_FAN) to Full Speed in the BIOS. At idle, the two hot disks dropped from 66°C to 52°C and from 63°C to 50°C, and the other two from 42–44°C to 36–38°C, then settled."},
       {p: "Idle numbers alone could not say it was fine, so I ran a deliberate 60-minute read load:"},
       {ul: ["All 4 disks were read sequentially at the same time. Read only; no data was touched.","It would stop itself if any disk reached 56°C.","From minute 35 they settled at 55°C and 53°C. That touched the alarm line (55°C), and a real alert reached my phone."]},
+      {"table":{"head":["Disk position","Before · idle","Full Speed · idle","60-min read load"],"rows":[["Left top","66°C","52°C","55°C"],["Left bottom","63°C","50°C","53°C"],["Right bottom","44°C","37–38°C","39°C"],["Right top","42°C","36°C","38°C"]],"num":[1,2,3]}},
+      {photo: 1},
       {p: "The fan setting alone was not enough. I did not test write load because the RAID holds real data."},
       {p: "I got it wrong once more while reading the graph. I rewrote the afternoon's step-like rise as \"it keeps climbing even at idle\", but that period was my own load test. When reading a graph, first match it against what was being done at that time."},
       {h: "I made temperatures always visible"},
