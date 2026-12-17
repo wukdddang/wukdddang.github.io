@@ -117,6 +117,16 @@ window.RECORDS = [
         "src": "photos/llm-30b-on-ram-1.jpg",
         "pending": true,
         "caption": "30B 가 답하는 동안의 작업 관리자 — 램 사용량과 GPU 메모리"
+      },
+      {
+        "at": "state",
+        "src": "photos/llm-30b-on-ram-price-gpu.jpg",
+        "caption": "다나와 가격비교 · RTX 5060 Ti 16GB · 낮은가격순 (2026년 12월 17일 화면). 맨 위 두 줄은 판매처가 1~2곳뿐이라 빼고, 판매처가 많은 121만 원대를 기준으로 잡았다"
+      },
+      {
+        "at": "state",
+        "src": "photos/llm-30b-on-ram-price-mac.jpg",
+        "caption": "애플 공식 온라인 스토어 · 맥미니 M6 · 메모리 32GB · 저장 장치 256GB 구성 2,179,000원 (2026년 12월 17일 화면)"
       }
     ],
     "lessons": [
