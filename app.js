@@ -50,7 +50,7 @@
   var timer = null, observer = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function md(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\$([^$\s][^$]*?[^$\s])\$/g, '<span class="math">$1</span>'); }
+  function md(s) { return esc(s).replace(/\[([^\]]+)\]\(#\/r\/([a-z0-9-]+)\)/g, '<a href="#/r/$2">$1</a>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\$([^$\s][^$]*?[^$\s])\$/g, '<span class="math">$1</span>'); }
   function lvOf(n) { return LEVELS.filter(function (l) { return l.lv === n; })[0] || { lv: n, name: 'Lv' + n }; }
   function maxLv() { return RECORDS.reduce(function (m, r) { return Math.max(m, r.level || 1); }, 1); }
   // 메뉴 · 소개에는 글이 있는 분류만 (글 0편인 분류는 숨김)

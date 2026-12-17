@@ -58,6 +58,73 @@ window.NOW = {
 };
 
 window.RECORDS = [
+  {
+    "id": "gpu-vram-share-2026-12",
+    "date": "2026-12-17",
+    "title": "그래픽카드 한 장에 LLM 과 그림 모델, 메모리를 서로 뺏었다",
+    "level": 1,
+    "kind": "build",
+    "status": "solved",
+    "where": "home",
+    "tags": [
+      "RTX 3060",
+      "VRAM",
+      "Ollama",
+      "keep_alive",
+      "ComfyUI",
+      "Open WebUI"
+    ],
+    "summary": "집 PC 에 RTX 3060 12GB 를 달고 로컬 LLM 과 그림 모델(SDXL)을 같이 켰더니 VRAM 이 모자라 채팅이 멈췄다. 처음엔 LLM 전용 기계를 사려 했다. 사기 전에 LLM 이 하는 일을 줄이고, 답하자마자 VRAM 에서 내려가게 했다. 끝에는 LLM 을 램으로 옮겨 그래픽카드는 그림만 쓰게 했다. 산 장비는 없다.",
+    "photos": [
+      {
+        "at": "state",
+        "src": "photos/gpu-vram-share-1.jpg",
+        "pending": true,
+        "caption": "그림을 그리는 동안의 nvidia-smi — VRAM 을 ComfyUI 만 쓰는 모습"
+      },
+      {
+        "at": "state",
+        "src": "photos/gpu-vram-share-2.jpg",
+        "pending": true,
+        "caption": "같은 때의 ollama ps — 변환 모델이 CPU 에 올라가 있는 모습"
+      }
+    ],
+    "lessons": [
+      "장비를 사기 전에 누가 메모리를 얼마나, 얼마 동안 잡는지부터 본다",
+      "한 장을 나눠 쓸 땐 동시에 · 번갈아 · 다른 메모리로 중 하나를 먼저 고른다"
+    ]
+  },
+  {
+    "id": "llm-30b-on-ram-2026-12",
+    "date": "2026-12-17",
+    "title": "30B 모델을 그래픽카드가 아니라 램에 올렸다",
+    "level": 5,
+    "kind": "build",
+    "status": "watching",
+    "where": "home",
+    "tags": [
+      "MoE",
+      "Ollama",
+      "용량 산정",
+      "tok/s",
+      "DDR5",
+      "RTX 3060"
+    ],
+    "summary": "작은 모델(9B)이 요청을 자주 놓쳐서 더 큰 모델이 필요해 보였다. 클라우드 모델은 비용 · 외부 전송 · 통제(버전 · 거절 기준)가 걸렸고, 큰 그래픽카드나 LLM 전용 기기는 비쌌다. 30B MoE 는 글자마다 약 3B 만 꺼내 쓰니 램에 올려도 쓸 만하다고 계산했다. 집 PC 램 64GB 에 올려 재 보니 램 약 20.5GB · VRAM 0 · 초당 17~18 토큰이었다. 평범한 요청에서 9B 보다 확실히 낫지는 않았고, 장비 구매는 미뤘다.",
+    "photos": [
+      {
+        "at": "state",
+        "src": "photos/llm-30b-on-ram-1.jpg",
+        "pending": true,
+        "caption": "30B 가 답하는 동안의 작업 관리자 — 램 사용량과 GPU 메모리"
+      }
+    ],
+    "lessons": [
+      "큰 모델이 필요해 보이면, 실패가 「몰라서」인지 「형식을 못 지켜서」인지부터 가른다",
+      "메모리 크기만 보지 말고 글자마다 실제로 읽는 양으로 속도를 계산한다",
+      "로컬과 클라우드는 품질 · 비용 · 외부 전송 · 통제로 나란히 놓고 고른다"
+    ]
+  },
     {
     id: 'minipc-hang-2026-04',
     date: '2026-04-08',
