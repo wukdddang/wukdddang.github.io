@@ -344,7 +344,7 @@ window.RECORDS = [
       ],
     },
     terminal: [],
-    photos: [{ at: 'state', src: 'photos/vercel-deploy-quota-1.jpg', caption: '11월 2일 linux-daily 커밋 목록 — ✕ 0/1 은 Vercel 의 「Deployment rate limited — retry in 24 hours」' }],
+    photos: [{ at: 'state', src: 'photos/vercel-deploy-quota-1.jpg', caption: '11월 2일 linux-daily 커밋 목록 — ✕ 0/1 은 Vercel 의 「Deployment rate limited — retry in 24 hours」' }, { at: 'state', src: 'photos/vercel-deploy-limit.jpg', caption: "Vercel 공식 한도 문서 · 하루 배포 수(Deployments Created per Day) — 무료(Hobby) 100 · Pro 6000 (2026년 12월 17일 화면. 11월 2일 당시 화면은 아니다)" }],
     lessons: ['한도의 「범위」와 「창」을 먼저 확인', '사람 습관이 원인이면 규칙 + 감시'],
   },
   {
@@ -789,7 +789,7 @@ window.RECORDS = [
     where: "home",
     tags: ["Neon","PostgreSQL","pg_stat_statements","사용량 한도","배포 전 검사"],
     summary: "공부 앱의 무료 DB(Neon) 월 전송량이 5GB 중 4.4GB(88%)까지 찼다는 경보가 왔다. 100%가 되면 다음 달까지 DB가 멈춘다. 날짜별 그래프는 무료 플랜에서 막혀 있어서, pg_stat_statements 의 쿼리별 호출 수로 어림했다. 앱 코드의 조회가 캐시를 비우고 자기를 다시 부르는 고리가 0.75초마다 돌고 있었다. 고치고 배포한 뒤에도 열려 있던 탭이 옛 코드로 계속 불렀다. 고리를 끊고, 푸시 전에 요청 양을 재는 관문을 배포 절차에 넣었다.",
-    photos: [{"at":"state","src":"photos/neon-egress-loop-1.jpg","caption":"11월 23일 Neon 경보 메일 — 월 전송량 5GB 중 88%(4.4GB)"}],
+    photos: [{"at":"state","src":"photos/neon-egress-loop-1.jpg","caption":"11월 23일 Neon 경보 메일 — 월 전송량 5GB 중 88%(4.4GB)"},{"at":"state","src":"photos/neon-egress-pricing.jpg","caption":"Neon 요금 페이지 · 무료(FREE) 플랜은 프로젝트당 월 전송량(egress) 5GB, 유료 플랜은 500GB (2026년 12월 17일 화면. 경보가 온 11월 23일 당시 화면은 아니다)"}],
   },
   {
     id: "readdress-cutover-2026-12",

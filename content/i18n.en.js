@@ -115,7 +115,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "I hit Vercel's limit after 116 deploys in a day",
       summary: "Committing and pushing every small change pushed me past the team-wide limit of 100 deploys in the last 24 hours, and one app's new problem set went unpublished for almost a day. The limit counted the whole team, not each app, and it rolled over the last 24 hours, not at midnight. I set a rule to batch changes into one push, plus a monitor that counts deploys every 2 hours and alerts above 80.",
       tags: ["Vercel","deploy limits","GitHub Actions","monitoring","rules"],
-      photos: ['linux-daily commits on November 2 — ✕ 0/1 is Vercel\'s "Deployment rate limited — retry in 24 hours"'],
+      photos: ['linux-daily commits on November 2 — ✕ 0/1 is Vercel\'s "Deployment rate limited — retry in 24 hours"', "Vercel's official Limits page · Deployments Created per Day — Hobby (free) 100 · Pro 6000 (screen on December 17, 2026, not from November 2)"],
     },
     'minipc-revival-2026-12': {
       title: 'Bringing back the mini PC I\'d given up on',
@@ -290,7 +290,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "A free DB hit 88% of its transfer, and a query was running every 0.75 seconds",
       summary: "An alert said my study app's free DB (Neon) had used 4.4GB (88%) of its 5GB monthly transfer. At 100% the DB stops until next month. The free plan blocks the per-day graph, so I estimated from per-query call counts in pg_stat_statements. A read in the app code was emptying the cache and calling itself again every 0.75 seconds. Even after the fix was deployed, an open tab kept calling with the old code. I broke the loop and put a request-volume check in front of every push.",
       tags: ["Neon","PostgreSQL","pg_stat_statements","usage limits","pre-push check"],
-    photos: ["The Neon alert on November 23 — 88% (4.4GB) of the 5GB monthly transfer"]},
+    photos: ["The Neon alert on November 23 — 88% (4.4GB) of the 5GB monthly transfer", "Neon pricing page · the FREE plan has 5GB of monthly egress (data sent out) per project, paid plans 500GB (screen on December 17, 2026, not from the November 23 alert)"]},
     'readdress-cutover-2026-12': {
       title: "Moving four servers to a new network, where \"OK\" wasn't OK",
       summary: "The administrator prepared a switch with ports on the new network, and I moved four servers. The first attempt, moving only the cables, made them vanish from both networks, so I rolled back. Three servers tied together by addresses were moved at once with \"scheduled IP change + automatic rollback after 10 minutes\", with about a minute of downtime. But the rollback check could report a false \"OK\", and the same day an overlapping switch-side job cut them off for about 80 minutes (cause awaiting confirmation).",
@@ -468,6 +468,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       { h: 'I thought each app had its own limit' },
       { p: 'It had hit the free plan\'s deploy limit. I had two things wrong about that limit:' },
       { ul: ['Scope: I thought it was per app. The official table said the whole team. Splitting apps still counts from the same bucket.', 'Reset: I thought it reset at midnight. In reality it is a rolling "last 24 hours".'] },
+      { photo: 1 },
       { h: 'I counted' },
       { p: 'There were 116 deploys in the last 24 hours.' },
       {"table":{"head":["App","Deploys in the last 24 hours"],"rows":[["linux-daily","97"],["jp-vocab-app","14"],["cert-daily","3"],["others","2"]],"num":[1]}},
@@ -1111,6 +1112,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {h: "An alert email arrived"},
       {p: "On November 23, an email came from the DB service (Neon). The free DB for linux-daily had used 4.4GB (88%) of its 5GB monthly transfer. The console showed the exact figure: 4.37GB (87.4%). On the free plan, hitting 100% stops the DB until the next billing cycle (December 1)."},
       {photo: 0},
+      {photo: 1},
       {p: "I had created this DB fresh on November 9 when moving it to Singapore, so the usage covered about 14.5 days."},
       {h: "There was no daily graph"},
       {p: "The free-plan console only showed monthly cumulative transfer. The API for daily figures only opened on pricier plans (403)."},
