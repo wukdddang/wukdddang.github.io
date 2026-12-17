@@ -120,7 +120,7 @@
   function listHtml(list) {
     var h = '<ul class="posts">';
     list.forEach(function (r) {
-      h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/s/' + r.level + '">' + esc(lvOf(r.level).short || lvOf(r.level).name) + '</a>' + (r.where === 'work' ? '<span class="flag work">' + esc(UI.where.work) + '</span>' : '') + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
+      h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/s/' + r.level + '">' + esc(lvOf(r.level).short || lvOf(r.level).name) + '</a>' + (r.where === 'work' ? '<span class="flag work">' + esc(UI.where.work) + '</span>' : '<span class="flag home">' + esc(UI.where.home) + '</span>') + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
         '<a class="t" href="#/r/' + esc(r.id) + '">' + esc(r.title) + '</a><span class="s">' + esc(r.summary) + '</span></li>';
     });
     return h + '</ul>';
@@ -151,7 +151,7 @@
     if (!r) { hero.className = 'hero short'; hero.innerHTML = '<h1>' + esc(t('notFound')) + '</h1>'; app.innerHTML = '<p><a href="#/">' + esc(t('backToList')) + '</a></p>'; buildToc(); return; }
     var L = lvOf(r.level);
     hero.className = 'hero short';
-    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + (r.where === 'work' ? esc(UI.where.work) + ' · ' : '') + esc(t('minRead', { n: readMin(r) })) + '</p>' +
+    hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + (r.where === 'work' ? esc(UI.where.work) : esc(UI.where.home)) + ' · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
       '<h1>' + esc(r.title) + '</h1>';
     var story = STORIES[r.id] || [], n = 0, h = '', logDone = false;
     function logHtml() {

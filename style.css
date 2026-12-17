@@ -65,7 +65,7 @@ h3{font-size:1rem;margin:1.6rem 0 .3rem}
 .posts a.t:hover{color:var(--accent);text-decoration:underline}
 .posts .s{display:block;color:var(--mute);font-size:.92rem;line-height:1.65;margin-top:.15rem}
 .posts .flag{font-size:.78rem;margin-left:.4rem;color:var(--mute)}
-.posts .flag.open{color:var(--red)} .posts .flag.work{color:var(--ink,inherit);border:1px solid currentColor;border-radius:3px;padding:0 .3rem;opacity:.75}
+.posts .flag.open{color:var(--red)} .posts .flag.work,.posts .flag.home{color:var(--ink,inherit);border:1px solid currentColor;border-radius:3px;padding:0 .3rem;opacity:.75}
 .cats a.sep{margin-left:1rem} .posts .flag.watching{color:var(--accent)}
 .posts li.todo .t{color:var(--mute);font-style:italic;font-weight:400;font-size:1rem}
 

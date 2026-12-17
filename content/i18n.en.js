@@ -40,7 +40,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     2: { name: 'No silent failures', short: 'Guard', bar: 'Making sure things that run on their own do not go wrong quietly', desc: 'Backups, monitoring, migrations, least privilege. Catch failures that look like "success".' },
     3: { name: 'Rebuilding from scratch', short: 'Rebuild', bar: 'Being able to stand it back up after it is wiped', desc: 'Infrastructure as code, measured recovery time, multiple machines.' },
     4: { name: 'Services many people use', short: 'Scale', bar: 'Protecting a service many people rely on', desc: 'Service-scale incidents, capacity and cost, on-call.' },
-    5: { name: 'Designing and handing over', short: 'Design', bar: 'Leaving decisions others can follow', desc: 'Design trade-offs, documentation.' },
+    5: { name: 'Designing and handing over', short: 'Design', bar: 'So a decision can be retraced later', desc: 'Design trade-offs, documentation.' },
   },
   rankNote: '',
   profile: {
