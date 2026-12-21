@@ -208,3 +208,9 @@ html:lang(ko),html:lang(ja){--sans:"Atkinson Hyperlegible Next","Pretendard Vari
 /* 제목 핵심어 강조 */
 em.hl{font-style:normal;color:#ff9d5c}
 .posts a.t:hover em.hl{color:inherit}
+
+/* 모바일: 주소창이 접히고 펴질 때 화면 높이가 바뀌어 배경(cover)이 다시 확대되던 문제. 배경 층 높이를 가장 큰 화면 높이(lvh)로 고정한다. */
+.bg-l{inset:auto;top:0;left:0;right:0;height:100vh;height:100lvh}
+/* 흐림 층은 그림을 다시 깔지 않고(그러면 가장자리 여유분만큼 확대돼 보임) 뒤의 선명한 그림을 그대로 흐리게만 한다. */
+.bg-blur{top:0;left:0;right:0;height:100vh;height:100lvh;background:none;filter:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+body::before{inset:auto;top:0;left:0;right:0;height:100vh;height:100lvh}
