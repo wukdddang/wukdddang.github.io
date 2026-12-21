@@ -49,7 +49,8 @@
   var KIND = UI.kind, FLAG = { solved: '', watching: UI.flag.watching, open: UI.flag.open };
   var timer = null, observer = null;
 
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ttl(r) { var s = esc(r.title), h = (window.TITLE_HL || {})[r.id], k = h && h[LANG]; if (!k) return s; var e = esc(k), i = s.indexOf(e); return i < 0 ? s : s.slice(0, i) + '<em class="hl">' + e + '</em>' + s.slice(i + e.length); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s) { return esc(s).replace(/\[([^\]]+)\]\(#\/r\/([a-z0-9-]+)\)/g, '<a href="#/r/$2">$1</a>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\$([^$\s][^$]*?[^$\s])\$/g, '<span class="math">$1</span>'); }
   function lvOf(n) { return LEVELS.filter(function (l) { return l.lv === n; })[0] || { lv: n, name: 'Lv' + n }; }
   function maxLv() { return RECORDS.reduce(function (m, r) { return Math.max(m, r.level || 1); }, 1); }
@@ -121,7 +122,7 @@
     var h = '<ul class="posts">';
     list.forEach(function (r) {
       h += '<li><time>' + esc(fmtDate(r.date)) + '</time> · <a class="cat" href="#/s/' + r.level + '">' + esc(lvOf(r.level).short || lvOf(r.level).name) + '</a>' + (r.where === 'work' ? '<span class="flag work">' + esc(UI.where.work) + '</span>' : '<span class="flag home">' + esc(UI.where.home) + '</span>') + (FLAG[r.status] ? '<span class="flag ' + esc(r.status) + '">' + esc(FLAG[r.status]) + '</span>' : '') +
-        '<a class="t" href="#/r/' + esc(r.id) + '">' + esc(r.title) + '</a><span class="s">' + esc(r.summary) + '</span></li>';
+        '<a class="t" href="#/r/' + esc(r.id) + '">' + ttl(r) + '</a><span class="s">' + esc(r.summary) + '</span></li>';
     });
     return h + '</ul>';
   }
@@ -152,7 +153,7 @@
     var L = lvOf(r.level);
     hero.className = 'hero short';
     hero.innerHTML = '<p class="meta">' + fmtDate(r.date) + ' · <a href="#/s/' + L.lv + '">' + esc(L.short || L.name) + '</a> · ' + (r.where === 'work' ? esc(UI.where.work) : esc(UI.where.home)) + ' · ' + esc(t('minRead', { n: readMin(r) })) + '</p>' +
-      '<h1>' + esc(r.title) + '</h1>';
+      '<h1>' + ttl(r) + '</h1>';
     var story = STORIES[r.id] || [], n = 0, h = '', logDone = false;
     function logHtml() {
       if (logDone || !r.log || !r.log.length) return '';
