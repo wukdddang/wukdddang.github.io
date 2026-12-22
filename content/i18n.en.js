@@ -250,7 +250,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       terminal: {
         0: {note: "command as recorded · output was not kept"},
         1: {note: "check command · a temperature line should be there and the error value should be 0"},
-      }, photos: ["Test alert on November 9 — it made it all the way to my phone","14:12 on November 10, during the read load test — the overheat alert on my phone at the 55°C line", "Disk temperature dashboard around 2 p.m. on November 10 — the left two at 55°C and 53°C, the right two at 37°C and 39°C"]
+      }, photos: ["Test alert on November 9 — it made it all the way to my phone","14:12 on November 10, during the read load test — the overheat alert on my phone at the 55°C line", "Disk temperature dashboard around 2 p.m. on November 10 — the left two at 55°C and 53°C, the right two at 37°C and 39°C", "The case opened on November 10 — two disks each in the left and right cages", "BIOS save screen — all five case fans go from Standard Mode to Full Speed", "The three front fans — dust along the edges of the blades (November 10)"]
     },
     'researcher-vms-hyperv-2026-11': {
       title: "Handing over researchers' Hyper-V VMs: three snags in one day with cifs, 0-byte files and DNS",
@@ -275,7 +275,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "Three servers without internet after a server-room move: narrowing it down by link, address and route",
       summary: "On the day the company server room moved, none of the three servers I plugged in could reach the internet (two said \"Network is unreachable\"). One was plugged into a port other than the one its static IP profile was tied to; two expected an address from DHCP, and the new network had no DHCP. I ruled things out from the bottom layer up: link → address → route.",
       tags: ["NetworkManager","nmcli","DHCP","Static IP","journalctl"],
-      photos: ["In front of the rack in the new server room — I put the monitor on the floor and moved it from server to server", "First check — both 1.1.1.1 and 8.8.8.8 gave \"Network is unreachable\"", "nmcli device status on the first server — of its three LAN ports, only one is disconnected and two are unavailable", "After setting a static IP on the server with a single port — gateway ping, address, then google.com ping all passed in order", "A RAID monitor alert the same day — SSH reached the storage server again after 291 failed checks", "Back of the server — a separate LAN card in an expansion slot. It connected as soon as I moved the cable here"],
+      photos: ["In front of the rack in the new server room — I put the monitor on the floor and moved it from server to server", "First check — both 1.1.1.1 and 8.8.8.8 gave \"Network is unreachable\"", "nmcli device status on the first server — of its three LAN ports, only one is disconnected and two are unavailable", "After setting a static IP on the server with a single port — gateway ping, address, then google.com ping all passed in order", "A RAID monitor alert the same day — SSH reached the storage server again after 291 failed checks", "Back of the server — a separate LAN card in an expansion slot. It connected as soon as I moved the cable here", "A rack in the new server room the same day — two switches with a server below them"],
       terminal: {
         1: {note: "as recorded · layout rewritten"},
         2: {note: "as recorded · layout rewritten · address hidden"},
@@ -973,9 +973,11 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {p: "As soon as monitoring was on, two disks alarmed at 63°C and 66–67°C (the records differ). The other two were at 42–44°C."},
       {p: "The device names ran sda, sdb, sdc, sdd, and the middle two (sdb, sdc) were hot. So I concluded that \"the middle two are squeezed and cannot shed heat\". That was wrong."},
       {p: "The next day I opened the case. The disks sat two each in a left and a right cage. The hot two were in the left cage, far from the front intake fans and right in front of the power supply. sdX is just a name Linux gives in the order it finds disks at boot; it has nothing to do with the slot."},
+      {photo: 3},
       {p: "The defect counters (reallocated, pending, uncorrectable sectors) were 0 on all four disks. It was not the disks; it was airflow."},
       {h: "I raised the fans and measured idle and load separately"},
       {"p":"I set the case fans (CHA_FAN) to Full Speed in the BIOS. At idle, the two hot disks dropped from 66°C to 52°C and from 63°C to 50°C, and the other two from 42–44°C to 36–38°C, then settled."},
+      {photo: 4},
       {p: "Idle numbers alone could not say it was fine, so I ran a deliberate 60-minute read load:"},
       {ul: ["All 4 disks were read sequentially at the same time. Read only; no data was touched.","It would stop itself if any disk reached 56°C.","From minute 35 they settled at 55°C and 53°C. That touched the alarm line (55°C), and a real alert reached my phone."]},
       {"table":{"head":["Disk position","Before · idle","Full Speed · idle","60-min read load"],"rows":[["Left top","66°C","52°C","55°C"],["Left bottom","63°C","50°C","53°C"],["Right bottom","44°C","37–38°C","39°C"],["Right top","42°C","36°C","38°C"]],"num":[1,2,3]}},
@@ -991,6 +993,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {quote: "`Permission denied (publickey)`"},
       {h: "It is not over yet"},
       {p: "Hitting 55°C under load is still a problem. There is no fan slot in front of the left cage, so moving a fan there will not work. I plan to clean the dust off the front fans and mount the top fan lying flat; if neither works, I will buy a fan."},
+      {photo: 5},
       {term: true},
       {next: "Next time, on the day a disk goes in, I do three things together:", nextOl: ["Actually receive a test failure alert","A disk serial ↔ slot table","Put disk temperatures on a dashboard"]},
     ],
@@ -1075,6 +1078,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {"table":{"head":["Layer","What to check"],"rows":[["Link","Is the cable alive?"],["Address","Did it get an IPv4 address?"],["Same network","Can it reach the gateway (the exit device out of the local network)?"],["Outside","Can it reach the internet?"],["Names","Does DNS (the service that turns names into addresses) resolve?"]],"num":[]}},
       {p: "A single `nmcli device status` (a command showing the connection state of each network port) separated the first two layers."},
       {"table":{"head":["State","Meaning","Where to look"],"rows":[["`unavailable`","No cable, or the link is not up","Check the cable, port and switch"],["`disconnected`","The link is alive but the address settings did not come up","Check the settings and DHCP"],["`connected`","It has an address","Check the gateway, DNS and firewall"]],"num":[]}},
+      {photo: 6},
       {h: "First server: plugged into a different hole"},
       {p: "This server had three network ports. One was disconnected and two were unavailable. That one screen told me both which port the cable was in and that the cable was fine."},
       {photo: 2},
