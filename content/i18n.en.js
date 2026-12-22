@@ -78,6 +78,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: 'When a mini PC freezes without a word: a below-absolute-zero temperature warning and watchdog reboots',
       summary: 'The mini PC running my services at home was frozen, answering neither SSH nor ping. I found a firmware-bug warning in dmesg, updated the BIOS, and set up a hardware watchdog so it reboots itself when it hangs.',
       tags: ['NUC14', 'Ubuntu 24.04', 'BIOS', 'watchdog', 'dmesg'],
+      photos: ["The mini PC that froze — NUC14MNK-B2 (taken in December when I turned it back on)", "BIOS 0028 from the April update — the screen when I turned it back on in December"],
     },
     'lab-vm-web-terminal-2026-10': {
   "title": "Opening a practice VM only from my own devices: the Hyper-V path left outside the Tailscale policy",
@@ -129,6 +130,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       ],
       summary: "I connected the mini PC, unused since May, to my MacBook through a USB KVM, updated the BIOS and installed Rocky Linux fresh. The plan to rescue the old logs first failed. It passed the 24-hour idle test and a 30-minute load test, passed the first check on December 19, and after installing the graphics firmware I am watching it again until December 28.",
       tags: ['NanoKVM-USB', 'BIOS', 'Rocky Linux 10.3', 'LVM', 'Rescue mode'],
+      photos: ["NanoKVM-USB setup — mini PC HDMI → KVM → MacBook USB-C, with the mini PC BIOS in a MacBook window", "BIOS 0032 update — the F7 Flash Update screen (just before updating from 0028)", "Rocky Linux 10.3 — the login screen in the KVM window"],
       terminal: {
         2: { note: 'sizes as recorded · layout rewritten' },
         3: { note: 'December 11, 22:25 · as recorded · layout rewritten' },
@@ -248,7 +250,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       terminal: {
         0: {note: "command as recorded · output was not kept"},
         1: {note: "check command · a temperature line should be there and the error value should be 0"},
-      }, photos: ["Test alert on November 9 — it made it all the way to my phone","14:12 on November 10, during the read load test — the overheat alert on my phone at the 55°C line"]
+      }, photos: ["Test alert on November 9 — it made it all the way to my phone","14:12 on November 10, during the read load test — the overheat alert on my phone at the 55°C line", "Disk temperature dashboard around 2 p.m. on November 10 — the left two at 55°C and 53°C, the right two at 37°C and 39°C"]
     },
     'researcher-vms-hyperv-2026-11': {
       title: "Handing over researchers' Hyper-V VMs: three snags in one day with cifs, 0-byte files and DNS",
@@ -273,7 +275,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       title: "Three servers without internet after a server-room move: narrowing it down by link, address and route",
       summary: "On the day the company server room moved, none of the three servers I plugged in could reach the internet (two said \"Network is unreachable\"). One was plugged into a port other than the one its static IP profile was tied to; two expected an address from DHCP, and the new network had no DHCP. I ruled things out from the bottom layer up: link → address → route.",
       tags: ["NetworkManager","nmcli","DHCP","Static IP","journalctl"],
-      photos: ["In front of the rack in the new server room — I put the monitor on the floor and moved it from server to server", "First check — both 1.1.1.1 and 8.8.8.8 gave \"Network is unreachable\"", "nmcli device status on the first server — of its three LAN ports, only one is disconnected and two are unavailable", "After setting a static IP on the server with a single port — gateway ping, address, then google.com ping all passed in order", "A RAID monitor alert the same day — SSH reached the storage server again after 291 failed checks"],
+      photos: ["In front of the rack in the new server room — I put the monitor on the floor and moved it from server to server", "First check — both 1.1.1.1 and 8.8.8.8 gave \"Network is unreachable\"", "nmcli device status on the first server — of its three LAN ports, only one is disconnected and two are unavailable", "After setting a static IP on the server with a single port — gateway ping, address, then google.com ping all passed in order", "A RAID monitor alert the same day — SSH reached the storage server again after 291 failed checks", "Back of the server — a separate LAN card in an expansion slot. It connected as soon as I moved the cable here"],
       terminal: {
         1: {note: "as recorded · layout rewritten"},
         2: {note: "as recorded · layout rewritten · address hidden"},
@@ -330,6 +332,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       { h: 'It had frozen' },
       { p: 'On the morning of April 9, the mini PC at home (NUC14, Ubuntu 24.04) answered neither SSH nor ping (a signal that asks whether a machine is alive). The log stopped at 21:29 the night before. I had no alerts set up, so I did not know until the next morning.' },
       { p: 'I did have a cron (a scheduler that runs commands at set times) reboot every Monday before dawn. But when the OS freezes, cron freezes with it. I held the power button to force it off and on.' },
+      { photo: 0 },
       { h: 'I thought it was out of resources' },
       { p: 'I decided it had frozen from running out of memory. When I checked, that was not it.' },
       {"table":{"head":["Item","Value at the time"],"rows":[["Memory","1.3GB of 15GB used"],["Disk","41GB of 1.8TB (3%) used"],["Temperature","CPU 49–51°C, NVMe 39.9°C"]],"num":[]}},
@@ -341,6 +344,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       { p: 'I concluded that a BIOS firmware bug had hung the kernel.' },
       { h: 'What I did' },
       { p: 'I updated the BIOS from 0020 to 0028. The 58GB USB stick had no FAT32 option in the default Windows format screen, so I made a separate 1GB partition with diskpart.' },
+      { photo: 1 },
       { p: 'I turned on the hardware watchdog (wdat_wdt) so the machine reboots itself when it hangs. If systemd fails to send a signal for 30 seconds, the hardware resets it.' },
       { p: 'The Ubuntu HWE kernel (a newer kernel Ubuntu offers for newer hardware) blocks wdat_wdt by default. This is what it took to unblock it:' },
       { ul: ['Adding it to /etc/modules did not undo the block.', 'I commented out the blocking line in /lib/modprobe.d.', 'I added a postinst hook (a script that runs right after a package is installed) so a kernel update would not block it again.'] },
@@ -507,6 +511,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     'minipc-revival-2026-12': [
       { h: 'Switched on after seven months' },
       { p: 'I decided to turn the mini PC back on. I had not used it since May. With a USB KVM (NanoKVM-USB), I connected its screen and keyboard to Chrome on my MacBook.' },
+      { photo: 0 },
       { p: 'The existing Ubuntu came up to the login screen without rebooting.' },
       { h: 'I tried to rescue the old records first' },
       { p: 'Before formatting, I tried to get the old reboot records and notes out.' },
@@ -515,11 +520,13 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       { h: 'Updated the BIOS and installed fresh' },
       { p: 'I updated the BIOS from 0028 to 0032. It did not shut off during the update.' },
       { p: 'The next day\'s boot log showed that the "-274°C" firmware warning from April still appeared on 0032. Updating the BIOS did not remove it.' },
+      { photo: 1 },
       { p: 'Two things got in the way when using the KVM from the MacBook.' },
       { ul: ['F keys only reached the KVM with fn + F2 / F7 / F10.', 'Pasting into the KVM web screen turned everything into capital letters, so I typed short commands by hand.'] },
       { p: 'I installed Rocky Linux 10.3 Minimal.' },
       { ul: ['I deliberately left out the watchdog (a feature that reboots the system automatically when it hangs) settings so they would not blur the cause.', 'First login was at 20:45.', 'Minimal has no dmidecode (a tool that reads BIOS and hardware info), so I read the BIOS version from /sys.'] },
       { term: true },
+      { photo: 2 },
       { h: 'Still watching' },
       { p: 'Over about an hour and a half of firmware, rescue mode and install, it never shut off or rebooted. That is one observation. After that I started a test where it is left on for 24 hours doing nothing. The pass condition changed twice after that; it is written down below under "How it changed". If it happens again, I replace the machine.' },
       { p: 'The results:' },
@@ -976,6 +983,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {p: "Under load, the left two (55°C, 53°C) ran 14–17°C hotter than the right two (39°C, 38°C). The fan setting alone was not enough. I did not test write load because the RAID holds real data."},
       {h: "I made temperatures always visible"},
       {p: "Disk temperatures were only visible through smartctl with root. Loading the drivetemp module at every boot exposed them through hwmon (the kernel's standard interface for hardware sensor readings), and the node_exporter and Prometheus already running collected them as they were. I made a Grafana dashboard for disk temperatures and added the NVMe SSD temperatures of the same servers."},
+      { photo: 2 },
       {p: "One server with an old kernel (5.4) did not expose NVMe temperature through hwmon. Every minute it now reads it with smartctl and writes a text file, which node_exporter reads. There were two small traps:"},
       {ul: ["If the metric name matched the existing hwmon temperature, the differing description (HELP) would break collection entirely. So I used a new name.","With only one backslash in a PromQL regex, the whole query failed and the panel showed No data."]},
       {p: "Other things came up along the way:"},
@@ -1072,6 +1080,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {photo: 2},
       {p: "NetworkManager (the program that manages network connections on Linux) keeps settings as profiles, and each profile names the port it applies to. The static IP profile was tied to a separate add-in network card, but the cable was in a different port. That port's profile was automatic (DHCP), so it waited for a server to hand out an address and failed."},
       {p: "Nothing in the settings had changed; the port had. Once I moved the cable to that card, it connected without touching any settings."},
+      { photo: 5 },
       {h: "The other two: just waiting for an address"},
       {p: "These two had no IPv4 address at all. One of them had only a single port, so the cable could not be in the wrong place. Their profiles were automatic (DHCP), and the new server room network had no DHCP server. I set a static IP and checked in three steps."},
       {term: true},

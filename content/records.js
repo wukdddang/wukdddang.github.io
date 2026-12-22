@@ -319,7 +319,7 @@ window.RECORDS = [
       { cmd: "sudo sed -i 's/^blacklist wdat_wdt/# blacklist wdat_wdt/' /lib/modprobe.d/blacklist_linux-hwe-6.17_*.conf", out: '' },
       { cmd: 'sudo dmesg | grep -i watchdog', out: "systemd[1]: Using hardware watchdog 'wdat_wdt', version 0, device /dev/watchdog0\nsystemd[1]: Watchdog running with a timeout of 30s." },
     ],
-    photos: [],
+    photos: [{ at: "state", src: "photos/minipc-hang-1.jpg", caption: "멈췄던 그 미니PC — NUC14MNK-B2 (12월에 다시 켰을 때 찍음)" }, { at: "fix", src: "photos/minipc-hang-2.jpg", caption: "4월에 올린 BIOS 0028 — 12월에 다시 켰을 때 화면" }],
     lessons: ['조용한 멈춤에는 cron 이 아니라 하드웨어 watchdog', '블랙리스트는 /etc 보다 /lib 이 이길 때가 있다 — 경로 전부 grep'],
   },
   {
@@ -531,7 +531,7 @@ window.RECORDS = [
       { note: '크기는 기록 그대로 · 모양은 다시 적음', cmd: 'lsblk', out: 'nvme0n1         1.8T\n├─nvme0n1p1      ...  /boot/efi\n├─nvme0n1p2      ...  /boot\n└─nvme0n1p3\n  ├─rlm-root     70G  /\n  ├─rlm-swap    7.7G  [SWAP]\n  └─rlm-home    1.7T  /home' },
       { note: '12월 11일 22:25 · 기록 그대로 · 모양은 다시 적음', cmd: 'uptime', out: 'up 1 day, 1:41,  load average: 0.00' },
     ],
-    photos: [],
+    photos: [{ at: "state", src: "photos/minipc-revival-1.jpg", caption: "NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C, 맥북 창에 미니PC BIOS 가 떴다" }, { at: "fix", src: "photos/minipc-revival-2.jpg", caption: "BIOS 0032 업데이트 — F7 Flash Update 화면 (0028 에서 올리기 직전)" }, { at: "end", src: "photos/minipc-revival-3.jpg", caption: "Rocky Linux 10.3 — KVM 창에 뜬 로그인 화면" }],
     lessons: ['포맷 전 회수는 「비밀번호가 있을 때」만 계획이다', '판별용 OS 에는 판별을 흐리는 설정을 넣지 않는다'],
   },
 
@@ -840,7 +840,7 @@ window.RECORDS = [
       {cmd: "mdadm --monitor --scan --oneshot --test", out: "", note: "명령만 기록 그대로 · 출력은 남기지 않았다"},
       {cmd: "curl -s localhost:9100/metrics | grep -E \"node_nvme_temp|textfile_scrape_error\"", out: "", note: "확인용 명령 · 온도 줄이 있고 에러 값이 0 이어야 한다"},
     ],
-    photos: [{"at":"state","src":"photos/raid-disk-alert-1.jpg","caption":"11월 9일 시험 알림 — 핸드폰까지 끝까지 도착했다"}, {"at":"state","src":"photos/raid-disk-alert-2.jpg","caption":"11월 10일 14:12, 읽기 부하 시험 중 핸드폰에 온 과열 알림 — 경보선 55℃에 닿았다"}],
+    photos: [{"at":"state","src":"photos/raid-disk-alert-1.jpg","caption":"11월 9일 시험 알림 — 핸드폰까지 끝까지 도착했다"}, {"at":"state","src":"photos/raid-disk-alert-2.jpg","caption":"11월 10일 14:12, 읽기 부하 시험 중 핸드폰에 온 과열 알림 — 경보선 55℃에 닿았다"}, { at: "end", src: "photos/raid-disk-alert-3.jpg", caption: "11월 10일 오후 2시쯤의 디스크 온도 대시보드 — 왼쪽 두 개는 55℃ · 53℃, 오른쪽 두 개는 37℃ · 39℃" }],
   },
   {
     id: "researcher-vms-hyperv-2026-11",
@@ -889,7 +889,7 @@ window.RECORDS = [
       {note: "기록 그대로 · 모양은 다시 적음", cmd: "sudo nmcli con mod <프로파일> ipv4.method manual ipv4.addresses <주소>/24 ipv4.gateway <게이트웨이> ipv4.dns 8.8.8.8\nsudo nmcli con up <프로파일>", out: ""},
       {note: "기록 그대로 · 모양은 다시 적음 · 주소 가림", cmd: "sudo journalctl -u NetworkManager --since \"2026-11-01\" --until \"2026-11-15\" | grep -i dhcp4 | tail", out: "dhcp4 (<포트>): activation: beginning transaction (timeout in 45 seconds)\ndhcp4 (<포트>): state changed new lease, address=<주소>\n...\ndhcp4 (<포트>): canceled DHCP transaction\ndhcp4 (<포트>): state changed no lease"},
     ],
-    photos: [{ at: "state", src: "photos/server-room-move-1.jpg", caption: "새 전산실 랙 앞 — 모니터를 바닥에 두고 서버마다 옮겨 꽂으며 봤다" }, { at: "state", src: "photos/server-room-move-2.jpg", caption: "첫 확인 — 1.1.1.1 도 8.8.8.8 도 「Network is unreachable」" }, { at: "fix", src: "photos/server-room-move-3.jpg", caption: "첫 번째 서버의 nmcli device status — 랜 포트 셋 중 하나만 disconnected, 둘은 unavailable" }, { at: "end", src: "photos/server-room-move-4.jpg", caption: "포트가 하나뿐인 서버에 고정 IP 를 넣은 뒤 — 게이트웨이 ping, 주소, google.com ping 순서로 통과" }, {"at":"state","src":"photos/server-room-move-5.jpg","caption":"같은 날 RAID 감시 알림 — 스토리지 서버에 SSH 가 291번 실패한 끝에 다시 닿았다"}],
+    photos: [{ at: "state", src: "photos/server-room-move-1.jpg", caption: "새 전산실 랙 앞 — 모니터를 바닥에 두고 서버마다 옮겨 꽂으며 봤다" }, { at: "state", src: "photos/server-room-move-2.jpg", caption: "첫 확인 — 1.1.1.1 도 8.8.8.8 도 「Network is unreachable」" }, { at: "fix", src: "photos/server-room-move-3.jpg", caption: "첫 번째 서버의 nmcli device status — 랜 포트 셋 중 하나만 disconnected, 둘은 unavailable" }, { at: "end", src: "photos/server-room-move-4.jpg", caption: "포트가 하나뿐인 서버에 고정 IP 를 넣은 뒤 — 게이트웨이 ping, 주소, google.com ping 순서로 통과" }, {"at":"state","src":"photos/server-room-move-5.jpg","caption":"같은 날 RAID 감시 알림 — 스토리지 서버에 SSH 가 291번 실패한 끝에 다시 닿았다"}, { at: "fix", src: "photos/server-room-move-6.jpg", caption: "본체 뒷면 — 확장 슬롯에 따로 꽂힌 랜 카드. 랜선을 여기로 옮기자 바로 붙었다" }],
   },
   {
     id: "readdress-vlan-survey-2026-11",
