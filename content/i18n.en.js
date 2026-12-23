@@ -214,7 +214,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
     },
     'queue-backlog-10m-2026-07': {
       title: "10.73 million events in a queue: a republish loop running while every monitor was green",
-      summary: "While checking a work processing pipeline end to end, I found 10.73 million events piled up in its event queue. Server monitoring was all green. A poller was re-publishing events for unfinished job steps every 30 seconds, and part of the fuel was SQL I had run the day before.",
+      summary: "While checking a work processing pipeline end to end, I found 10.73 million events piled up in its event queue. Server monitoring was all green. A poller was re-publishing events for unfinished job steps every 30 seconds, and SQL I had run the day before added fuel to that loop.",
       tags: ["PostgreSQL","pgmq","Prometheus","postgres_exporter","State machine"],
       terminal: {
         0: {note: "as recorded · layout rewritten"},
@@ -869,7 +869,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {p: "The cause was three things locking together:"},
       {ol: ["Two days earlier, thousands of jobs had crashed at once. The jobs were closed as \"failed\", but their steps were left \"in progress\".","The poller checked \"in progress\" steps every 30 seconds and re-published a failure event. A poller is a program that checks state at fixed intervals.","The receiver saw the job was already finished and only skipped it. It did not close the step."]},
       {p: "So the same events came out again and again, about 470,000 an hour. As a side effect, the next API got about 130 requests per second."},
-      {h: "I added part of the fuel"},
+      {h: "I added fuel to the loop"},
       {p: "This is the painful part. The day before, to tidy up dashboard numbers, I had run SQL that changed only the state of stuck jobs to \"failed\". It did not touch their steps. That SQL added 3,931 more steps to the loop."},
       {p: "A state machine (the rules that keep a job and its steps moving together) must not be changed halfway. Closing a job meant closing its steps too."},
       {h: "I fixed it in order"},
@@ -923,9 +923,7 @@ navAll: 'All', stageEmpty: 'No posts in this section yet.',     navPosts: 'Posts
       {p: "Soft is not free. If the server drops for a moment, a file being written can break. The danger is a half-written file left looking like a normal one. This workflow already guarded against that in three layers:"},
       {ol: ["Write under a temporary name (.part) and rename when done. If it breaks midway, only the .part file is left.","Check the received data once more, separately.","The app's queue picks up failed jobs again."]},
       {p: "So I judged that \"one request sometimes fails and the queue retries it\" beats \"the whole API stops\"."},
-      {h: "Another problem I saw that day"},
-      {p: "The same day I also stopped a job that backfilled preview images. The code assumed an average of 2.7MB per image, but the real average was 4.6MB. Fetching them all would have gone past the remaining storage."},
-      {next: "Next time, three things:", nextUl: ["If one NFS is attached through several paths, find every path when changing options.","Choose hard or soft by how the app handles failure. For an app without temporary-name writes or retries, hard may be right.","Check averages assumed in code against real measurements."]},
+      {next: "Next time, two things:", nextUl: ["If one NFS is attached through several paths, find every path when changing options.","Choose hard or soft by how the app handles failure. For an app without temporary-name writes or retries, hard may be right."]},
     ],
 
     'registry-gc-multiarch-2026-11': [

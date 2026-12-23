@@ -773,7 +773,7 @@ window.RECORDS = [
     status: "solved",
     where: "work",
     tags: ["PostgreSQL","pgmq","Prometheus","postgres_exporter","상태 기계"],
-    summary: "회사 처리 파이프라인을 끝에서 끝까지 확인하다가, 이벤트 큐에 1,073만 건이 쌓여 있는 걸 발견했다. 서버 감시는 모두 초록이었다. 닫히지 않은 작업 단계를 폴러가 30초마다 다시 발행하는 고리였고, 그 연료 일부는 내가 전날 돌린 SQL 이었다.",
+    summary: "회사 처리 파이프라인을 끝에서 끝까지 확인하다가, 이벤트 큐에 1,073만 건이 쌓여 있는 걸 발견했다. 서버 감시는 모두 초록이었다. 닫히지 않은 작업 단계를 폴러가 30초마다 다시 발행하는 고리였고, 내가 전날 돌린 SQL 이 그 고리에 연료를 보탰다.",
     terminal: [
       {cmd: "SELECT pgmq.purge_queue('<queue>');", note: "기록 그대로 · 모양은 다시 적음", out: "10764867"},
     ],
